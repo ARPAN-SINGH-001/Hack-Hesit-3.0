@@ -1,0 +1,2643 @@
+
+/* =========================================
+   CINEMATIC TRACKS
+   THE SIX OPERATION SECTORS
+========================================= */
+
+.cinematic-tracks {
+  position: relative;
+  width: 100%;
+  padding: 120px 0 100px;
+  overflow: hidden;
+  background: #111210;
+  color: #e9e5dc;
+  isolation: isolate;
+}
+
+.cinematic-tracks,
+.cinematic-tracks * {
+  box-sizing: border-box;
+}
+
+.tracks-container {
+  width: min(1320px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.tracks-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.tracks-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: #b9a17a;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  margin-bottom: 24px;
+}
+
+.tracks-eyebrow-line {
+  width: 38px;
+  height: 1px;
+  background: rgba(185, 161, 122, 0.5);
+}
+
+.tracks-header h2 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 82px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: #e9e5dc;
+}
+
+.tracks-header h2 span {
+  display: block;
+  color: #b9a17a;
+}
+
+.tracks-subtitle {
+  margin: 24px auto 0;
+  max-width: 520px;
+  color: rgba(233, 229, 220, 0.55);
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.025em;
+}
+
+/* =========================================
+   MAP SHELL
+========================================= */
+
+.tracks-map-shell {
+  position: relative;
+  border: 1px solid rgba(185, 161, 122, 0.2);
+  background: #141512;
+  overflow: hidden;
+}
+
+.tracks-map-topbar,
+.tracks-map-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 20px;
+  background: rgba(17, 18, 16, 0.95);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  color: rgba(233, 229, 220, 0.5);
+}
+
+.tracks-map-topbar {
+  border-bottom: 1px solid rgba(185, 161, 122, 0.13);
+}
+
+.tracks-map-footer {
+  border-top: 1px solid rgba(185, 161, 122, 0.13);
+}
+
+.map-topbar-left,
+.tracks-map-footer > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.map-live-dot,
+.footer-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9eb99a;
+  box-shadow: 0 0 8px rgba(158, 185, 154, 0.6);
+}
+
+.map-coordinates {
+  color: rgba(185, 161, 122, 0.7);
+}
+
+/* =========================================
+   MAP CANVAS
+========================================= */
+
+.tracks-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 600;
+  min-height: 540px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(185, 161, 122, 0.06),
+      transparent 38%
+    ),
+    #141512;
+}
+
+/* =========================================
+   GRID
+========================================= */
+
+.map-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      rgba(185, 161, 122, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(185, 161, 122, 0.055) 1px,
+      transparent 1px
+    );
+  background-size: 40px 40px;
+}
+
+.map-grid-secondary {
+  background-size: 8px 8px;
+  opacity: 0.14;
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    transparent 80%
+  );
+}
+
+/* =========================================
+   RADAR
+========================================= */
+
+.map-radar {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.map-radar-ring {
+  position: absolute;
+  border: 1px solid rgba(185, 161, 122, 0.11);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.map-radar-ring-1 {
+  width: 100%;
+  height: 100%;
+}
+
+.map-radar-ring-2 {
+  width: 72%;
+  height: 72%;
+}
+
+.map-radar-ring-3 {
+  width: 42%;
+  height: 42%;
+}
+
+.map-radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 290deg,
+    rgba(215, 101, 88, 0.01) 310deg,
+    rgba(215, 101, 88, 0.12) 350deg,
+    rgba(215, 101, 88, 0.01) 360deg
+  );
+  animation: tracksRadarSweep 12s linear infinite;
+}
+
+@keyframes tracksRadarSweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   MAP DECORATION
+========================================= */
+
+.map-coordinate {
+  position: absolute;
+  color: rgba(185, 161, 122, 0.35);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
+.map-coordinate-top {
+  top: 20px;
+  left: 24px;
+}
+
+.map-coordinate-bottom {
+  bottom: 20px;
+  left: 24px;
+}
+
+.map-edge-label {
+  position: absolute;
+  top: 50%;
+  color: rgba(185, 161, 122, 0.25);
+  font-family: monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+}
+
+.map-edge-left {
+  left: 12px;
+  transform: rotate(180deg) translateY(50%);
+}
+
+.map-edge-right {
+  right: 12px;
+  transform: translateY(-50%);
+}
+
+/* =========================================
+   CONNECTIONS
+========================================= */
+
+.tracks-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.connection-base {
+  fill: none;
+  stroke: rgba(185, 161, 122, 0.13);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+}
+
+.connection-highlight {
+  fill: none;
+  stroke: rgba(185, 161, 122, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 3 8;
+}
+
+.connection-highlight-active {
+  stroke: var(--sector-color, #d76558);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+  filter: drop-shadow(0 0 4px var(--sector-color));
+}
+
+.connection-signal {
+  fill: none;
+  stroke: #e9e5dc;
+  stroke-width: 2;
+  stroke-dasharray: 3 7;
+  filter: drop-shadow(0 0 4px #e9e5dc);
+}
+
+/* =========================================
+   SECTOR NODES
+========================================= */
+
+.sector-node {
+  position: absolute;
+  left: var(--sector-x);
+  top: var(--sector-y);
+translate : -50% -50%;
+  width: 168px;
+  min-height: 150px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #e9e5dc;
+  cursor: pointer;
+  z-index: 5;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sector-node-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px 12px;
+  border: 1px solid rgba(185, 161, 122, 0.18);
+  background: rgba(20, 21, 18, 0.85);
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.sector-node:hover .sector-node-inner,
+.sector-node.sector-selected .sector-node-inner,
+.sector-node:focus-visible .sector-node-inner {
+  border-color: var(--sector-color);
+  background: rgba(25, 26, 23, 0.97);
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--sector-color) 12%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--sector-color) 5%, transparent);
+}
+
+.sector-node-top,
+.sector-node-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.sector-number {
+  color: var(--sector-color);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.sector-status {
+  font-family: monospace;
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  color: rgba(233, 229, 220, 0.3);
+}
+
+.sector-selected .sector-status {
+  color: var(--sector-color);
+}
+
+.sector-node-bottom {
+  margin-top: 8px;
+}
+
+.sector-short-name {
+  color: #e9e5dc;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.sector-arrow {
+  color: var(--sector-color);
+  font-size: 14px;
+  opacity: 0.4;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.sector-node:hover .sector-arrow,
+.sector-selected .sector-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
+   SECTOR CORNER MARKERS
+========================================= */
+
+.sector-node-crosshair {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sector-node-crosshair::before,
+.sector-node-crosshair::after {
+  content: "";
+  position: absolute;
+  background: var(--sector-color);
+}
+
+.sector-node-crosshair::before {
+  width: 8px;
+  height: 1px;
+}
+
+.sector-node-crosshair::after {
+  width: 1px;
+  height: 8px;
+}
+
+.crosshair-tl {
+  top: -4px;
+  left: -4px;
+}
+
+.crosshair-tr {
+  top: -4px;
+  right: -4px;
+}
+
+.crosshair-bl {
+  bottom: -4px;
+  left: -4px;
+}
+
+.crosshair-br {
+  bottom: -4px;
+  right: -4px;
+}
+
+.sector-node:hover .sector-node-crosshair,
+.sector-selected .sector-node-crosshair {
+  opacity: 1;
+}
+
+/* =========================================
+   SECTOR GRAPHICS
+========================================= */
+
+.sector-graphic {
+  position: relative;
+  width: 90px;
+  height: 62px;
+  margin: 8px auto 0;
+  color: var(--sector-color);
+  overflow: hidden;
+}
+
+/* =========================================
+   AI // NEURAL NETWORK
+========================================= */
+
+.neural-visual {
+  position: absolute;
+  inset: 0;
+}
+
+.neural-node {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--sector-color);
+  background: rgba(155, 184, 213, 0.3);
+  border-radius: 50%;
+  box-shadow: 0 0 5px var(--sector-color);
+}
+
+.neural-node-0 {
+  top: 5px;
+  left: 43px;
+}
+
+.neural-node-1 {
+  top: 20px;
+  left: 12px;
+}
+
+.neural-node-2 {
+  top: 20px;
+  right: 12px;
+}
+
+.neural-node-3 {
+  top: 32px;
+  left: 28px;
+}
+
+.neural-node-4 {
+  top: 32px;
+  right: 28px;
+}
+
+.neural-node-5 {
+  bottom: 4px;
+  left: 17px;
+}
+
+.neural-node-6 {
+  bottom: 4px;
+  right: 17px;
+}
+
+.neural-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sector-color);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px var(--sector-color);
+}
+
+.neural-visual::before {
+  content: "";
+  position: absolute;
+  inset: 5px 15px;
+  background:
+    linear-gradient(45deg, transparent 49.5%, var(--sector-color) 50%, transparent 50.5%),
+    linear-gradient(-45deg, transparent 49.5%, var(--sector-color) 50%, transparent 50.5%),
+    linear-gradient(90deg, transparent 49.5%, var(--sector-color) 50%, transparent 50.5%);
+  opacity: 0.3;
+}
+
+.graphic-active .neural-node {
+  animation: neuralPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes neuralPulse {
+  to {
+    box-shadow: 0 0 12px var(--sector-color);
+    background: var(--sector-color);
+  }
+}
+
+/* =========================================
+   WEB3 // BLOCKCHAIN
+========================================= */
+
+.blockchain-visual {
+  position: absolute;
+  inset: 5px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chain-block {
+  position: relative;
+  width: 22px;
+  height: 28px;
+  border: 1px solid var(--sector-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(197, 164, 119, 0.05);
+  transform: rotate(45deg);
+}
+
+.chain-block span {
+  height: 2px;
+  background: var(--sector-color);
+  opacity: 0.45;
+}
+
+.chain-block-1 {
+  transform: rotate(45deg) translateY(-8px);
+}
+
+.chain-block-2 {
+  transform: rotate(45deg) translateY(8px);
+}
+
+.chain-link {
+  position: absolute;
+  height: 1px;
+  width: 20px;
+  background: var(--sector-color);
+  opacity: 0.4;
+}
+
+.chain-link-one {
+  left: 22px;
+}
+
+.chain-link-two {
+  right: 22px;
+}
+
+.graphic-active .chain-block {
+  box-shadow: 0 0 10px rgba(197, 164, 119, 0.35);
+}
+
+/* =========================================
+   CYBERSECURITY // RADAR
+========================================= */
+
+.radar-visual {
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(215, 101, 88, 0.2);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.radar-ring {
+  position: absolute;
+  border: 1px solid rgba(215, 101, 88, 0.3);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.radar-ring-one {
+  width: 30%;
+  height: 30%;
+}
+
+.radar-ring-two {
+  width: 60%;
+  height: 60%;
+}
+
+.radar-ring-three {
+  width: 90%;
+  height: 90%;
+}
+
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 280deg,
+    rgba(215, 101, 88, 0.02) 300deg,
+    rgba(215, 101, 88, 0.4) 350deg,
+    transparent 360deg
+  );
+  animation: sectorRadar 4s linear infinite;
+}
+
+@keyframes sectorRadar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sector-color);
+  transform: translate(-50%, -50%);
+}
+
+.radar-blip {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--sector-color);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--sector-color);
+}
+
+.radar-blip-one {
+  top: 30%;
+  right: 25%;
+}
+
+.radar-blip-two {
+  bottom: 22%;
+  left: 28%;
+}
+
+/* =========================================
+   FINTECH // MARKET GRAPH
+========================================= */
+
+.finance-visual {
+  position: absolute;
+  inset: 4px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+}
+
+.finance-bar {
+  width: 8px;
+  border: 1px solid var(--sector-color);
+  background: rgba(158, 185, 154, 0.12);
+  transition: height 0.4s ease;
+}
+
+.finance-bar-one {
+  height: 25%;
+}
+
+.finance-bar-two {
+  height: 45%;
+}
+
+.finance-bar-three {
+  height: 32%;
+}
+
+.finance-bar-four {
+  height: 68%;
+}
+
+.finance-bar-five {
+  height: 90%;
+}
+
+.finance-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.finance-line path {
+  fill: none;
+  stroke: var(--sector-color);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px var(--sector-color));
+}
+
+.graphic-active .finance-bar {
+  animation: financePulse 1.2s ease-in-out infinite alternate;
+}
+
+.finance-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.finance-bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.finance-bar:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.finance-bar:nth-child(5) {
+  animation-delay: 0.8s;
+}
+
+@keyframes financePulse {
+  to {
+    opacity: 0.75;
+  }
+}
+
+/* =========================================
+   IoT // CIRCUITS
+========================================= */
+
+.circuit-visual {
+  position: absolute;
+  inset: 0;
+}
+
+.circuit-chip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--sector-color);
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 4px;
+  background: rgba(141, 186, 197, 0.1);
+  box-shadow: 0 0 8px rgba(141, 186, 197, 0.1);
+}
+
+.circuit-chip span {
+  background: var(--sector-color);
+  opacity: 0.5;
+}
+
+.circuit-path {
+  position: absolute;
+  background: var(--sector-color);
+  opacity: 0.4;
+}
+
+.circuit-path-0 {
+  width: 28px;
+  height: 1px;
+  left: 7px;
+  top: 17px;
+}
+
+.circuit-path-1 {
+  width: 1px;
+  height: 20px;
+  left: 7px;
+  top: 17px;
+}
+
+.circuit-path-2 {
+  width: 28px;
+  height: 1px;
+  right: 7px;
+  top: 17px;
+}
+
+.circuit-path-3 {
+  width: 1px;
+  height: 20px;
+  right: 7px;
+  top: 17px;
+}
+
+.circuit-path-4 {
+  width: 24px;
+  height: 1px;
+  left: 14px;
+  bottom: 9px;
+}
+
+.circuit-path-5 {
+  width: 1px;
+  height: 17px;
+  left: 14px;
+  bottom: 9px;
+}
+
+.circuit-path-6 {
+  width: 24px;
+  height: 1px;
+  right: 14px;
+  bottom: 9px;
+}
+
+.circuit-path-7 {
+  width: 1px;
+  height: 17px;
+  right: 14px;
+  bottom: 9px;
+}
+
+.circuit-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sector-color);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px var(--sector-color);
+}
+
+.graphic-active .circuit-pulse {
+  animation: circuitPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes circuitPulse {
+  50% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0.4;
+  }
+}
+
+/* =========================================
+   OPEN INNOVATION // EXPERIMENTAL NETWORK
+========================================= */
+
+.innovation-visual {
+  position: absolute;
+  inset: 0;
+}
+
+.innovation-node {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sector-color);
+  box-shadow: 0 0 5px var(--sector-color);
+}
+
+.innovation-node-0 {
+  top: 8%;
+  left: 50%;
+}
+
+.innovation-node-1 {
+  top: 20%;
+  left: 20%;
+}
+
+.innovation-node-2 {
+  top: 20%;
+  right: 20%;
+}
+
+.innovation-node-3 {
+  top: 40%;
+  left: 8%;
+}
+
+.innovation-node-4 {
+  top: 40%;
+  right: 8%;
+}
+
+.innovation-node-5 {
+  top: 60%;
+  left: 30%;
+}
+
+.innovation-node-6 {
+  top: 60%;
+  right: 30%;
+}
+
+.innovation-node-7 {
+  bottom: 8%;
+  left: 15%;
+}
+
+.innovation-node-8 {
+  bottom: 8%;
+  right: 15%;
+}
+
+.innovation-node-9 {
+  top: 50%;
+  left: 50%;
+}
+
+.innovation-node-10 {
+  top: 30%;
+  left: 40%;
+}
+
+.innovation-node-11 {
+  bottom: 30%;
+  right: 40%;
+}
+
+.innovation-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(35deg, transparent 49.5%, var(--sector-color) 50%, transparent 50.5%),
+    linear-gradient(-35deg, transparent 49.5%, var(--sector-color) 50%, transparent 50.5%),
+    linear-gradient(90deg, transparent 49.5%, var(--sector-color) 50%, transparent 50.5%);
+  opacity: 0.2;
+}
+
+.innovation-core {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: 50%;
+  top: 50%;
+  border: 1px solid var(--sector-color);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 8px var(--sector-color);
+}
+
+.graphic-active .innovation-node {
+  animation: innovationPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes innovationPulse {
+  to {
+    opacity: 0.35;
+    transform: scale(0.6);
+  }
+}
+
+/* =========================================
+   CENTRAL COMMAND
+========================================= */
+
+.tracks-command {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 112px;
+  height: 112px;
+  translate: -50% -50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.command-outer-ring,
+.command-middle-ring,
+.command-inner {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.command-outer-ring {
+  inset: 0;
+  border: 1px solid rgba(185, 161, 122, 0.22);
+  animation: commandRotate 30s linear infinite;
+}
+
+.command-outer-ring::before,
+.command-outer-ring::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #b9a17a;
+  background: #111210;
+}
+
+.command-outer-ring::before {
+  top: -3px;
+  left: 50%;
+}
+
+.command-outer-ring::after {
+  bottom: -3px;
+  left: 50%;
+}
+
+.command-middle-ring {
+  inset: 10px;
+  border: 1px dashed rgba(185, 161, 122, 0.35);
+}
+
+.command-inner {
+  inset: 21px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #171815;
+  border: 1px solid rgba(185, 161, 122, 0.5);
+  box-shadow: 0 0 25px rgba(185, 161, 122, 0.08);
+}
+
+.command-top-label,
+.command-bottom-label {
+  font-family: monospace;
+  font-size: 6px;
+  letter-spacing: 0.16em;
+  color: #b9a17a;
+}
+
+.command-name {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  color: #e9e5dc;
+  line-height: 1;
+  margin: 4px 0;
+}
+
+.command-cross {
+  position: absolute;
+  width: 8px;
+  height: 1px;
+  background: #b9a17a;
+}
+
+.command-cross-top {
+  top: -8px;
+  left: 50%;
+  transform: rotate(90deg);
+}
+
+.command-cross-bottom {
+  bottom: -8px;
+  left: 50%;
+  transform: rotate(90deg);
+}
+
+.command-cross-left {
+  left: -8px;
+  top: 50%;
+}
+
+.command-cross-right {
+  right: -8px;
+  top: 50%;
+}
+
+.command-active .command-inner {
+  border-color: #d76558;
+  box-shadow: 0 0 25px rgba(215, 101, 88, 0.12);
+}
+
+.command-active .command-name {
+  color: #d76558;
+}
+
+@keyframes commandRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   MAP SCANNER
+========================================= */
+
+.map-scan-line {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(215, 101, 88, 0.25),
+    rgba(215, 101, 88, 0.65),
+    rgba(215, 101, 88, 0.25),
+    transparent
+  );
+  box-shadow: 0 0 8px rgba(215, 101, 88, 0.15);
+  pointer-events: none;
+  animation: mapScanning 9s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes mapScanning {
+  0% {
+    top: -10%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0.5;
+  }
+
+  100% {
+    top: 110%;
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   BRIEFING AREA
+========================================= */
+
+.tracks-briefing-area {
+  min-height: 180px;
+  margin-top: 24px;
+}
+
+.tracks-idle-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100px;
+  color: rgba(185, 161, 122, 0.45);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.idle-crosshair {
+  color: #b9a17a;
+  font-size: 18px;
+  opacity: 0.5;
+}
+
+/* =========================================
+   SECTOR BRIEFING
+========================================= */
+
+.sector-briefing {
+  position: relative;
+  padding: 26px 30px;
+  border: 1px solid color-mix(in srgb, var(--sector-color) 30%, transparent);
+  background:
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--sector-color) 5%, #141512),
+      #141512 65%
+    );
+  overflow: hidden;
+}
+
+.sector-briefing::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--sector-color);
+  box-shadow: 0 0 12px var(--sector-color);
+}
+
+.briefing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(233, 229, 220, 0.08);
+}
+
+.briefing-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--sector-color);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.briefing-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sector-color);
+  box-shadow: 0 0 8px var(--sector-color);
+  animation: briefingBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes briefingBlink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.briefing-codename {
+  color: rgba(233, 229, 220, 0.35);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-align: right;
+}
+
+.briefing-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  padding: 28px 0;
+}
+
+.briefing-main h3 {
+  margin: 0 0 12px;
+  color: #e9e5dc;
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.briefing-main p {
+  margin: 0;
+  max-width: 560px;
+  color: rgba(233, 229, 220, 0.55);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.briefing-tech-label {
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(233, 229, 220, 0.35);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.briefing-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.briefing-tech-item {
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--sector-color) 22%, transparent);
+  color: color-mix(in srgb, var(--sector-color) 85%, white);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  background: color-mix(in srgb, var(--sector-color) 4%, transparent);
+}
+
+.briefing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 13px;
+  border-top: 1px solid rgba(233, 229, 220, 0.08);
+  color: rgba(233, 229, 220, 0.25);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+/* =========================================
+   SECTION FOOTER
+========================================= */
+
+.tracks-section-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(185, 161, 122, 0.12);
+  color: rgba(185, 161, 122, 0.35);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+/* =========================================
+   RESPONSIVE // TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .cinematic-tracks {
+    padding: 90px 0 80px;
+  }
+
+  .tracks-container {
+    width: calc(100% - 40px);
+  }
+
+  .tracks-map {
+    min-height: 520px;
+  }
+
+  .sector-node {
+    width: 145px;
+    min-height: 135px;
+  }
+
+  .sector-graphic {
+    width: 78px;
+    height: 54px;
+  }
+
+  .tracks-command {
+    width: 96px;
+    height: 96px;
+  }
+
+  .command-inner {
+    inset: 18px;
+  }
+
+  .command-name {
+    font-size: 20px;
+  }
+
+  .map-radar {
+    width: 360px;
+    height: 360px;
+  }
+
+  .briefing-content {
+    gap: 24px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE // MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .cinematic-tracks {
+    padding: 75px 0 65px;
+  }
+
+  .tracks-container {
+    width: calc(100% - 28px);
+  }
+
+  .tracks-header {
+    margin-bottom: 38px;
+  }
+
+  .tracks-eyebrow {
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  .tracks-eyebrow-line {
+    width: 20px;
+  }
+
+  .tracks-header h2 {
+    font-size: clamp(36px, 10vw, 54px);
+  }
+
+  .tracks-subtitle {
+    font-size: 12px;
+    margin-top: 18px;
+  }
+
+  .tracks-map-topbar,
+  .tracks-map-footer {
+    padding: 11px 12px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .tracks-map {
+    min-height: 570px;
+    aspect-ratio: auto;
+  }
+
+  .map-grid {
+    background-size: 28px 28px;
+  }
+
+  .map-grid-secondary {
+    background-size: 7px 7px;
+  }
+
+  .map-radar {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* MOBILE SECTOR POSITIONS */
+
+  .sector-ai {
+    left: 50%;
+    top: 12%;
+  }
+
+  .sector-web3 {
+    left: 22%;
+    top: 31%;
+  }
+
+  .sector-cyber {
+    left: 78%;
+    top: 31%;
+  }
+
+  .sector-fintech {
+    left: 22%;
+    top: 70%;
+  }
+
+  .sector-iot {
+    left: 78%;
+    top: 70%;
+  }
+
+  .sector-innovation {
+    left: 50%;
+    top: 89%;
+  }
+
+  .sector-node {
+    width: 118px;
+    min-height: 110px;
+  }
+
+  .sector-node-inner {
+    padding: 7px 8px 8px;
+  }
+
+  .sector-number {
+    font-size: 8px;
+  }
+
+  .sector-status {
+    font-size: 6px;
+  }
+
+  .sector-graphic {
+    width: 65px;
+    height: 43px;
+    margin-top: 5px;
+  }
+
+  .sector-short-name {
+    font-size: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .sector-arrow {
+    font-size: 12px;
+  }
+
+  /* MOBILE CENTRAL COMMAND */
+
+  .tracks-command {
+    width: 75px;
+    height: 75px;
+  }
+
+  .command-inner {
+    inset: 14px;
+  }
+
+  .command-name {
+    font-size: 16px;
+    margin: 2px 0;
+  }
+
+  .command-top-label,
+  .command-bottom-label {
+    font-size: 5px;
+  }
+
+  /* MAP LABELS */
+
+  .map-coordinate {
+    font-size: 7px;
+  }
+
+  .map-coordinate-top {
+    top: 12px;
+    left: 12px;
+  }
+
+  .map-coordinate-bottom {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .map-edge-label {
+    font-size: 6px;
+  }
+
+  .map-edge-left {
+    left: 5px;
+  }
+
+  .map-edge-right {
+    right: 5px;
+  }
+
+  /* BRIEFING */
+
+  .tracks-briefing-area {
+    min-height: 180px;
+    margin-top: 16px;
+  }
+
+  .tracks-idle-message {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    gap: 8px;
+    min-height: 90px;
+  }
+
+  .sector-briefing {
+    padding: 20px 16px;
+  }
+
+  .briefing-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .briefing-label {
+    font-size: 9px;
+  }
+
+  .briefing-codename {
+    text-align: left;
+    font-size: 8px;
+  }
+
+  .briefing-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 22px 0;
+  }
+
+  .briefing-main h3 {
+    font-size: 23px;
+  }
+
+  .briefing-main p {
+    font-size: 12px;
+  }
+
+  .briefing-tech-label {
+    font-size: 8px;
+  }
+
+  .briefing-tech-item {
+    font-size: 9px;
+    padding: 7px 9px;
+  }
+
+  .briefing-footer {
+    font-size: 8px;
+  }
+
+  .tracks-section-footer {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .tracks-map {
+    min-height: 520px;
+  }
+
+  .sector-node {
+    width: 105px;
+    min-height: 100px;
+  }
+
+  .sector-graphic {
+    width: 58px;
+    height: 38px;
+  }
+
+  .tracks-command {
+    width: 65px;
+    height: 65px;
+  }
+
+  .command-inner {
+    inset: 12px;
+  }
+
+  .command-name {
+    font-size: 14px;
+  }
+
+  .map-radar {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY // REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-tracks *,
+  .cinematic-tracks *::before,
+  .cinematic-tracks *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .map-scan-line,
+  .map-radar-sweep,
+  .radar-sweep {
+    display: none;
+  }
+}
+
+
+
+
+/* =========================================
+   CINEMATIC ATMOSPHERE // MAP ENHANCEMENT
+========================================= */
+
+.tracks-map {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(215, 101, 88, 0.055) 0%,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(185, 161, 122, 0.045) 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(185, 161, 122, 0.035) 0%,
+      transparent 35%
+    ),
+    #111210;
+}
+
+/* Cinematic vignette */
+.tracks-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 9, 8, 0.15),
+      transparent 20%,
+      transparent 80%,
+      rgba(8, 9, 8, 0.25)
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 40%,
+      rgba(0, 0, 0, 0.22) 100%
+    );
+}
+
+/* Fine atmospheric grain */
+.tracks-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  opacity: 0.025;
+
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.15) 3px
+  );
+}
+
+
+
+
+/* =========================================
+   SECTOR LOCK-ON // TARGET ACQUIRED
+========================================= */
+
+/* Selected sector */
+.sector-node.active {
+  border-color: var(--sector-color) !important;
+
+  box-shadow:
+    0 0 0 1px var(--sector-color),
+    0 0 18px color-mix(in srgb, var(--sector-color) 18%, transparent),
+    inset 0 0 25px color-mix(in srgb, var(--sector-color) 5%, transparent);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Scanning beam */
+.sector-node.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--sector-color) 8%, transparent) 48%,
+    color-mix(in srgb, var(--sector-color) 22%, transparent) 50%,
+    transparent 100%
+  );
+
+  background-size: 100% 200%;
+  animation: sector-scan 3.5s linear infinite;
+}
+
+@keyframes sector-scan {
+  0% {
+    background-position: 0 -100%;
+  }
+
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+/* Targeting corners */
+.sector-node.active {
+  position: relative;
+}
+
+/* Keep card content above scanning layer */
+.sector-node > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Lock-on pulse */
+.sector-node.active {
+  animation: sector-lock 3s ease-in-out infinite;
+}
+
+@keyframes sector-lock {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px var(--sector-color),
+      0 0 10px color-mix(in srgb, var(--sector-color) 12%, transparent);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 1px var(--sector-color),
+      0 0 22px color-mix(in srgb, var(--sector-color) 25%, transparent);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .sector-node.active,
+  .sector-node.active::after {
+    animation: none;
+  }
+}
+
+
+/* =========================================
+   ACTIVE SECTOR // VISUALIZATION ANIMATION
+========================================= */
+
+/* AI / ML — Network nodes */
+.sector-node.active .network-node,
+.sector-node.active .sector-visual circle {
+  filter: drop-shadow(0 0 5px var(--sector-color));
+}
+
+/* Cyber — Radar visualization */
+.sector-node.active .radar-ring {
+  animation: radar-pulse 2.5s ease-out infinite;
+}
+
+@keyframes radar-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+
+  100% {
+    opacity: 0.15;
+    transform: scale(1.12);
+  }
+}
+
+/* Fintech — Chart glow */
+.sector-node.active .chart-line,
+.sector-node.active .chart-bar {
+  filter: drop-shadow(0 0 4px var(--sector-color));
+}
+
+/* IoT — Signal pulse */
+.sector-node.active .iot-signal {
+  animation: iot-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes iot-pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Innovation — Connected nodes */
+.sector-node.active .innovation-node {
+  animation: innovation-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes innovation-glow {
+  from {
+    filter: drop-shadow(0 0 2px var(--sector-color));
+  }
+
+  to {
+    filter: drop-shadow(0 0 8px var(--sector-color));
+  }
+}
+
+
+/* =========================================
+   SECTOR HOVER // INTELLIGENCE RESPONSE
+========================================= */
+
+.sector-node {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+/* Hovered sector */
+.sector-node:hover:not(.active) {
+  border-color: var(--sector-color);
+
+  background:
+    color-mix(in srgb, var(--sector-color) 4%, #111210);
+
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--sector-color) 35%, transparent),
+    0 0 22px color-mix(in srgb, var(--sector-color) 12%, transparent);
+
+  z-index: 20;
+}
+
+/* Sector visual responds to hover */
+.sector-node:hover .sector-visual {
+  filter:
+    drop-shadow(0 0 5px var(--sector-color));
+
+  transition: filter 0.3s ease;
+}
+
+/* Sector arrow */
+.sector-node .sector-arrow {
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.sector-node:hover .sector-arrow {
+  transform: translate(4px, -4px);
+  color: var(--sector-color);
+}
+
+/* Sector number */
+.sector-node .sector-number {
+  transition: color 0.3s ease;
+}
+
+.sector-node:hover .sector-number {
+  color: var(--sector-color);
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .sector-node:hover:not(.active) {
+    border-color: inherit;
+    box-shadow: none;
+  }
+}
+
+
+/* =========================================
+   HH INTELLIGENCE // CLASSIFIED DOSSIER
+========================================= */
+
+.sector-briefing {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  padding: 30px 34px;
+
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--sector-color) 4%, #111210),
+      #111210 45%,
+      color-mix(in srgb, var(--sector-color) 3%, #111210)
+    );
+
+  border: 1px solid rgba(233, 229, 220, 0.12);
+  border-left: 2px solid var(--sector-color);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.2),
+    inset 0 0 40px rgba(255, 255, 255, 0.015);
+}
+
+/* Dossier top accent */
+
+.sector-briefing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    var(--sector-color),
+    transparent 75%
+  );
+
+  opacity: 0.6;
+}
+
+/* Header */
+
+.briefing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(233, 229, 220, 0.1);
+}
+
+.briefing-classification {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+
+  color: rgba(233, 229, 220, 0.6);
+}
+
+.briefing-indicator {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--sector-color);
+
+  box-shadow: 0 0 8px var(--sector-color);
+}
+
+.classification-stamp {
+  padding: 4px 7px;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--sector-color) 35%,
+    transparent
+  );
+
+  color: var(--sector-color);
+
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
+.briefing-file-id {
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+
+  color: rgba(233, 229, 220, 0.35);
+}
+
+/* Sector identity */
+
+.briefing-identity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  padding: 28px 0;
+}
+
+.briefing-identity-left {
+  min-width: 0;
+}
+
+.briefing-sector-index {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--sector-color);
+
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.briefing-identity h3 {
+  margin: 0;
+
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+
+  color: #e9e5dc;
+}
+
+.briefing-codename {
+  display: block;
+  margin-top: 12px;
+
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+
+  color: rgba(233, 229, 220, 0.45);
+}
+
+/* Sector insignia */
+
+.briefing-sector-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  color: var(--sector-color);
+  opacity: 0.65;
+}
+
+.briefing-sector-mark > span:first-child {
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.briefing-sector-mark > span:last-child {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+}
+
+.briefing-sector-mark-line {
+  width: 32px;
+  height: 1px;
+
+  background: var(--sector-color);
+}
+
+/* Intelligence content */
+
+.briefing-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 35px;
+
+  padding: 24px 0;
+
+  border-top: 1px solid rgba(233, 229, 220, 0.08);
+  border-bottom: 1px solid rgba(233, 229, 220, 0.08);
+}
+
+.briefing-section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 16px;
+
+  color: rgba(233, 229, 220, 0.45);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.briefing-section-label > span {
+  color: var(--sector-color);
+  font-family: monospace;
+}
+
+.briefing-main p {
+  max-width: 500px;
+  margin: 0;
+
+  color: rgba(233, 229, 220, 0.72);
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* Technologies */
+
+.briefing-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.briefing-tech-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 10px;
+
+  border: 1px solid rgba(233, 229, 220, 0.09);
+  background: rgba(233, 229, 220, 0.025);
+
+  color: rgba(233, 229, 220, 0.68);
+
+  font-size: 10px;
+  letter-spacing: 0.04em;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.briefing-tech-item:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--sector-color) 35%,
+    transparent
+  );
+
+  background: color-mix(
+    in srgb,
+    var(--sector-color) 5%,
+    transparent
+  );
+
+  color: #e9e5dc;
+}
+
+.tech-marker {
+  width: 4px;
+  height: 4px;
+  flex-shrink: 0;
+
+  background: var(--sector-color);
+
+  box-shadow: 0 0 5px var(--sector-color);
+}
+
+/* Footer */
+
+.briefing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-top: 16px;
+}
+
+.briefing-footer-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font-size: 9px;
+  letter-spacing: 0.13em;
+
+  color: rgba(233, 229, 220, 0.4);
+}
+
+.briefing-footer-id {
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+
+  color: rgba(233, 229, 220, 0.3);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .sector-briefing {
+    padding: 22px 18px;
+  }
+
+  .briefing-header {
+    align-items: flex-start;
+  }
+
+  .briefing-classification {
+    flex-wrap: wrap;
+    font-size: 8px;
+  }
+
+  .briefing-file-id {
+    font-size: 8px;
+  }
+
+  .briefing-identity {
+    padding: 22px 0;
+  }
+
+  .briefing-identity h3 {
+    font-size: 22px;
+  }
+
+  .briefing-sector-mark > span:first-child {
+    font-size: 32px;
+  }
+
+  .briefing-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .briefing-footer {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .briefing-file-id {
+    display: none;
+  }
+
+  .briefing-identity h3 {
+    font-size: 19px;
+  }
+
+  .briefing-tech-item {
+    font-size: 9px;
+    padding: 7px 8px;
+  }
+}
+
+/* =========================================
+   CLASSIFIED DATA // TRANSMISSION EFFECT
+========================================= */
+
+/* Header transmission line */
+.sector-briefing {
+  position: relative;
+}
+
+.sector-briefing::after {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 35%;
+  height: 1px;
+
+  background: var(--sector-color);
+
+  box-shadow: 0 0 10px var(--sector-color);
+
+  animation: dossier-transmission 2.2s ease-in-out infinite;
+}
+
+@keyframes dossier-transmission {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateX(300%);
+    opacity: 0;
+  }
+}
+
+/* Classification indicator pulse */
+.briefing-indicator {
+  animation: classification-pulse 2s ease-in-out infinite;
+}
+
+@keyframes classification-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    box-shadow: 0 0 4px var(--sector-color);
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--sector-color);
+  }
+}
+
+/* Technology marker activation */
+.tech-marker {
+  transition: box-shadow 0.3s ease;
+}
+
+.briefing-tech-item:hover .tech-marker {
+  box-shadow:
+    0 0 6px var(--sector-color),
+    0 0 12px var(--sector-color);
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .sector-briefing::after,
+  .briefing-indicator {
+    animation: none;
+  }
+}
+
+/* =========================================
+   CENTRAL COMMAND // ACTIVATION PROTOCOL
+========================================= */
+
+/* Command core activation */
+.tracks-command.command-active .command-inner {
+  border-color: var(--sector-color, #b9a17a);
+
+  box-shadow:
+    0 0 15px color-mix(
+      in srgb,
+      var(--sector-color, #b9a17a) 25%,
+      transparent
+    ),
+    inset 0 0 18px color-mix(
+      in srgb,
+      var(--sector-color, #b9a17a) 12%,
+      transparent
+    );
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* Outer command ring */
+.tracks-command.command-active .command-outer-ring {
+  border-color: color-mix(
+    in srgb,
+    var(--sector-color, #b9a17a) 45%,
+    transparent
+  );
+
+  box-shadow: 0 0 12px color-mix(
+    in srgb,
+    var(--sector-color, #b9a17a) 12%,
+    transparent
+  );
+
+  animation: command-ring-pulse 3s ease-in-out infinite;
+}
+
+/* Middle command ring */
+.tracks-command.command-active .command-middle-ring {
+  border-color: color-mix(
+    in srgb,
+    var(--sector-color, #b9a17a) 35%,
+    transparent
+  );
+
+  transition: border-color 0.4s ease;
+}
+
+/* HH lettering */
+.tracks-command.command-active .command-name {
+  color: var(--sector-color, #e9e5dc);
+
+  text-shadow:
+    0 0 8px var(--sector-color, #e9e5dc),
+    0 0 20px color-mix(
+      in srgb,
+      var(--sector-color, #e9e5dc) 30%,
+      transparent
+    );
+
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+/* Command status labels */
+.tracks-command.command-active .command-top-label,
+.tracks-command.command-active .command-bottom-label {
+  color: color-mix(
+    in srgb,
+    var(--sector-color, #b9a17a) 70%,
+    #e9e5dc
+  );
+
+  transition: color 0.4s ease;
+}
+
+/* Ring pulse */
+@keyframes command-ring-pulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Crosshair activation */
+.tracks-command.command-active .command-cross {
+  background: var(--sector-color, #b9a17a);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tracks-command.command-active .command-outer-ring {
+    animation: none;
+  }
+}
+
+/* =========================================
+   INTELLIGENCE ROUTING // LIVE SIGNALS
+========================================= */
+
+/* Inactive network */
+.connection-base {
+  stroke: rgba(185, 161, 122, 0.08);
+  stroke-width: 1;
+  stroke-dasharray: 3 8;
+}
+
+/* Active route */
+.connection-highlight-active {
+  stroke: var(--sector-color);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  opacity: 0.65;
+
+  filter: drop-shadow(
+    0 0 4px var(--sector-color)
+  );
+
+  transition:
+    stroke 0.4s ease,
+    opacity 0.4s ease,
+    filter 0.4s ease;
+}
+
+/* Traveling signal */
+.connection-signal {
+  fill: none;
+  stroke: var(--sector-color);
+  stroke-width: 3;
+  stroke-linecap: round;
+
+  filter:
+    drop-shadow(0 0 4px var(--sector-color))
+    drop-shadow(0 0 8px var(--sector-color));
+}
+
+/* Route activation */
+.connection-highlight-active {
+  animation: route-activation 2.5s ease-in-out infinite;
+}
+
+@keyframes route-activation {
+  0%, 100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .connection-highlight-active {
+    animation: none;
+    opacity: 0.65;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
