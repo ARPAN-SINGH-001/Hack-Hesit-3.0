@@ -9,9 +9,11 @@ import Prizes from "./components/Prizes";
 import Timeline from "./components/Timeline";
 import Register from "./components/Register";
 import Footer from "./components/Footer";
-import PastHeists from "./components/PastHeist";
-import Organizers from "./components/Organizers";
+// import PastHeists from "./components/PastHeist";
+// import Organizers from "./components/Organizers";
 import FAQs from "./components/FAQs";
+import CinematicArchive from "./components/CinematicArchive";
+import CinematicOrganizers from "./components/CinematicOrganizers";
 
 function App() {
   return (
@@ -27,8 +29,12 @@ function App() {
       <Tracks/>
       <Prizes/>
       <Timeline/>
-      <PastHeists />
-      <Organizers />
+      {/* <PastHeists /> */}
+      
+
+      <CinematicArchive />
+      {/* <Organizers /> */}
+      <CinematicOrganizers />
       <FAQs />
       <Register/>
       <Footer/>

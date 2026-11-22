@@ -24,11 +24,11 @@ function Hero() {
       </div>
 
       <div className="hero-content">
-        <p className="hero-tagline">GDG PRESENTS · 2026</p>
+        <p className="hero-tagline">GDG MIET PRESENTS · 2026</p>
 
         <h1>
           THE ULTIMATE
-          <span> HACKHEIST</span>
+          <span className="hero-title"> HACKHEIST</span>
         </h1>
 
         <p className="hero-description">
