@@ -1,488 +1,359 @@
-import { useState, useEffect, useRef } from "react";
-import { AnimatePresence, motion, useInView } from "motion/react";
-import { createPortal } from "react-dom";
 import "../css/cinematicArchive.css";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 
-const archives = [
-  {
-    id: "01",
-    image: "/Past-Heist/The-Crew.jpg",
-    title: "THE CREW",
-    subtitle: "The minds, the makers, the people behind the mission.",
-    category: "THE PEOPLE",
-  },
-  {
-    id: "02",
-    image: "/Past-Heist/The-Execution.JPG",
-    title: "THE EXECUTION",
-    subtitle: "Ideas transformed into reality. Every second counted.",
-    category: "THE PROCESS",
-  },
-  {
-    id: "03",
-    image: "/Past-Heist/The-Masterminds.JPG",
-    title: "THE MASTERMINDS",
-    subtitle: "Where imagination meets engineering.",
-    category: "THE BUILD",
-  },
-  {
-    id: "04",
-    image: "/Past-Heist/The-Aftermath.jpg",
-    title: "THE AFTERMATH",
-    subtitle: "The final stretch. The last lines of code. The big reveal.",
-    category: "THE MOMENT",
-  },
-  {
-    id: "05",
-    image: "/Past-Heist/The-Memories.jpg",
-    title: "THE MEMORIES",
-    subtitle: "One mission. Countless memories. A legacy worth keeping.",
-    category: "THE LEGACY",
-  },
-];
+const archiveMemories = {
+  chapterOne: [
+    {
+      id: 1,
+      title: "THE BEGINNING",
+      caption: "HackHeist 1.0 — The first chapter.",
+      image: "",
+    },
+    {
+      id: 2,
+      title: "THE FIRST HEIST",
+      caption: "The moments that started it all.",
+      image: "",
+    },
+    {
+      id: 3,
+      title: "THE CREW",
+      caption: "Every great heist begins with a team.",
+      image: "",
+    },
+    {
+      id: 4,
+      title: "THE EXPERIENCE",
+      caption: "A memory from HackHeist 1.0.",
+      image: "",
+    },
+    {
+      id: 5,
+      title: "THE LEGACY",
+      caption: "The beginning of something bigger.",
+      image: "",
+    },
+  ],
 
-function CinematicArchive() {
-  const [activeArchive, setActiveArchive] = useState(0);
-  const [viewerOpen, setViewerOpen] = useState(false);
+  chapterTwo: [
+    {
+      id: 6,
+      title: "THE EVOLUTION",
+      caption: "HackHeist 2.0 — Bigger. Better. Bolder.",
+      image: "",
+    },
+    {
+      id: 7,
+      title: "THE NEXT HEIST",
+      caption: "A new chapter in the story.",
+      image: "",
+    },
+    {
+      id: 8,
+      title: "THE CREW",
+      caption: "The people behind the operation.",
+      image: "",
+    },
+    {
+      id: 9,
+      title: "THE EXPERIENCE",
+      caption: "A memory from HackHeist 2.0.",
+      image: "",
+    },
+    {
+      id: 10,
+      title: "THE LEGACY",
+      caption: "The story continues.",
+      image: "",
+    },
+  ],
+};
 
-  const sectionRef = useRef(null);
-
-  const isInView = useInView(sectionRef, {
-    once: true,
-    amount: 0.2,
-  });
-
-  const current = archives[activeArchive];
-
-  const nextArchive = () => {
-    setActiveArchive((prev) => (prev + 1) % archives.length);
-  };
-
-  const previousArchive = () => {
-    setActiveArchive((prev) => (prev - 1 + archives.length) % archives.length);
-  };
-
-  // Keyboard navigation
-  useEffect(() => {
-    if (!viewerOpen) return;
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setViewerOpen(false);
-      }
-
-      if (event.key === "ArrowRight") {
-        nextArchive();
-      }
-
-      if (event.key === "ArrowLeft") {
-        previousArchive();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [viewerOpen]);
-
-  // Lock background scrolling while fullscreen viewer is open
-  useEffect(() => {
-    if (!viewerOpen) return;
-
-    const originalOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, [viewerOpen]);
+export default function CinematicArchive() {
+  const [activeChapter, setActiveChapter] = useState(1);
+  const [selectedMemory, setSelectedMemory] = useState(null);
 
   return (
-    <>
-      {/* =========================================
-          CINEMATIC ARCHIVE SECTION
-      ========================================= */}
+    <section className="cinematic-archive">
+      {/* ARCHIVE INTRO */}
+      <div className="archive-intro">
+        <span className="archive-eyebrow">THE MEMORY ARCHIVE</span>
 
-      <section className="cinematic-archive" id="archive" ref={sectionRef}>
-        {/* BACKGROUND ATMOSPHERE */}
+        <h2>
+          TWO HEISTS.
+          <br />
+          <span>ONE LEGACY.</span>
+        </h2>
 
-        <div className="archive-background" aria-hidden="true">
-          <div className="archive-background-glow"></div>
-          <div className="archive-grain"></div>
-        </div>
+        <p>
+          Every heist leaves a story behind.
+          <br />
+          These are ours.
+        </p>
+      </div>
 
-        <div className="archive-container">
-          {/* SECTION HEADER */}
-
-          <motion.header
-            className="archive-header"
-            initial={{ opacity: 0, y: 35 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{
-              duration: 0.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+      {/* MEMORY BOOK */}
+      <div
+        className={`archive-book ${
+          activeChapter === 1 ? "chapter-one-selected" : "chapter-two-selected"
+        }`}
+      >
+        {/* CHAPTER SELECTOR */}
+        <div className="archive-chapter-selector">
+          <button
+            className={`archive-chapter-button ${
+              activeChapter === 1 ? "chapter-active" : ""
+            }`}
+            onClick={() => setActiveChapter(1)}
           >
-            <div className="archive-eyebrow">
-              <span className="archive-eyebrow-line"></span>
-              <span>CLASSIFIED RECORDS</span>
-              <span className="archive-eyebrow-line"></span>
-            </div>
+            <span className="chapter-number">01</span>
+            <span className="chapter-button-label">THE BEGINNING</span>
+          </button>
 
-            <div className="archive-heading-row">
-              <h2 className="archive-heading">
-                THE HEIST
-                <span>ARCHIVE</span>
-              </h2>
+          <div className="chapter-selector-divider" />
 
-              <p className="archive-intro">
-                Every mission leaves behind a story.
-                <br />
-                These are ours.
-              </p>
-            </div>
-
-            <div className="archive-header-bottom">
-              <span>PREVIOUS OPERATIONS</span>
-              <span>ACCESS LEVEL / PUBLIC</span>
-            </div>
-          </motion.header>
-
-          {/* MAIN ARCHIVE */}
-
-          <div className="archive-main">
-            <div className="archive-featured">
-              {/* FEATURED IMAGE */}
-
-              <motion.div
-                className="archive-featured-image"
-                initial={{ opacity: 0, y: 30, scale: 0.98 }}
-                animate={
-                  isInView
-                    ? { opacity: 1, y: 0, scale: 1 }
-                    : { opacity: 0, y: 30, scale: 0.98 }
-                }
-                transition={{
-                  duration: 1,
-                  delay: 0.2,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                {/* IMAGE */}
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    className="archive-image-wrapper"
-                    key={current.id}
-                    initial={{
-                      opacity: 0,
-                      scale: 1.02,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                    }}
-                    exit={{
-                      opacity: 0,
-                    }}
-                    transition={{
-                      duration: 0.2,
-                      ease: "easeOut",
-                    }}
-                  >
-                    <img
-                      src={current.image}
-                      alt={current.title}
-                      className="archive-main-image"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* IMAGE GRADIENT */}
-
-                <div className="archive-image-shade"></div>
-
-                {/* TOP LABEL */}
-
-                <div className="archive-image-top">
-                  <span className="archive-image-label">
-                    PREVIOUS OPERATIONS
-                  </span>
-
-                  <span className="archive-image-number">
-                    FILE / {current.id}
-                  </span>
-                </div>
-
-                {/* IMAGE CONTENT */}
-
-                <div className="archive-image-content">
-                  <div className="archive-image-text">
-                    <span className="archive-image-category">
-                      {current.category}
-                    </span>
-
-                    <h3 className="archive-image-title">{current.title}</h3>
-
-                    <p className="archive-image-subtitle">{current.subtitle}</p>
-                  </div>
-
-                  {/* VIEW FULL FRAME */}
-
-                  <button
-                    className="archive-view-button"
-                    onClick={() => setViewerOpen(true)}
-                    type="button"
-                  >
-                    <span>VIEW FULL FRAME</span>
-
-                    <span className="archive-view-arrow">↗</span>
-                  </button>
-                </div>
-
-                {/* IMAGE INDEX */}
-
-                <div className="archive-image-index">
-                  <span>{current.id}</span>
-
-                  <span className="archive-index-divider"></span>
-
-                  <span>{String(archives.length).padStart(2, "0")}</span>
-                </div>
-              </motion.div>
-
-              {/* MISSION FILES */}
-
-              <aside className="archive-selector">
-                {/* SELECTOR HEADER */}
-
-                <div className="archive-selector-header">
-                  <span>MISSION FILES</span>
-                  <span>SELECT RECORD</span>
-                </div>
-
-                {/* RECORD LIST */}
-
-                <div className="archive-selector-list">
-                  {archives.map((archive, index) => (
-                    <motion.button
-                      key={archive.id}
-                      className={`archive-selector-item ${
-                        activeArchive === index ? "active" : ""
-                      }`}
-                      initial={{ opacity: 0, x: 25 }}
-                      animate={
-                        isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 25 }
-                      }
-                      transition={{
-                        duration: 0.5,
-                        delay: 0.45 + index * 0.1,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      onClick={() => setActiveArchive(index)}
-                      aria-label={`View ${archive.title}`}
-                      aria-pressed={activeArchive === index}
-                      type="button"
-                    >
-                      {/* THUMBNAIL */}
-
-                      <div className="archive-thumbnail">
-                        <img src={archive.image} alt="" loading="lazy" />
-                      </div>
-
-                      {/* FILE DETAILS */}
-
-                      <div className="archive-selector-info">
-                        <span className="archive-selector-number">
-                          FILE / {archive.id}
-                        </span>
-
-                        <span className="archive-selector-title">
-                          {archive.title}
-                        </span>
-                      </div>
-
-                      {/* ARROW */}
-
-                      <span className="archive-selector-arrow">↗</span>
-                    </motion.button>
-                  ))}
-                </div>
-
-                {/* SELECTOR FOOTER */}
-
-                <div className="archive-selector-footer">
-                  <span>{archives.length} RECORDS FOUND</span>
-                  <span>END OF FILES</span>
-                </div>
-              </aside>
-            </div>
-
-            {/* ARCHIVE BOTTOM */}
-
-            {/* ARCHIVE BOTTOM */}
-
-            <motion.div
-              className="archive-bottom"
-              initial={{ opacity: 0, y: 10 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-              transition={{
-                duration: 0.6,
-                delay: 1.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <span>HACKHEIST / ARCHIVE</span>
-
-              <div className="archive-bottom-center">
-                <span className="archive-status-dot"></span>
-                <span>ALL RECORDS DECLASSIFIED</span>
-              </div>
-
-              <span>EST. 2025</span>
-            </motion.div>
-          </div>
+          <button
+            className={`archive-chapter-button ${
+              activeChapter === 2 ? "chapter-active" : ""
+            }`}
+            onClick={() => setActiveChapter(2)}
+          >
+            <span className="chapter-number">02</span>
+            <span className="chapter-button-label">THE EVOLUTION</span>
+          </button>
         </div>
-      </section>
 
-      {/* =========================================
-          FULLSCREEN VIEWER
-          RENDERED DIRECTLY INSIDE DOCUMENT BODY
-      ========================================= */}
+        {/* CHAPTER ONE */}
+        <div className="archive-page archive-page-one">
+          <div className="archive-chapter-heading">
+            <span>CHAPTER 01</span>
+            <h3>THE BEGINNING</h3>
+            <p>HACKHEIST 1.0</p>
+          </div>
 
-      {createPortal(
-        <AnimatePresence>
-          {viewerOpen && (
-            <motion.div
-              className="archive-viewer"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+          <motion.div
+            className="archive-wall archive-wall-one"
+            animate={{
+              opacity: activeChapter === 1 ? 1 : 0.35,
+              scale: activeChapter === 1 ? 1 : 0.96,
+              filter: activeChapter === 1 ? "blur(0px)" : "blur(1px)",
+            }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+          >
+            <div
+              className="archive-photo photo-one"
+              onClick={() => setSelectedMemory(archiveMemories.chapterOne[0])}
             >
-              {/* BACKDROP */}
+              <div className="photo-placeholder">
+                <span>MEMORY 01</span>
+              </div>
+            </div>
 
-              <div
-                className="archive-viewer-backdrop"
-                onClick={() => setViewerOpen(false)}
-              ></div>
+            <div
+              className="archive-photo photo-two"
+              onClick={() => setSelectedMemory(archiveMemories.chapterOne[1])}
+            >
+              <div className="photo-placeholder">
+                <span>MEMORY 02</span>
+              </div>
+            </div>
 
-              {/* VIEWER */}
+            <div
+              className="archive-photo photo-three"
+              onClick={() => setSelectedMemory(archiveMemories.chapterOne[2])}
+            >
+              <div className="photo-placeholder">
+                <span>MEMORY 03</span>
+              </div>
+            </div>
 
-              <div className="archive-viewer-content">
-                {/* TOP BAR */}
+            <div
+              className="archive-photo photo-four"
+              onClick={() => setSelectedMemory(archiveMemories.chapterOne[3])}
+            >
+              <div className="photo-placeholder">
+                <span>MEMORY 04</span>
+              </div>
+            </div>
 
-                <div className="archive-viewer-top">
-                  <span className="archive-viewer-file">
-                    ARCHIVE FILE / {current.id}
-                  </span>
+            <div
+              className="archive-photo photo-five"
+              onClick={() => setSelectedMemory(archiveMemories.chapterOne[4])}
+            >
+              <div className="photo-placeholder">
+                <span>MEMORY 05</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
 
-                  <button
-                    className="archive-viewer-close"
-                    onClick={() => setViewerOpen(false)}
-                    aria-label="Close fullscreen viewer"
-                    type="button"
-                  >
-                    ×
-                  </button>
-                </div>
+        {/* BOOK SPINE */}
+        <div className="archive-book-spine">
+          <span>HACKHEIST ARCHIVES</span>
+        </div>
 
-                {/* FULLSCREEN IMAGE */}
+        {/* CHAPTER TWO */}
+        <div className="archive-page archive-page-two">
+          <div className="archive-chapter-heading">
+            <span>CHAPTER 02</span>
+            <h3>THE EVOLUTION</h3>
+            <p>HACKHEIST 2.0</p>
+          </div>
 
-                <div className="archive-viewer-image-container">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={current.id}
-                      src={current.image}
-                      alt={current.title}
-                      className="archive-viewer-image"
-                      initial={{
-                        opacity: 0,
-                        scale: 1.01,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        scale: 1,
-                      }}
-                      exit={{
-                        opacity: 0,
-                      }}
-                      transition={{
-                        duration: 0.2,
-                        ease: "easeOut",
-                      }}
-                    />
-                  </AnimatePresence>
-                </div>
+          <motion.div
+  className="archive-wall archive-wall-two"
+  animate={{
+    opacity: activeChapter === 2 ? 1 : 0.35,
+    scale: activeChapter === 2 ? 1 : 0.96,
+    filter: activeChapter === 2 ? "blur(0px)" : "blur(1px)",
+  }}
+  transition={{ duration: 0.6, ease: "easeInOut" }}
+>
+  {/* MEMORY 06 */}
+  <div
+    className="archive-photo photo-one"
+    onClick={() => setSelectedMemory(archiveMemories.chapterTwo[0])}
+  >
+    <div className="photo-placeholder">
+      <span>MEMORY 06</span>
+    </div>
+  </div>
 
-                {/* BOTTOM DETAILS */}
+  {/* MEMORY 07 */}
+  <div
+    className="archive-photo photo-two"
+    onClick={() => setSelectedMemory(archiveMemories.chapterTwo[1])}
+  >
+    <div className="photo-placeholder">
+      <span>MEMORY 07</span>
+    </div>
+  </div>
 
-                <div className="archive-viewer-bottom">
-                  <div className="archive-viewer-info">
-                    <span className="archive-viewer-category">
-                      {current.category}
-                    </span>
+  {/* MEMORY 08 */}
+  <div
+    className="archive-photo photo-three"
+    onClick={() => setSelectedMemory(archiveMemories.chapterTwo[2])}
+  >
+    <div className="photo-placeholder">
+      <span>MEMORY 08</span>
+    </div>
+  </div>
 
-                    <h2>{current.title}</h2>
+  {/* MEMORY 09 */}
+  <div
+    className="archive-photo photo-four"
+    onClick={() => setSelectedMemory(archiveMemories.chapterTwo[3])}
+  >
+    <div className="photo-placeholder">
+      <span>MEMORY 09</span>
+    </div>
+  </div>
 
-                    <p>{current.subtitle}</p>
-                  </div>
+  {/* MEMORY 10 */}
+  <div
+    className="archive-photo photo-five"
+    onClick={() => setSelectedMemory(archiveMemories.chapterTwo[4])}
+  >
+    <div className="photo-placeholder">
+      <span>MEMORY 10</span>
+    </div>
+  </div>
+</motion.div>
+        </div>
+      </div>
 
-                  {/* NAVIGATION */}
+      {/* ARCHIVE FOOTER */}
+      <div className="archive-footer">
+        <span>01 — 02</span>
+        <p>THE STORY CONTINUES</p>
+        <span>HACKHEIST</span>
+      </div>
+      <AnimatePresence>
+        {selectedMemory && (
+          <motion.div
+            className="memory-viewer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedMemory(null)}
+          >
+            <motion.div
+              className="memory-viewer-content"
+              initial={{ scale: 0.85, y: 30 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.85, y: 30 }}
+              transition={{ duration: 0.4 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="memory-viewer-close"
+                onClick={() => setSelectedMemory(null)}
+              >
+                ×
+              </button>
 
-                  <div className="archive-viewer-navigation">
-                    <button
-                      className="archive-viewer-nav"
-                      onClick={previousArchive}
-                      aria-label="Previous image"
-                      type="button"
-                    >
-                      ←
-                    </button>
+              <div className="memory-viewer-navigation">
+                <button
+                  className="memory-nav-button"
+                  onClick={() => {
+                    const memories =
+                      selectedMemory.id <= 5
+                        ? archiveMemories.chapterOne
+                        : archiveMemories.chapterTwo;
 
-                    <span className="archive-viewer-counter">
-                      {current.id} / 0{archives.length}
-                    </span>
+                    const currentIndex = memories.findIndex(
+                      (memory) => memory.id === selectedMemory.id,
+                    );
 
-                    <button
-                      className="archive-viewer-nav"
-                      onClick={nextArchive}
-                      aria-label="Next image"
-                      type="button"
-                    >
-                      →
-                    </button>
-                  </div>
-                </div>
+                    const previousIndex =
+                      (currentIndex - 1 + memories.length) % memories.length;
 
-                {/* PROGRESS */}
+                    setSelectedMemory(memories[previousIndex]);
+                  }}
+                >
+                  ←
+                </button>
+              
 
-                <div className="archive-viewer-progress">
-                  {archives.map((archive, index) => (
-                    <button
-                      key={archive.id}
-                      className={`archive-progress-item ${
-                        index === activeArchive ? "active" : ""
-                      }`}
-                      onClick={() => setActiveArchive(index)}
-                      aria-label={`Go to image ${archive.id}`}
-                      type="button"
-                    >
-                      <span></span>
-                    </button>
-                  ))}
-                </div>
+              <div className="memory-viewer-image">
+                {selectedMemory.image ? (
+                  <img src={selectedMemory.image} alt={selectedMemory.title} />
+                ) : (
+                  <span>{selectedMemory.title}</span>
+                )}
+              </div>
+
+              <button
+  className="memory-nav-button"
+  onClick={() => {
+    const memories =
+      selectedMemory.id <= 5
+        ? archiveMemories.chapterOne
+        : archiveMemories.chapterTwo;
+
+    const currentIndex = memories.findIndex(
+      (memory) => memory.id === selectedMemory.id
+    );
+
+    const nextIndex = (currentIndex + 1) % memories.length;
+
+    setSelectedMemory(memories[nextIndex]);
+  }}
+>
+  →
+</button>
+</div>
+
+              <div className="memory-viewer-caption">
+                <span>FROM THE ARCHIVES</span>
+                <h3>{selectedMemory.title}</h3>
+                <p>{selectedMemory.caption}</p>
               </div>
             </motion.div>
-          )}
-        </AnimatePresence>,
-        document.body,
-      )}
-    </>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 }
-
-export default CinematicArchive;
