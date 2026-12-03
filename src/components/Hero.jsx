@@ -3,10 +3,46 @@ import "../css/Hero.css";
 
 const TARGET_TITLE = "HACKHEIST";
 const CIPHER_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
+const REVEAL_VIDEO_TIME_SEC = 8.85;
+const FALLBACK_REVEAL_MS = 11500;
 
-function Hero() {
+function Hero({ onEnterLaptop }) {
   const [titleText, setTitleText] = useState(TARGET_TITLE);
+  const [isRevealed, setIsRevealed] = useState(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return true;
+    }
+    return false;
+  });
   const intervalRef = useRef(null);
+  const videoRef = useRef(null);
+  const revealedRef = useRef(isRevealed);
+
+  useEffect(() => {
+    revealedRef.current = isRevealed;
+    if (isRevealed && typeof onEnterLaptop === "function") {
+      onEnterLaptop(true);
+    }
+  }, [isRevealed, onEnterLaptop]);
+
+  const triggerReveal = useCallback(() => {
+    if (!revealedRef.current) {
+      revealedRef.current = true;
+      setIsRevealed(true);
+    }
+  }, []);
+
+  const handleSkipIntro = useCallback(() => {
+    const video = videoRef.current;
+    if (video && Number.isFinite(video.duration) && video.duration > 0.2) {
+      video.currentTime = Math.max(0, video.duration - 0.05);
+      video.pause();
+    }
+    triggerReveal();
+  }, [triggerReveal]);
 
   const runCipherReveal = useCallback(() => {
     if (
@@ -40,15 +76,91 @@ function Hero() {
   }, []);
 
   useEffect(() => {
-    const startTimer = setTimeout(runCipherReveal, 350);
+    if (isRevealed) return undefined;
+
+    let rafId = null;
+    let cancelled = false;
+
+    const checkVideoTime = () => {
+      if (cancelled) return;
+      const video = videoRef.current;
+      if (video && video.currentTime >= REVEAL_VIDEO_TIME_SEC) {
+        triggerReveal();
+        return;
+      }
+      rafId = requestAnimationFrame(checkVideoTime);
+    };
+
+    rafId = requestAnimationFrame(checkVideoTime);
+
+    const fallbackTimer = setTimeout(() => {
+      if (!cancelled) triggerReveal();
+    }, FALLBACK_REVEAL_MS);
+
+    // If user starts scrolling during intro, smoothly enter the laptop immediately
+    const onScroll = () => {
+      if (!cancelled && window.scrollY > 36) {
+        handleSkipIntro();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const video = videoRef.current;
+    if (video) {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          if (!cancelled) triggerReveal();
+        });
+      }
+    }
+
+    return () => {
+      cancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      clearTimeout(fallbackTimer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [isRevealed, triggerReveal, handleSkipIntro]);
+
+  useEffect(() => {
+    if (!isRevealed) return undefined;
+    const startTimer = setTimeout(runCipherReveal, 260);
     return () => {
       clearTimeout(startTimer);
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [runCipherReveal]);
+  }, [isRevealed, runCipherReveal]);
 
   return (
-    <section className="hero">
+    <section className={`hero ${isRevealed ? "hero--revealed" : "hero--intro"}`}>
+      <video
+        ref={videoRef}
+        className="hero-bg-video"
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        onEnded={triggerReveal}
+        onError={triggerReveal}
+        aria-hidden="true"
+      >
+        <source src="/assets/hero-bg.mp4" type="video/mp4" />
+      </video>
+
+      <div className="hero-video-overlay" aria-hidden="true"></div>
+      <div className="hero-laptop-portal" aria-hidden="true"></div>
+
+      {!isRevealed && (
+        <button
+          type="button"
+          className="hero-skip-btn"
+          onClick={handleSkipIntro}
+        >
+          Skip Intro →
+        </button>
+      )}
+
       <div className="hero-grid"></div>
 
       <div className="hero-particles">
