@@ -7,29 +7,143 @@
 
 .hero {
   width: 100%;
-  min-height: calc(100vh - var(--navbar-height));
-  min-height: calc(100svh - var(--navbar-height));
+  min-height: 100vh;
+  min-height: 100svh;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 60px 5%;
+  padding: 96px 5% 60px;
   position: relative;
+  z-index: 2;
+  isolation: isolate;
   overflow: hidden;
 
+  background-color: var(--color-bg);
+  transition: background-color 0.6s ease;
+}
+
+.hero--revealed {
+  background-color: transparent;
+}
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.hero--revealed .hero-bg-video {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background:
     radial-gradient(
       circle at 50% 40%,
       rgba(214, 40, 40, 0.15),
-      transparent 45%
+      transparent 48%
     ),
     radial-gradient(
       circle at 15% 80%,
-      rgba(120, 0, 0, 0.12),
-      transparent 35%
+      rgba(120, 0, 0, 0.14),
+      transparent 40%
     ),
-    var(--color-bg);
+    linear-gradient(
+      to bottom,
+      rgba(8, 8, 8, 0.45) 0%,
+      rgba(8, 8, 8, 0.35) 55%,
+      rgba(8, 8, 8, 0.85) 100%
+    );
+  transition: opacity 1.3s ease;
+}
+
+.hero--intro .hero-video-overlay {
+  opacity: 0.08;
+}
+
+.hero--revealed .hero-video-overlay {
+  opacity: 0.18;
+}
+
+.hero-skip-btn {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 12;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(12, 12, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-skip-btn:hover {
+  background: rgba(214, 40, 40, 0.28);
+  border-color: #ff3b3b;
+  transform: translateY(-1px);
+}
+
+.hero-laptop-portal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(680px, 88vw);
+  aspect-ratio: 16 / 10;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 18px;
+  transform: translate(-50%, -50%) scale(0.14);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 160, 92, 0.36) 0%,
+    rgba(214, 40, 40, 0.26) 42%,
+    transparent 74%
+  );
+  box-shadow:
+    0 0 60px rgba(255, 120, 60, 0.35),
+    inset 0 0 40px rgba(255, 180, 110, 0.22);
+}
+
+.hero--revealed .hero-laptop-portal {
+  animation: heroPortalBurst 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero--intro .hero-grid,
+.hero--intro .hero-particles,
+.hero--intro .hero-vault {
+  opacity: 0;
+}
+
+.hero--revealed .hero-grid,
+.hero--revealed .hero-particles {
+  transition: opacity 1.1s ease 0.25s;
+}
+
+.hero--revealed .hero-vault {
+  transition: opacity 1.2s ease 0.3s;
 }
 
 
@@ -44,6 +158,21 @@
   text-align: center;
   position: relative;
   z-index: 5;
+  transform-origin: 50% 52%;
+  will-change: transform, opacity;
+}
+
+.hero--intro .hero-content {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: perspective(1100px) translate3d(0, 0, -40px) scale(0.94);
+}
+
+.hero--revealed .hero-content {
+  visibility: visible;
+  pointer-events: auto;
+  animation: heroLaptopEmerge 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
 
@@ -60,8 +189,18 @@
   color: var(--color-primary);
 
   margin-bottom: 24px;
+}
 
-  animation: fadeInUp 0.8s ease both;
+.hero--intro .hero-tagline,
+.hero--intro .hero-content h1.hero-headline,
+.hero--intro .hero-description,
+.hero--intro .hero-buttons {
+  opacity: 0;
+  animation: none;
+}
+
+.hero--revealed .hero-tagline {
+  animation: heroChildEmerge 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
 
@@ -80,8 +219,10 @@
   letter-spacing: -1px;
 
   color: var(--color-text);
+}
 
-  animation: fadeInUp 0.9s ease 0.15s both;
+.hero--revealed .hero-content h1.hero-headline {
+  animation: heroChildEmerge 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
 
 .hero-ultimate {
@@ -307,8 +448,10 @@
   line-height: 1.8;
 
   margin-top: 24px;
+}
 
-  animation: fadeInUp 1s ease 0.4s both;
+.hero--revealed .hero-description {
+  animation: heroChildEmerge 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
 }
 
 
@@ -323,8 +466,10 @@
   gap: 20px;
 
   margin-top: 35px;
+}
 
-  animation: fadeInUp 1s ease 0.6s both;
+.hero--revealed .hero-buttons {
+  animation: heroChildEmerge 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
 }
 
 
@@ -401,7 +546,7 @@
   position: absolute;
   inset: 0;
 
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
 
   background-image:
@@ -454,7 +599,7 @@
 
   transform: translate(-50%, -50%);
 
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
 
   opacity: 0.44;
@@ -590,7 +735,7 @@
   position: absolute;
   inset: 0;
 
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   overflow: hidden;
 }
@@ -681,6 +826,47 @@
 /* ==========================================
    ENTRANCE ANIMATIONS
 ========================================== */
+
+@keyframes heroLaptopEmerge {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroChildEmerge {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.92);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes heroPortalBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.14);
+  }
+
+  28% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.68);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+}
 
 @keyframes fadeInUp {
   from {
@@ -824,6 +1010,8 @@
   .vault-ring,
   .vault-scan,
   .hero-particles span,
+  .hero-laptop-portal,
+  .hero-content,
   .hero-tagline,
   .hero-content h1,
   .hero-ultimate,
@@ -837,12 +1025,20 @@
     animation: none;
   }
 
+  .hero-content,
   .hero-tagline,
   .hero-content h1,
   .hero-description,
   .hero-buttons {
     opacity: 1;
+    visibility: visible;
     transform: none;
+    filter: none;
+    clip-path: none;
+  }
+
+  .hero-laptop-portal {
+    opacity: 0;
   }
 } 
 

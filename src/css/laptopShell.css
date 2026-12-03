@@ -1,0 +1,262 @@
+/* ==========================================
+   LAPTOP OS VIEWPORT SHELL
+   Makes the entire website feel like it runs
+   inside the zoomed-in laptop screen.
+========================================== */
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Navbar slides smoothly inside once zoomed into the laptop screen */
+.app-shell .navbar-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.app-shell--intro .navbar-wrapper {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-shell--inside .navbar-wrapper {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity 0.75s ease 0.15s, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+/* Fixed laptop bezel + glass overlay framing the entire site */
+.laptop-os-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-shell--inside .laptop-os-frame {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Outer aluminum/graphite laptop bezel */
+.laptop-os-bezel {
+  position: absolute;
+  inset: 0;
+  border: 6px solid #121216;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 2px rgba(214, 40, 40, 0.14),
+    inset 0 0 42px rgba(0, 0, 0, 0.72),
+    0 0 0 12px #09090b;
+}
+
+/* Tiny centered webcam housing at the top bezel */
+.laptop-os-webcam {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 11px;
+  background: #0d0d11;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.laptop-os-lens {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a3441 0%, #090b0e 70%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.laptop-os-led {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff3b3b;
+  box-shadow: 0 0 8px #ff3b3b;
+  animation: laptopLedPulse 2.4s ease-in-out infinite;
+}
+
+/* Subtle diagonal screen glass sheen + ultra-faint micro scanlines */
+.laptop-os-glass {
+  position: absolute;
+  inset: 6px;
+  border-radius: 9px;
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.028) 0%,
+      rgba(255, 255, 255, 0.008) 18%,
+      transparent 34%,
+      transparent 76%,
+      rgba(214, 40, 40, 0.02) 100%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Boot scanline sweep when entering the laptop */
+.laptop-os-boot-sweep {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 3px;
+  top: -10px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 59, 59, 0.85) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 24px rgba(255, 59, 59, 0.9), 0 0 60px rgba(214, 40, 40, 0.55);
+  opacity: 0;
+}
+
+.app-shell--inside .laptop-os-boot-sweep {
+  animation: laptopBootSweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.05s 1;
+}
+
+/* Tiny bottom-left OS telemetry tag & bottom-right Replay button */
+.laptop-os-status {
+  position: absolute;
+  bottom: 14px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(10, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.laptop-os-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff3b3b;
+  box-shadow: 0 0 8px #ff3b3b;
+}
+
+.laptop-replay-btn {
+  position: fixed;
+  bottom: 14px;
+  right: 18px;
+  z-index: 1510;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(12, 12, 16, 0.78);
+  border: 1px solid rgba(214, 40, 40, 0.38);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.laptop-replay-btn:hover {
+  background: rgba(214, 40, 40, 0.25);
+  border-color: #ff3b3b;
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(214, 40, 40, 0.35);
+}
+
+@keyframes laptopLedPulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes laptopBootSweep {
+  0% {
+    top: 0%;
+    opacity: 0.95;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .laptop-os-bezel {
+    border-width: 3px;
+    border-radius: 8px;
+  }
+
+  .laptop-os-webcam {
+    width: 48px;
+    height: 8px;
+    top: 2px;
+  }
+
+  .laptop-os-status {
+    display: none;
+  }
+
+  .laptop-replay-btn {
+    bottom: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell--intro .navbar-wrapper,
+  .app-shell--inside .navbar-wrapper,
+  .laptop-os-frame {
+    transition: none;
+  }
+
+  .laptop-os-boot-sweep,
+  .laptop-os-led {
+    animation: none;
+  }
+}
