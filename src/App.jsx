@@ -3,7 +3,7 @@ import FloatingMoney from "./components/FloatingMoney";
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 // import CountDown from './components/CountDown'
-import About from "./components/About";
+// import About from "./components/About";
 // import Tracks from "./components/Tracks";
 // import Prizes from "./components/Prizes";
 // import Timeline from "./components/Timeline";
@@ -18,6 +18,7 @@ import CinematicTracks from "./components/CinematicTracks";
 import CinematicTimeline from "./components/CinematicTimeline";
 
 import CinematicPrizes from './components/CinematicPrizes'
+import CinematicAbout from "./components/CinematicAbout";
 
 function App() {
   return (
@@ -30,7 +31,8 @@ function App() {
       <Navbar />
       <Hero/>
       {/* <CountDown/> */}
-      <About/>
+      {/* <About/> */}
+      <CinematicAbout/>
       {/* <Prizes/> */}
       <CinematicPrizes/>
       {/* <Tracks/> */}
