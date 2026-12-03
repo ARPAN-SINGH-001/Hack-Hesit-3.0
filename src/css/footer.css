@@ -4,6 +4,7 @@
 
 .footer-section {
   position: relative;
+  z-index: 2;
 
   background: #050505;
   color: #ffffff;

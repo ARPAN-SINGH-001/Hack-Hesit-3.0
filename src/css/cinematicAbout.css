@@ -4,6 +4,7 @@
   --pointer-y: 35%;
 
   position: relative;
+  z-index: 2;
   width: 100%;
   padding: 88px 0 65px;
   overflow: hidden;

@@ -5,9 +5,10 @@
 
 .cinematic-organizers {
   position: relative;
+  z-index: 2;
   width: 100%;
   overflow: hidden;
-  background: #111210;
+  background: rgba(17, 18, 16, 0.78);
   color: #e9e5dc;
   padding: 120px 24px;
 }
