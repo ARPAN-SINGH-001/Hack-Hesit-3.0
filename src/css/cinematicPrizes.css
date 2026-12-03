@@ -5,13 +5,14 @@
   --gold: #f4cf72;
   --cyan: #78e9ed;
   position: relative;
+  z-index: 2;
   isolation: isolate;
   min-height: 100vh;
   padding: 28px 6% 22px;
   overflow: hidden;
   color: #f5f3f0;
   background:
-    radial-gradient(ellipse at 50% 48%, #241316 0%, #100d10 42%, #070709 100%);
+    radial-gradient(ellipse at 50% 48%, rgba(36, 19, 22, 0.8) 0%, rgba(16, 13, 16, 0.82) 42%, rgba(7, 7, 9, 0.85) 100%);
   font-family: 'Rajdhani', sans-serif;
 }
 

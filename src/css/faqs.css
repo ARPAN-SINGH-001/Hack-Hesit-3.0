@@ -4,9 +4,10 @@
 
 .faqs {
   position: relative;
+  z-index: 2;
   width: 100%;
   padding: 140px 8%;
-  background: #111210;
+  background: rgba(17, 18, 16, 0.78);
   color: #e9e5dc;
   overflow: hidden;
   isolation: isolate;
@@ -71,7 +72,7 @@
   max-width: 380px;
   font-size: 14px;
   line-height: 1.9;
-  color: #77766f;
+  color: #a8a69e;
   margin-bottom: 8px;
 }
 

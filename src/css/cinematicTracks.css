@@ -6,10 +6,11 @@
 
 .cinematic-tracks {
   position: relative;
+  z-index: 2;
   width: 100%;
   padding: 120px 0 100px;
   overflow: hidden;
-  background: #111210;
+  background: rgba(17, 18, 16, 0.78);
   color: #e9e5dc;
   isolation: isolate;
 }

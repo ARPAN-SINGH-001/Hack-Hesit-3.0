@@ -47,7 +47,7 @@ function Prizes() {
   const allUnlocked = unlocked.length === prizes.length;
 
   return (
-    <section className={`core-extraction ${breached ? "breach-active" : ""}`}>
+    <section id="prizes" className={`core-extraction ${breached ? "breach-active" : ""}`}>
       <div className="core-grid" />
       <div className="core-vignette" />
       <div className="ambient ambient-one" />

@@ -75,7 +75,7 @@ export default function CinematicArchive() {
   const [selectedMemory, setSelectedMemory] = useState(null);
 
   return (
-    <section className="cinematic-archive">
+    <section id="past-heists" className="cinematic-archive">
       {/* ARCHIVE INTRO */}
       <div className="archive-intro">
         <span className="archive-eyebrow">THE MEMORY ARCHIVE</span>

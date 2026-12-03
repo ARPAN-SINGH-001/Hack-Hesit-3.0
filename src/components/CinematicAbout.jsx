@@ -48,6 +48,7 @@ export default function CinematicAbout() {
 
   return (
     <section
+      id="about"
       className="cinematic-about"
       ref={sectionRef}
       onPointerMove={handlePointerMove}

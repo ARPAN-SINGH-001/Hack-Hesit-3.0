@@ -69,20 +69,231 @@
    MAIN HEADING
 ========================================== */
 
-.hero-content h1 {
-  font-size: clamp(3rem, 8vw, 7rem);
+.hero-content h1.hero-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Orbitron', var(--font-heading);
+  font-size: clamp(2.8rem, 7.6vw, 6.4rem);
   font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -3px;
+  line-height: 1;
+  letter-spacing: -1px;
 
   color: var(--color-text);
 
-  animation: fadeInUp 1s ease 0.2s both;
+  animation: fadeInUp 0.9s ease 0.15s both;
 }
 
-.hero-content h1 span {
-  display: block;
-  color: var(--color-primary);
+.hero-ultimate {
+  display: inline-block;
+  font-family: 'Rajdhani', var(--font-heading);
+  font-size: clamp(1.15rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: clamp(6px, 1.3vw, 14px);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+
+  background: linear-gradient(
+    90deg,
+    #9ca3af 0%,
+    #ffffff 35%,
+    #ff7a7a 50%,
+    #ffffff 65%,
+    #9ca3af 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  animation: heroUltimateSweep 5s linear infinite;
+}
+
+.hero-title-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 22px);
+  padding: 6px 8px 16px;
+  cursor: pointer;
+}
+
+.hero-bracket {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2.2rem, 5.5vw, 4.8rem);
+  font-weight: 400;
+  color: rgba(255, 59, 59, 0.55);
+  text-shadow: 0 0 18px rgba(214, 40, 40, 0.5);
+  transition: transform 0.35s ease, color 0.35s ease;
+  animation: heroBracketPulse 3.2s ease-in-out infinite alternate;
+}
+
+.hero-title-stage:hover .hero-bracket-left {
+  transform: translateX(-6px);
+  color: #ff4d4d;
+}
+
+.hero-title-stage:hover .hero-bracket-right {
+  transform: translateX(6px);
+  color: #ff4d4d;
+}
+
+.hero-title-glitch {
+  position: relative;
+  display: inline-block;
+  letter-spacing: clamp(2px, 0.45vw, 6px);
+
+  background: linear-gradient(
+    110deg,
+    #d62828 0%,
+    #ff3b3b 28%,
+    #ffffff 48%,
+    #ff2e2e 65%,
+    #991b1b 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0 0 24px rgba(214, 40, 40, 0.55));
+  animation:
+    heroTitleShimmer 4.5s ease-in-out infinite,
+    heroTitleFloat 6s ease-in-out infinite;
+}
+
+.hero-title-glitch::before,
+.hero-title-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-title-glitch::before {
+  color: #ff3b3b;
+  text-shadow: -2px 0 rgba(255, 45, 45, 0.85);
+  animation: heroGlitchSliceTop 5.5s infinite;
+}
+
+.hero-title-glitch::after {
+  color: #78e9ed;
+  text-shadow: 2px 0 rgba(120, 233, 237, 0.65);
+  animation: heroGlitchSliceBottom 5.5s infinite;
+}
+
+.hero-title-laser {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 59, 59, 0.9) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(255, 40, 40, 0.85);
+  animation: heroLaserPulse 3.4s ease-in-out infinite;
+}
+
+@keyframes heroUltimateSweep {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes heroTitleShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 20px rgba(214, 40, 40, 0.45));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 34px rgba(255, 59, 59, 0.75));
+  }
+}
+
+@keyframes heroTitleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes heroBracketPulse {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes heroLaserPulse {
+  0%, 100% {
+    transform: scaleX(0.55);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroGlitchSliceTop {
+  0%, 91%, 100% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 100% 0);
+  }
+  92% {
+    opacity: 0.75;
+    transform: translate(-3px, -1px);
+    clip-path: inset(15% 0 55% 0);
+  }
+  94% {
+    opacity: 0.55;
+    transform: translate(3px, 1px);
+    clip-path: inset(40% 0 30% 0);
+  }
+  96% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes heroGlitchSliceBottom {
+  0%, 92%, 100% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(100% 0 0 0);
+  }
+  93% {
+    opacity: 0.5;
+    transform: translate(3px, 1px);
+    clip-path: inset(58% 0 12% 0);
+  }
+  95% {
+    opacity: 0.4;
+    transform: translate(-2px, -1px);
+    clip-path: inset(72% 0 5% 0);
+  }
+  97% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(100% 0 0 0);
+  }
 }
 
 
@@ -246,7 +457,7 @@
   z-index: 2;
   pointer-events: none;
 
-  opacity: 0.25;
+  opacity: 0.44;
 
   border-radius: 50%;
 }
@@ -493,9 +704,19 @@
     padding: 40px 20px;
   }
 
-  .hero-content h1 {
-    font-size: clamp(2.5rem, 12vw, 5rem);
-    letter-spacing: -2px;
+  .hero-content h1,
+  .hero-content h1.hero-headline {
+    font-size: clamp(2rem, 9.5vw, 4.2rem);
+    letter-spacing: -1px;
+  }
+
+  .hero-ultimate {
+    font-size: clamp(0.95rem, 3.2vw, 1.35rem);
+    letter-spacing: 5px;
+  }
+
+  .hero-bracket {
+    font-size: clamp(1.6rem, 7vw, 3rem);
   }
 
   .hero-tagline {
@@ -524,7 +745,7 @@
 
   .hero-vault {
     width: clamp(260px, 75vw, 350px);
-    opacity: 0.2;
+    opacity: 0.34;
   }
 }
 
@@ -538,9 +759,24 @@
     padding: 35px 16px;
   }
 
-  .hero-content h1 {
-    font-size: clamp(2.3rem, 11vw, 3.5rem);
-    letter-spacing: -1.5px;
+  .hero-content h1,
+  .hero-content h1.hero-headline {
+    font-size: clamp(1.7rem, 8.4vw, 2.75rem);
+    letter-spacing: 0;
+  }
+
+  .hero-ultimate {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+
+  .hero-title-stage {
+    gap: 6px;
+  }
+
+  .hero-bracket {
+    font-size: 1.5rem;
   }
 
   .hero-tagline {
@@ -560,7 +796,7 @@
   .hero-vault {
     width: 75vw;
     max-width: 300px;
-    opacity: 0.15;
+    opacity: 0.28;
   }
 
   .vault-ring {
@@ -590,6 +826,12 @@
   .hero-particles span,
   .hero-tagline,
   .hero-content h1,
+  .hero-ultimate,
+  .hero-title-glitch,
+  .hero-title-glitch::before,
+  .hero-title-glitch::after,
+  .hero-bracket,
+  .hero-title-laser,
   .hero-description,
   .hero-buttons {
     animation: none;

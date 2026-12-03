@@ -6,6 +6,7 @@
 
 .cinematic-archive {
   position: relative;
+  z-index: 2;
   width: 100%;
   min-height: 100vh;
   padding: 140px 5% 100px;
@@ -14,10 +15,10 @@
   background:
     radial-gradient(
       ellipse at 50% 35%,
-      rgba(130, 104, 62, 0.08),
+      rgba(130, 104, 62, 0.1),
       transparent 55%
     ),
-    #080807;
+    rgba(8, 8, 7, 0.8);
 
   color: #e8dfcf;
 }
@@ -62,7 +63,7 @@
 .archive-intro p {
   margin-top: 28px;
 
-  color: rgba(232, 223, 207, 0.5);
+  color: rgba(232, 223, 207, 0.72);
   font-size: 14px;
   line-height: 1.8;
   letter-spacing: 1px;
