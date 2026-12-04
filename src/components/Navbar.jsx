@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Handshake, Menu, X } from "lucide-react";
 import "../css/Navbar.css";
 
 const NAV_ITEMS = [
@@ -11,6 +11,8 @@ const NAV_ITEMS = [
   { label: "Crew", href: "#organizers" },
   { label: "FAQs", href: "#faqs" },
 ];
+
+const SPONSOR_FORM_URL = "https://forms.gle/JUu5YQLKieGhbqzJ9";
 
 function HackHeistLogo() {
   return (
@@ -134,8 +136,18 @@ function Navbar() {
           ))}
         </div>
 
-        {/* Minimal CTA + Mobile Toggle */}
+        {/* Sponsor Us + Register CTA + Mobile Toggle */}
         <div className="nav-actions">
+          <a
+            href={SPONSOR_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-sponsor-btn"
+          >
+            <Handshake className="nav-sponsor-icon" size={14} strokeWidth={2.1} />
+            <span>Sponsor Us</span>
+          </a>
+
           <a href="#register" className="nav-cta-btn">
             <span>Register</span>
             <ArrowUpRight className="nav-cta-icon" size={14} strokeWidth={2.2} />
@@ -173,14 +185,27 @@ function Navbar() {
           ))}
         </div>
 
-        <a
-          href="#register"
-          className="nav-mobile-cta"
-          onClick={handleLinkClick}
-        >
-          <span>Register</span>
-          <ArrowUpRight size={15} strokeWidth={2.2} />
-        </a>
+        <div className="nav-mobile-actions">
+          <a
+            href={SPONSOR_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-mobile-sponsor"
+            onClick={handleLinkClick}
+          >
+            <Handshake size={15} strokeWidth={2.1} />
+            <span>Sponsor Us</span>
+          </a>
+
+          <a
+            href="#register"
+            className="nav-mobile-cta"
+            onClick={handleLinkClick}
+          >
+            <span>Register</span>
+            <ArrowUpRight size={15} strokeWidth={2.2} />
+          </a>
+        </div>
       </div>
     </header>
   );

@@ -1,6 +1,5 @@
-/* =========================================
-   NAVBAR - MINIMAL HACKHEIST 3.0
-========================================= */
+
+
 
 .navbar-wrapper {
   position: sticky;
@@ -35,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
 /* =========================================
@@ -136,7 +135,7 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 .nav-link-item {
@@ -173,7 +172,7 @@
 }
 
 /* =========================================
-   MINIMAL CTA & MOBILE TOGGLE
+   SPONSOR US + REGISTER CTA & MOBILE TOGGLE
 ========================================= */
 
 .nav-actions {
@@ -183,6 +182,53 @@
   flex-shrink: 0;
 }
 
+/* Glassmorphic Secondary Pill Button for Sponsor Us */
+.nav-sponsor-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f4f4f5;
+  text-decoration: none;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.nav-sponsor-icon {
+  color: #fbbf24;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-sponsor-btn:hover {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+  transform: translateY(-1px);
+}
+
+.nav-sponsor-btn:hover .nav-sponsor-icon {
+  color: #fde047;
+  transform: scale(1.1);
+}
+
+/* Primary Heist Red CTA Button */
 .nav-cta-btn {
   display: inline-flex;
   align-items: center;
@@ -193,6 +239,7 @@
   background: rgba(214, 40, 40, 0.12);
   border: 1px solid rgba(255, 59, 59, 0.48);
   color: #ffffff;
+  text-decoration: none;
 
   font-size: 0.72rem;
   font-weight: 700;
@@ -232,7 +279,9 @@
   height: 36px;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
   color: #ffffff;
+  cursor: pointer;
   transition: border-color var(--transition-fast);
 }
 
@@ -261,9 +310,9 @@
 }
 
 .nav-mobile-drawer.open {
-  max-height: 460px;
+  max-height: 520px;
   opacity: 1;
-  padding: 16px 5% 20px;
+  padding: 16px 5% 22px;
 }
 
 .nav-mobile-gdg {
@@ -293,6 +342,7 @@
   letter-spacing: 1.3px;
   text-transform: uppercase;
   color: #e4e4e7;
+  text-decoration: none;
   transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
@@ -301,18 +351,49 @@
   color: #ffffff;
 }
 
+.nav-mobile-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.nav-mobile-sponsor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 14px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+  text-decoration: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nav-mobile-sponsor:hover {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
 .nav-mobile-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 11px 16px;
+  padding: 11px 14px;
   border-radius: 999px;
   background: #d62828;
   color: #ffffff;
-  font-size: 0.75rem;
+  text-decoration: none;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
 }
 
@@ -320,13 +401,13 @@
    RESPONSIVE BREAKPOINTS
 ========================================= */
 
-@media (max-width: 1060px) {
+@media (max-width: 1160px) {
   .nav-links {
-    gap: 18px;
+    gap: 16px;
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1020px) {
   .nav-links {
     display: none;
   }
@@ -340,9 +421,10 @@
   }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 640px) {
   .nav-brand-sep,
   .nav-gdg-badge,
+  .nav-sponsor-btn,
   .nav-cta-btn {
     display: none;
   }
@@ -352,7 +434,8 @@
     letter-spacing: 1.5px;
   }
 
-  .nav-mobile-links {
+  .nav-mobile-links,
+  .nav-mobile-actions {
     grid-template-columns: 1fr;
   }
 }
