@@ -94,7 +94,7 @@
 }
 
 .ch-edition {
-  color: #756b68;
+  color: #b8aaa4;
 }
 
 .ch-hero {
@@ -139,8 +139,8 @@
 .ch-description {
   max-width: 440px;
   margin: 25px 0 0;
-  color: #aaa19b;
-  font-size: 13px;
+  color: #e2dad4;
+  font-size: 14.5px;
   line-height: 1.9;
   font-weight: 400;
 }
@@ -246,7 +246,7 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  color: #8d817b;
+  color: #c2b6af;
   font-size: 8px;
   letter-spacing: 1.4px;
 }
@@ -368,8 +368,8 @@
 .ch-stat-label {
   display: block;
   margin-top: 10px;
-  color: #89807b;
-  font-size: 8px;
+  color: #cfc5be;
+  font-size: 10px;
   letter-spacing: 1.5px;
 }
 
@@ -412,24 +412,24 @@
 
 .ch-mission-text p {
   margin: 0 0 15px;
-  color: #a69c95;
-  font-size: 12px;
+  color: #dcd3cc;
+  font-size: 13.5px;
   line-height: 1.9;
 }
 
 .ch-signoff {
   display: block;
   margin-top: 22px;
-  color: #b53a40;
-  font-size: 8px;
+  color: #e0555c;
+  font-size: 10px;
   letter-spacing: 1.7px;
 }
 
 .ch-bottomline {
   padding-top: 19px;
   border-top: 1px solid rgba(205, 190, 180, 0.13);
-  color: #756d68;
-  font-size: 8px;
+  color: #bfb4ad;
+  font-size: 10px;
   letter-spacing: 1.2px;
 }
 
@@ -520,7 +520,7 @@
   }
 
   .ch-description {
-    font-size: 12px;
+    font-size: 13.5px;
   }
 
   .ch-scene {
