@@ -310,7 +310,9 @@
 }
 
 .nav-mobile-drawer.open {
-  max-height: 520px;
+  max-height: calc(100vh - 68px);
+  max-height: calc(100dvh - 68px);
+  overflow-y: auto;
   opacity: 1;
   padding: 16px 5% 22px;
 }
@@ -401,13 +403,17 @@
    RESPONSIVE BREAKPOINTS
 ========================================= */
 
-@media (max-width: 1160px) {
+@media (max-width: 1200px) {
   .nav-links {
     gap: 16px;
   }
+
+  .nav-link-item {
+    letter-spacing: 1.4px;
+  }
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   .nav-links {
     display: none;
   }
@@ -421,9 +427,14 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 780px) {
   .nav-brand-sep,
-  .nav-gdg-badge,
+  .nav-gdg-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
   .nav-sponsor-btn,
   .nav-cta-btn {
     display: none;

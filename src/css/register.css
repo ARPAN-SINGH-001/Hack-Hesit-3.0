@@ -324,7 +324,13 @@
 @media (max-width: 480px) {
 
   .register-content h2 {
-    font-size: 36px;
+    font-size: clamp(28px, 9.2vw, 36px);
+  }
+
+  .register-button {
+    max-width: 100%;
+    gap: 14px;
+    padding: 16px 22px;
   }
 
   .register-label {
