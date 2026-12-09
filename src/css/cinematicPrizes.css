@@ -11,8 +11,7 @@
   padding: 28px 6% 22px;
   overflow: hidden;
   color: #f5f3f0;
-  background:
-    radial-gradient(ellipse at 50% 48%, rgba(36, 19, 22, 0.8) 0%, rgba(16, 13, 16, 0.82) 42%, rgba(7, 7, 9, 0.85) 100%);
+  background: transparent;
   font-family: 'Rajdhani', sans-serif;
 }
 
@@ -29,7 +28,8 @@
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black, transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
 }
 
 .core-vignette {
@@ -37,7 +37,7 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse, transparent 35%, rgba(0, 0, 0, 0.65) 100%);
+  background: transparent;
 }
 
 .ambient {

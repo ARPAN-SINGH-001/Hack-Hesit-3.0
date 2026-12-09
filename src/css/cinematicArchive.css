@@ -12,13 +12,7 @@
   padding: 140px 5% 100px;
   overflow: hidden;
 
-  background:
-    radial-gradient(
-      ellipse at 50% 35%,
-      rgba(130, 104, 62, 0.1),
-      transparent 55%
-    ),
-    rgba(8, 8, 7, 0.8);
+  background: transparent;
 
   color: #e8dfcf;
 }
@@ -890,23 +884,7 @@ transition:
 ========================================== */
 
 .cinematic-archive {
-  background:
-    radial-gradient(
-      ellipse at 8% 50%,
-      rgba(122, 16, 24, 0.12),
-      transparent 45%
-    ),
-    radial-gradient(
-      ellipse at 92% 50%,
-      rgba(122, 16, 24, 0.12),
-      transparent 45%
-    ),
-    radial-gradient(
-      ellipse at 50% 35%,
-      rgba(130, 104, 62, 0.08),
-      transparent 55%
-    ),
-    #080807;
+  background: transparent;
 }
 
 

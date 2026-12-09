@@ -1828,7 +1828,7 @@
   z-index: 2;
   width: 100%;
   overflow: hidden;
-  background: rgba(17, 18, 16, 0.78);
+  background: transparent;
   color: #e9e5dc;
   padding: 120px 24px;
 }
