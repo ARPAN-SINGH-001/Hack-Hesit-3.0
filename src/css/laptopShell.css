@@ -1,4 +1,4 @@
-/* ==========================================
+/* /* ==========================================
    LAPTOP OS VIEWPORT SHELL
    Makes the entire website feel like it runs
    inside the zoomed-in laptop screen.
@@ -89,12 +89,12 @@
 }
 
 .laptop-os-led {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: #ff3b3b;
-  box-shadow: 0 0 8px #ff3b3b;
-  animation: laptopLedPulse 2.4s ease-in-out infinite;
+  box-shadow: 0 0 8px 1px #ff3b3b;
+  animation: laptopLedBlink 1.2s ease-in-out infinite;
 }
 
 /* Subtle diagonal screen glass sheen + ultra-faint micro scanlines */
@@ -204,12 +204,22 @@
   box-shadow: 0 0 18px rgba(214, 40, 40, 0.35);
 }
 
-@keyframes laptopLedPulse {
-  0%, 100% {
-    opacity: 0.55;
-  }
-  50% {
+/* Clear on/off blink for the red webcam LED */
+@keyframes laptopLedBlink {
+  0%, 45% {
     opacity: 1;
+    background: #ff3b3b;
+    box-shadow: 0 0 8px 1px #ff3b3b;
+  }
+  55%, 90% {
+    opacity: 0.15;
+    background: #5a1414;
+    box-shadow: none;
+  }
+  100% {
+    opacity: 1;
+    background: #ff3b3b;
+    box-shadow: 0 0 8px 1px #ff3b3b;
   }
 }
 

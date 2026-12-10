@@ -465,18 +465,19 @@
 
 /* Responsive */
 
-@media (max-width: 850px) {
+@media (max-width: 900px) {
   .cinematic-about {
     padding: 70px 0 50px;
   }
 
   .ch-hero {
-    gap: 32px;
+    grid-template-columns: 1fr;
+    gap: 36px;
     padding: 52px 0 45px;
   }
 
   .ch-copy h2 {
-    font-size: clamp(32px, 5vw, 45px);
+    font-size: clamp(32px, 5.5vw, 48px);
     letter-spacing: -1.8px;
   }
 
@@ -485,7 +486,8 @@
   }
 
   .ch-mission-content {
-    gap: 35px;
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 
@@ -500,6 +502,8 @@
 
   .ch-topline {
     align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 16px;
   }
 
   .ch-kicker,
@@ -515,8 +519,8 @@
   }
 
   .ch-copy h2 {
-    font-size: clamp(36px, 10vw, 49px);
-    letter-spacing: -2px;
+    font-size: clamp(30px, 9.2vw, 46px);
+    letter-spacing: -1.6px;
   }
 
   .ch-description {
@@ -682,12 +686,38 @@
 
 @media (max-width: 650px) {
   .ch-copy h2 {
-    font-size: clamp(35px, 9.5vw, 46px);
+    font-size: clamp(30px, 9.2vw, 46px);
   }
 
   .ch-scene-tagline {
     font-size: 7px;
     letter-spacing: 1.3px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ch-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ch-stat {
+    min-height: auto;
+    padding: 18px 0;
+  }
+
+  .ch-stat + .ch-stat {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid rgba(205, 190, 180, 0.12);
+  }
+
+  .ch-stat-value {
+    font-size: 32px;
+  }
+
+  .ch-stat-label {
+    font-size: 8px;
+    letter-spacing: 1.4px;
   }
 }
 
@@ -860,6 +890,7 @@
 
 @media (max-width: 650px) {
   .ch-scene-title {
-    font-size: 65px;
+    font-size: clamp(44px, 14vw, 65px);
+    letter-spacing: -3px;
   }
 }
