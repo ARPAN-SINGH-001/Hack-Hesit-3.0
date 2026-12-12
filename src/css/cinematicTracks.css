@@ -1395,7 +1395,15 @@ translate : -50% -50%;
   }
 
   .tracks-map {
-    min-height: 520px;
+    min-height: 560px;
+  }
+
+  .sector-ai {
+    top: 15%;
+  }
+
+  .sector-innovation {
+    top: 85%;
   }
 
   .sector-node {
@@ -1449,6 +1457,7 @@ translate : -50% -50%;
   }
 
   .tracks-eyebrow {
+    flex-wrap: wrap;
     gap: 8px;
     font-size: 8px;
     letter-spacing: 0.14em;
@@ -1496,37 +1505,37 @@ translate : -50% -50%;
 
   .sector-ai {
     left: 50%;
-    top: 12%;
+    top: 14%;
   }
 
   .sector-web3 {
-    left: 22%;
-    top: 31%;
+    left: 23%;
+    top: 32%;
   }
 
   .sector-cyber {
-    left: 78%;
-    top: 31%;
+    left: 77%;
+    top: 32%;
   }
 
   .sector-fintech {
-    left: 22%;
-    top: 70%;
+    left: 23%;
+    top: 69%;
   }
 
   .sector-iot {
-    left: 78%;
-    top: 70%;
+    left: 77%;
+    top: 69%;
   }
 
   .sector-innovation {
     left: 50%;
-    top: 89%;
+    top: 86%;
   }
 
   .sector-node {
-    width: 118px;
-    min-height: 110px;
+    width: clamp(98px, 31vw, 122px);
+    min-height: 105px;
   }
 
   .sector-node-inner {
@@ -1666,6 +1675,8 @@ translate : -50% -50%;
   }
 
   .tracks-section-footer {
+    flex-wrap: wrap;
+    gap: 8px;
     font-size: 7px;
     letter-spacing: 0.08em;
   }
@@ -1677,12 +1688,12 @@ translate : -50% -50%;
 
 @media (max-width: 380px) {
   .tracks-map {
-    min-height: 520px;
+    min-height: 530px;
   }
 
   .sector-node {
-    width: 105px;
-    min-height: 100px;
+    width: clamp(94px, 30vw, 108px);
+    min-height: 98px;
   }
 
   .sector-graphic {

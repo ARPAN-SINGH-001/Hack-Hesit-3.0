@@ -293,7 +293,7 @@
   }
 
   .faqs-heading h2 {
-    font-size: 38px;
+    font-size: clamp(30px, 10vw, 38px);
   }
 
   .faq-question {
@@ -320,7 +320,7 @@
   }
 
   .faq-answer {
-    padding: 0 36px 22px;
+    padding: 0 12px 22px 36px;
     font-size: 12px;
     line-height: 1.8;
   }

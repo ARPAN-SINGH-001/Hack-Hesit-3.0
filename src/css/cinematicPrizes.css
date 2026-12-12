@@ -986,9 +986,33 @@
 
 /* RESPONSIVE */
 
+@media (max-width: 860px) {
+  .reward-pedestals {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    gap: 18px;
+  }
+
+  .reward-unit {
+    min-height: 345px;
+  }
+
+  .reward-information h3 {
+    font-size: 16px;
+  }
+
+  .reward-amount {
+    font-size: 27px;
+  }
+}
+
 @media (max-width: 760px) {
   .core-extraction {
     padding: 22px 5% 18px;
+  }
+
+  .core-header {
+    flex-wrap: wrap;
   }
 
   .core-title {
@@ -1005,24 +1029,6 @@
 
   .core-platform {
     transform: scale(0.85);
-  }
-
-  .reward-pedestals {
-    grid-template-columns: 1fr;
-    max-width: 390px;
-    gap: 18px;
-  }
-
-  .reward-unit {
-    min-height: 345px;
-  }
-
-  .reward-information h3 {
-    font-size: 16px;
-  }
-
-  .reward-amount {
-    font-size: 27px;
   }
 
   .core-footer {
@@ -1073,7 +1079,9 @@
   }
 
   .initiate-button {
-    min-width: 230px;
+    min-width: 0;
+    width: min(260px, 100%);
+    gap: 20px;
   }
 }
 

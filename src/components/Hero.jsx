@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "../css/Hero.css";
 
-const TARGET_TITLE = "HACKHEIST";
+const TARGET_TITLE = "HACK HEIST 3.0";
 const CIPHER_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
 const REVEAL_VIDEO_TIME_SEC = 8.85;
 const FALLBACK_REVEAL_MS = 11500;
@@ -60,6 +60,7 @@ function Hero({ onEnterLaptop }) {
       setTitleText(
         TARGET_TITLE.split("")
           .map((char, idx) => {
+            if (char === " ") return " ";
             if (idx < step) return char;
             return CIPHER_CHARS[Math.floor(Math.random() * CIPHER_CHARS.length)];
           })
@@ -182,11 +183,9 @@ function Hero({ onEnterLaptop }) {
       </div>
 
       <div className="hero-content">
-        <p className="hero-tagline">GDG MIET PRESENTS · 2026</p>
+        <p className="hero-tagline">GDG MIET PRESENTS</p>
 
         <h1 className="hero-headline">
-          <span className="hero-ultimate">THE ULTIMATE</span>
-
           <span
             className="hero-title-stage"
             onMouseEnter={runCipherReveal}
