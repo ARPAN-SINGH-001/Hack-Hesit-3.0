@@ -99,7 +99,7 @@ export default function CinematicAbout() {
 
             <div className="ch-scene-caption">
               <span>CONFIDENTIAL / FIELD RECORD</span>
-              <span>28—29 MAR 2026</span>
+              {/* <span>28—29 MAR 2026</span> */}
             </div>
 
             <div className="ch-scene-center">
