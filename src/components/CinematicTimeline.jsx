@@ -41,7 +41,7 @@ const milestones = [
     subtitle: "OPERATION GOES LIVE",
     description:
       "The operation begins. Build, innovate, collaborate, and execute your mission.",
-    date: "2027-01-26T09:00:00+05:30",
+    date: null,
   },
   {
     id: 5,
