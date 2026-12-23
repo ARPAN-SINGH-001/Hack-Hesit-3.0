@@ -21,7 +21,7 @@
 
   background: transparent;
 
-  color: #e9e5dc;
+  color: #f6f2ea;
 
   isolation: isolate;
 
@@ -129,7 +129,7 @@
 
   letter-spacing: 4px;
 
-  color: #b9a17a;
+  color: #d8c29d;
 
 }
 
@@ -141,9 +141,9 @@
 
   border-radius: 50%;
 
-  background: #d76558;
+  background: #ef7467;
 
-  box-shadow: 0 0 10px rgba(215, 101, 88, 0.5);
+  box-shadow: 0 0 10px rgba(239, 116, 103, 0.6);
 
 }
 
@@ -163,7 +163,7 @@
 
 .timeline-header h2 span {
 
-  color: #b9a17a;
+  color: #d8c29d;
 
 }
 
@@ -171,7 +171,7 @@
 
   margin: 0;
 
-  color: rgba(233, 229, 220, 0.72);
+  color: rgba(244, 240, 232, 0.86);
 
   font-size: 17px;
 
@@ -305,23 +305,23 @@
 
       from 0deg,
 
-      #282722,
+      #3a3832,
 
-      #655943,
+      #7c6e55,
 
-      #22221e,
+      #312f2a,
 
-      #8a795d,
+      #a49172,
 
-      #302e27,
+      #434037,
 
-      #6b5c46,
+      #837258,
 
-      #24231f,
+      #35332d,
 
-      #76664d,
+      #907e62,
 
-      #282722
+      #3a3832
 
     );
 
@@ -1339,17 +1339,17 @@ background 0.35s ease,
 
       circle at 35% 30%,
 
-      #474237 0%,
+      #3d3930 0%,
 
-      #25241f 30%,
+      #282622 30%,
 
-      #171714 65%,
+      #1d1c19 65%,
 
-      #0b0b0a 100%
+      #11110f 100%
 
     );
 
-  border: 2px solid #78664b;
+  border: 2px solid #827054;
 
   box-shadow:
 
@@ -1447,7 +1447,7 @@ background 0.35s ease,
 
   max-width: 130px;
 
-  color: #b9a17a;
+  color: #d8c29d;
 
   margin-bottom: 12px;
 
@@ -1507,7 +1507,7 @@ background 0.35s ease,
 
   letter-spacing: 0.4px;
 
-  color: rgba(233, 229, 220, 0.78);
+  color: rgba(244, 240, 232, 0.88);
 
 }
 
@@ -1517,7 +1517,7 @@ background 0.35s ease,
 
   font-size: 14px;
 
-  color: rgba(185, 161, 122, 0.72);
+  color: rgba(216, 194, 157, 0.85);
 
   padding-bottom: 9px;
 
@@ -1563,7 +1563,7 @@ background 0.35s ease,
 
   letter-spacing: 0.6px;
 
-  color: rgba(185, 161, 122, 0.92);
+  color: rgba(216, 194, 157, 0.96);
 
 }
 
@@ -1599,7 +1599,7 @@ background 0.35s ease,
 
   letter-spacing: 0.6px;
 
-  color: #d76558;
+  color: #ef7467;
 
 }
 
@@ -1625,7 +1625,7 @@ background 0.35s ease,
 
   letter-spacing: 2px;
 
-  color: rgba(185, 161, 122, 0.75);
+  color: rgba(216, 194, 157, 0.88);
 
   white-space: nowrap;
 
@@ -1667,9 +1667,9 @@ background 0.35s ease,
 
   padding: 35px 0;
 
-  border-top: 1px solid rgba(185, 161, 122, 0.3);
+  border-top: 1px solid rgba(216, 194, 157, 0.36);
 
-  border-bottom: 1px solid rgba(185, 161, 122, 0.2);
+  border-bottom: 1px solid rgba(216, 194, 157, 0.28);
 
 }
 
@@ -1687,13 +1687,13 @@ background 0.35s ease,
 
   letter-spacing: 2px;
 
-  color: rgba(185, 161, 122, 0.65);
+  color: rgba(216, 194, 157, 0.85);
 
 }
 
 .briefing-number {
 
-  color: rgba(233, 229, 220, 0.3);
+  color: rgba(244, 240, 232, 0.62);
 
 }
 
@@ -1717,7 +1717,7 @@ background 0.35s ease,
 
   letter-spacing: 2px;
 
-  color: #d76558;
+  color: #ef7467;
 
 }
 
@@ -1735,7 +1735,7 @@ background 0.35s ease,
 
   font-weight: 500;
 
-  color: #e9e5dc;
+  color: #f6f2ea;
 
 }
 
@@ -1749,7 +1749,7 @@ background 0.35s ease,
 
   line-height: 1.85;
 
-  color: rgba(233, 229, 220, 0.5);
+  color: rgba(244, 240, 232, 0.8);
 
 }
 
@@ -1773,7 +1773,7 @@ background 0.35s ease,
 
   letter-spacing: 2px;
 
-  color: rgba(185, 161, 122, 0.55);
+  color: rgba(216, 194, 157, 0.78);
 
 }
 
@@ -1783,7 +1783,7 @@ background 0.35s ease,
 
   letter-spacing: 1px;
 
-  color: #b9a17a;
+  color: #e4cfab;
 
 }
 
@@ -1909,7 +1909,7 @@ background 0.3s ease,
 
   letter-spacing: 2px;
 
-  color: rgba(185, 161, 122, 0.35);
+  color: rgba(216, 194, 157, 0.68);
 
 }
 

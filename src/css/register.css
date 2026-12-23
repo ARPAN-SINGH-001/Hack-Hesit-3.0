@@ -29,8 +29,8 @@
   inset: 0;
 
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 
   background-size: 60px 60px;
 
@@ -56,7 +56,7 @@
 
   transform: translate(-50%, -50%);
 
-  background: rgba(255, 0, 0, 0.12);
+  background: rgba(220, 48, 60, 0.11);
 
   filter: blur(150px);
 
@@ -81,7 +81,7 @@
 /* LABEL */
 
 .register-label {
-  color: #ff3333;
+  color: #ff4d5b;
 
   font-size: 12px;
   font-weight: 600;
@@ -106,7 +106,7 @@
 }
 
 .register-content h2 span {
-  color: #ff3333;
+  color: #ff4d5b;
 }
 
 
@@ -117,7 +117,7 @@
 
   margin: 0 auto 45px;
 
-  color: #888888;
+  color: #c8ccd4;
 
   font-size: 17px;
   line-height: 1.85;
@@ -139,7 +139,7 @@
 
   padding: 20px 35px;
 
-  background: #ff3333;
+  background: #e63946;
   color: #ffffff;
 
   text-decoration: none;
@@ -149,7 +149,7 @@
 
   letter-spacing: 3px;
 
-  border: 1px solid #ff3333;
+  border: 1px solid #ff525e;
 
   transition: 0.4s ease;
 
@@ -220,7 +220,7 @@
 .register-warning {
   margin-top: 30px;
 
-  color: #555555;
+  color: #9ea5b3;
 
   font-size: 11px;
   letter-spacing: 2px;

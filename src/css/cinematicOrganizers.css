@@ -9,7 +9,7 @@
   width: 100%;
   overflow: hidden;
   background: transparent;
-  color: #e9e5dc;
+  color: #f5f2ea;
   padding: 120px 24px;
 }
 
@@ -37,14 +37,14 @@
   font-family: monospace;
   font-size: 12px;
   letter-spacing: 4px;
-  color: #b9a17a;
+  color: #d8c29d;
   margin-bottom: 24px;
 }
 
 .organizers-eyebrow-line {
   width: 35px;
   height: 1px;
-  background: #8c7760;
+  background: #b59e80;
 }
 
 .organizers-header h2 {
@@ -53,7 +53,7 @@
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -2.5px;
-  color: #e9e5dc;
+  color: #f5f2ea;
 }
 
 .organizers-header h2 span {
@@ -63,7 +63,7 @@
   font-size: clamp(20px, 2vw, 24px);
   font-weight: 400;
   letter-spacing: 4px;
-  color: #b9a17a;
+  color: #d8c29d;
 }
 
 .organizers-header p {
@@ -71,7 +71,7 @@
 
   font-size: 17px;
   line-height: 1.8;
-  color: #92918a;
+  color: #ccc8be;
 }
 
 /* =========================================
@@ -82,12 +82,12 @@
   position: relative;
   width: 100%;
 
-  background: #191714;
+  background: #171614;
   border: 1px solid #39342d;
 
   box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.35),
-    inset 0 0 50px rgba(0, 0, 0, 0.2);
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    inset 0 0 40px rgba(0, 0, 0, 0.25);
 }
 
 /* =========================================
@@ -112,7 +112,7 @@
   font-size: 11px;
   letter-spacing: 1.5px;
 
-  color: #a49b8c;
+  color: #cfc6b8;
 }
 
 .organizers-board-top span {
@@ -149,10 +149,10 @@
   background:
     radial-gradient(
       ellipse at center,
-      rgba(95, 72, 48, 0.12),
+      rgba(130, 102, 70, 0.12),
       transparent 65%
     ),
-    #1c1915;
+    #191815;
 }
 
 /* Background texture */
@@ -189,7 +189,7 @@
     radial-gradient(
       ellipse at center,
       transparent 55%,
-      rgba(0, 0, 0, 0.28) 100%
+      rgba(0, 0, 0, 0.14) 100%
     );
 }
 
@@ -347,12 +347,12 @@
 
   padding: 20px 14px;
 
-  background: #211e19;
+  background: #201e1a;
 
-  border: 1px solid #78664e;
+  border: 1px solid #7d6b52;
 
   box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.5);
+    0 8px 30px rgba(0, 0, 0, 0.35);
 
   z-index: 3;
 
@@ -368,9 +368,9 @@
 
   padding: 4px 7px;
 
-  border: 1px solid #a64037;
+  border: 1px solid #d65a50;
 
-  color: #a64037;
+  color: #e06a60;
 
   font-family: monospace;
   font-size: 11px;
@@ -385,7 +385,7 @@
   font-family: monospace;
   font-size: 11px;
   letter-spacing: 2px;
-  color: #a89b86;
+  color: #d4c6b0;
 }
 
 .organizers-board-center strong {
@@ -397,14 +397,14 @@
   font-weight: 800;
   letter-spacing: 1px;
 
-  color: #e9e5dc;
+  color: #f5f2ea;
 }
 
 .center-subtitle {
   font-family: monospace;
   font-size: 11px;
   letter-spacing: 1px;
-  color: #b9a17a;
+  color: #d8c29d;
 }
 
 .center-divider {
@@ -413,14 +413,14 @@
 
   margin: 12px 0;
 
-  background: #6f3931;
+  background: #9e564c;
 }
 
 .center-count {
   font-family: monospace;
   font-size: 11px;
   letter-spacing: 0.4px;
-  color: #8c877d;
+  color: #beb8ae;
 }
 
 /* =========================================
@@ -687,13 +687,13 @@
 
   padding: 12px 22px;
 
-  border-top: 1px solid #39342d;
+  border-top: 1px solid #4d473e;
 
   font-family: monospace;
   font-size: 11px;
   letter-spacing: 1px;
 
-  color: #837b70;
+  color: #bfb6a8;
 }
 
 /* =========================================
@@ -711,7 +711,7 @@
 
   border: 1px solid #39342d;
 
-  background: #191714;
+  background: #171614;
 }
 
 .operative-details-label {
@@ -721,7 +721,7 @@
   font-size: 11px;
   letter-spacing: 2px;
 
-  color: #b9a17a;
+  color: #d8c29d;
 }
 
 .operative-details-content {
@@ -735,7 +735,7 @@
   font-size: 55px;
   font-weight: 700;
 
-  color: #51463a;
+  color: #857664;
 }
 
 .operative-details-info {
@@ -747,7 +747,7 @@
   font-weight: 700;
   letter-spacing: 1px;
 
-  color: #e9e5dc;
+  color: #f5f2ea;
 }
 
 .operative-details-info > span {
@@ -759,7 +759,7 @@
   font-size: 12px;
   letter-spacing: 2px;
 
-  color: #b9a17a;
+  color: #d8c29d;
 }
 
 .operative-details-info p {
@@ -768,7 +768,7 @@
   font-size: 16px;
   line-height: 1.7;
 
-  color: #8e8980;
+  color: #c8c3ba;
 }
 
 .operative-close {
@@ -816,9 +816,9 @@
 
   background: transparent;
 
-  border: 1px solid #77644c;
+  border: 1px solid #968163;
 
-  color: #e9e5dc;
+  color: #f5f2ea;
 
   font-family: monospace;
   font-size: 13px;
@@ -833,10 +833,10 @@
 }
 
 .organizers-access-button:hover {
-  background: #b9a17a;
-  border-color: #b9a17a;
+  background: #d8c29d;
+  border-color: #d8c29d;
 
-  color: #111210;
+  color: #1c1d22;
 }
 
 .organizers-access-arrow {
@@ -858,7 +858,7 @@
   font-size: 11px;
   letter-spacing: 1.5px;
 
-  color: #77746d;
+  color: #b5aea3;
 
   text-align: center;
 }
@@ -1145,8 +1145,8 @@
 
   padding: 9px 12px;
 
-  background: #211e19;
-  border: 1px solid #39342d;
+  background: #161411;
+  border: 1px solid #322e28;
 
   color: #e9e5dc;
 
@@ -1228,7 +1228,7 @@
   position: absolute;
   inset: 0;
 
-  background: rgba(7, 7, 6, 0.88);
+  background: rgba(10, 11, 15, 0.9);
 
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1247,13 +1247,13 @@
 
   overflow-y: auto;
 
-  background: #171613;
+  background: #161513;
 
-  border: 1px solid #554638;
+  border: 1px solid #594b3d;
 
   box-shadow:
     0 40px 100px rgba(0, 0, 0, 0.7),
-    0 0 40px rgba(164, 59, 50, 0.06);
+    0 0 40px rgba(215, 101, 88, 0.06);
 }
 
 /* HEADER */
@@ -1271,7 +1271,7 @@
   font-size: 11px;
   letter-spacing: 2px;
 
-  color: #b9a17a;
+  color: #d8c29d;
 }
 
 .operative-modal-close {
@@ -1284,9 +1284,9 @@
 
   background: transparent;
 
-  border: 1px solid #49433a;
+  border: 1px solid #665d50;
 
-  color: #e9e5dc;
+  color: #f5f2ea;
 
   font-size: 24px;
 
@@ -1337,11 +1337,11 @@
   background:
     radial-gradient(
       circle at center,
-      #39332a,
-      #1c1915 70%
+      #4a4338,
+      #2c2823 70%
     );
 
-  border: 1px solid #62513d;
+  border: 1px solid #7d6952;
 }
 
 /* Portrait number */
@@ -1352,7 +1352,7 @@
   font-size: clamp(80px, 10vw, 140px);
   font-weight: 700;
 
-  color: rgba(185, 161, 122, 0.15);
+  color: rgba(216, 194, 157, 0.24);
 }
 
 /* Classification stamp */
@@ -1364,9 +1364,9 @@
 
   padding: 6px 10px;
 
-  border: 1px solid #a9443c;
+  border: 1px solid #d9645a;
 
-  color: #a9443c;
+  color: #e06d62;
 
   font-family: monospace;
   font-size: 11px;
@@ -1388,7 +1388,7 @@
       to bottom,
       transparent 0px,
       transparent 4px,
-      rgba(0, 0, 0, 0.12) 5px
+      rgba(0, 0, 0, 0.1) 5px
     );
 }
 
@@ -1405,13 +1405,13 @@
 
   padding: 12px;
 
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(24, 24, 28, 0.65);
 
   font-family: monospace;
   font-size: 11px;
   letter-spacing: 1px;
 
-  color: #b9a17a;
+  color: #d8c29d;
 }
 
 .portrait-caption {
@@ -1421,7 +1421,7 @@
   font-size: 11px;
   letter-spacing: 2px;
 
-  color: #77746d;
+  color: #b5aea3;
 }
 
 /* INFORMATION */
@@ -1435,7 +1435,7 @@
   font-size: 12px;
   letter-spacing: 2px;
 
-  color: #a9443c;
+  color: #e06d62;
 }
 
 .operative-modal-information h2 {
@@ -1445,7 +1445,7 @@
   font-weight: 800;
   letter-spacing: -0.5px;
 
-  color: #e9e5dc;
+  color: #f5f2ea;
 }
 
 .operative-modal-role {
@@ -1455,7 +1455,7 @@
   font-size: 12px;
   letter-spacing: 3px;
 
-  color: #b9a17a;
+  color: #d8c29d;
 }
 
 .operative-modal-divider {
@@ -1464,7 +1464,7 @@
 
   margin: 24px 0;
 
-  background: #a9443c;
+  background: #d9645a;
 }
 
 .operative-modal-description {
@@ -1473,7 +1473,7 @@
   font-size: 16px;
   line-height: 1.8;
 
-  color: #929087;
+  color: #ccc8be;
 }
 
 /* ASSOCIATES */
@@ -1493,7 +1493,7 @@
   font-size: 11px;
   letter-spacing: 1.5px;
 
-  color: #b9a17a;
+  color: #d8c29d;
 }
 
 .operative-modal-connections-list {
@@ -1517,7 +1517,7 @@
 
   padding: 12px;
 
-  background: #211e19;
+  background: #1e1c19;
 
   border: 1px solid #39342d;
 
@@ -1531,15 +1531,15 @@
 }
 
 .operative-associate:hover {
-  background: #30251f;
-  border-color: #a9443c;
+  background: #29221e;
+  border-color: #d9645a;
 }
 
 .associate-id {
   font-family: monospace;
   font-size: 12px;
 
-  color: #a9443c;
+  color: #e06d62;
 }
 
 .associate-details {
@@ -1554,7 +1554,7 @@
   font-family: monospace;
   font-size: 12px;
 
-  color: #e9e5dc;
+  color: #f5f2ea;
 }
 
 .associate-role {
@@ -1562,11 +1562,11 @@
   font-size: 11px;
   letter-spacing: 1px;
 
-  color: #77746d;
+  color: #b5aea3;
 }
 
 .associate-arrow {
-  color: #b9a17a;
+  color: #d8c29d;
 
   transition: transform 0.2s;
 }
@@ -1591,7 +1591,7 @@
   font-size: 11px;
   letter-spacing: 1px;
 
-  color: #666158;
+  color: #b0a99e;
 }
 
 
@@ -2144,7 +2144,7 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #171613;
+  background: #161513;
 }
 
 @media (max-width: 720px) {

@@ -46,10 +46,6 @@ function App() {
         </div>
         <div className="laptop-os-glass" />
         <div className="laptop-os-boot-sweep" />
-        <div className="laptop-os-status">
-          <span className="laptop-os-status-dot" />
-          HACKHEIST_OS // LIVE SESSION
-        </div>
       </div>
 
       {insideLaptop && (

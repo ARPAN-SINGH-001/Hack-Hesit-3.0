@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Calendar, Clock, MapPin } from "lucide-react";
 import "../css/Hero.css";
 
 const TARGET_TITLE = "HACK HEIST 3.0";
@@ -183,7 +184,7 @@ function Hero({ onEnterLaptop }) {
       </div>
 
       <div className="hero-content">
-        <p className="hero-tagline">GDG MIET PRESENTS</p>
+        <p className="hero-tagline">GDG ON CAMPUS MIET PRESENTS</p>
 
         <h1 className="hero-headline">
           <span
@@ -203,8 +204,46 @@ function Hero({ onEnterLaptop }) {
         </h1>
 
         <p className="hero-description">
-          Code the plan. Execute the heist. Build something extraordinary.
+          Code the plan.{" "}
+          <span className="hero-description-accent">Execute the heist.</span>{" "}
+          Build something extraordinary.
         </p>
+
+        <div className="hero-intel" aria-label="Event Details">
+          <div className="hero-intel-item">
+            <span className="hero-intel-label">
+              <Calendar className="hero-intel-icon" size={13} aria-hidden="true" />
+              <span>DATE</span>
+            </span>
+            <span className="hero-intel-value">
+              <span className="hero-intel-accent">30-31</span> JANUARY 2027
+            </span>
+          </div>
+
+          <span className="hero-intel-divider" aria-hidden="true" />
+
+          <div className="hero-intel-item">
+            <span className="hero-intel-label">
+              <Clock className="hero-intel-icon" size={13} aria-hidden="true" />
+              <span>DURATION</span>
+            </span>
+            <span className="hero-intel-value">
+              <span className="hero-intel-accent">36</span> HOURS
+            </span>
+          </div>
+
+          <span className="hero-intel-divider" aria-hidden="true" />
+
+          <div className="hero-intel-item">
+            <span className="hero-intel-label">
+              <MapPin className="hero-intel-icon" size={13} aria-hidden="true" />
+              <span>VENUE</span>
+            </span>
+            <span className="hero-intel-value">
+              <span className="hero-intel-accent">MIET</span> MEERUT CAMPUS
+            </span>
+          </div>
+        </div>
 
         <div className="hero-buttons">
           <a href="#register" className="hero-btn-primary">

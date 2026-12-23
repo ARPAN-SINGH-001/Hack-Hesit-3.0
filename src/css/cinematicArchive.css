@@ -20,7 +20,7 @@
     ),
     rgba(8, 8, 7, 0.8);
 
-  color: #e8dfcf;
+  color: #f4ede0;
 }
 
 /* ==========================================
@@ -38,7 +38,7 @@
   display: block;
   margin-bottom: 25px;
 
-  color: #b69a65;
+  color: #d4b882;
   font-size: 12px;
   letter-spacing: 5px;
   font-weight: 500;
@@ -53,17 +53,17 @@
   line-height: 0.95;
   letter-spacing: -2.5px;
 
-  color: #e8dfcf;
+  color: #f4ede0;
 }
 
 .archive-intro h2 span {
-  color: #b69a65;
+  color: #d4b882;
 }
 
 .archive-intro p {
   margin-top: 28px;
 
-  color: rgba(232, 223, 207, 0.72);
+  color: rgba(244, 237, 224, 0.86);
   font-size: 17px;
   line-height: 1.8;
   letter-spacing: 1px;
@@ -84,14 +84,14 @@
 
   min-height: 800px;
 
-  background: #11100e;
-  border: 1px solid rgba(182, 154, 101, 0.15);
+  background: #171513;
+  border: 1px solid rgba(212, 184, 130, 0.2);
 
   perspective: 1800px;
 
   box-shadow:
-    0 40px 100px rgba(0, 0, 0, 0.5),
-    0 0 80px rgba(182, 154, 101, 0.025);
+    0 40px 100px rgba(0, 0, 0, 0.55),
+    0 0 80px rgba(212, 184, 130, 0.03);
 }
 
 /* LEFT PAGE */
@@ -105,13 +105,13 @@
   background:
     linear-gradient(
       to right,
-      #15130f 0%,
-      #11100e 85%,
-      #0d0c0b 100%
+      #1b1916 0%,
+      #171513 85%,
+      #12110f 100%
     );
 
   box-shadow:
-    inset -25px 0 35px rgba(0, 0, 0, 0.18);
+    inset -25px 0 35px rgba(0, 0, 0, 0.28);
 }
 
 /* RIGHT PAGE */
@@ -125,13 +125,13 @@
   background:
     linear-gradient(
       to left,
-      #15130f 0%,
-      #11100e 85%,
-      #0d0c0b 100%
+      #1b1916 0%,
+      #171513 85%,
+      #12110f 100%
     );
 
   box-shadow:
-    inset 25px 0 35px rgba(0, 0, 0, 0.18);
+    inset 25px 0 35px rgba(0, 0, 0, 0.28);
 }
 
 /* CENTRAL CREASE */
@@ -191,10 +191,10 @@
   background:
     radial-gradient(
       ellipse at 50% 30%,
-      rgba(182, 154, 101, 0.04),
+      rgba(212, 184, 130, 0.06),
       transparent 70%
     ),
-    #11100e;
+    #252320;
 }
 
 .archive-page-one {
@@ -218,7 +218,7 @@
 .archive-chapter-heading span {
   display: block;
 
-  color: #b69a65;
+  color: #d4b882;
   font-size: 12px;
   letter-spacing: 4px;
 }
@@ -226,7 +226,7 @@
 .archive-chapter-heading h3 {
   margin: 18px 0 10px;
 
-  color: #e8dfcf;
+  color: #f4ede0;
   font-size: clamp(20px, 2.2vw, 24px);
   font-weight: 400;
   letter-spacing: -0.5px;
@@ -235,7 +235,7 @@
 .archive-chapter-heading p {
   margin: 0;
 
-  color: rgba(232, 223, 207, 0.4);
+  color: rgba(244, 237, 224, 0.7);
   font-size: 12px;
   letter-spacing: 3px;
 }
@@ -282,7 +282,7 @@
 
   white-space: nowrap;
 
-  color: #b69a65;
+  color: #d4b882;
   font-size: 11px;
   letter-spacing: 4px;
 
@@ -303,7 +303,7 @@
   max-width: 1500px;
   margin: 35px auto 0;
 
-  color: rgba(182, 154, 101, 0.6);
+  color: rgba(212, 184, 130, 0.85);
   font-size: 11px;
   letter-spacing: 3px;
 }
@@ -341,11 +341,11 @@
   padding: 10px 14px;
 
   background: transparent;
-  border: 1px solid rgba(182, 154, 101, 0.15);
+  border: 1px solid rgba(212, 184, 130, 0.28);
 
   cursor: pointer;
 
-  color: rgba(232, 223, 207, 0.35);
+  color: rgba(244, 237, 224, 0.65);
 
   transition:
     color 0.35s ease,
@@ -410,19 +410,19 @@ transition:
   background:
     radial-gradient(
       ellipse at 50% 35%,
-      rgba(182, 154, 101, 0.09),
+      rgba(212, 184, 130, 0.08),
       transparent 70%
     ),
-    #14120f;
+    #1d1b18;
 
   box-shadow:
-    inset -20px 0 45px rgba(182, 154, 101, 0.025);
+    inset -20px 0 45px rgba(212, 184, 130, 0.03);
 }
 
 .chapter-one-selected .archive-page-two {
-  background: #0c0b0a;
+  background: #131210;
 
-  opacity: 0.55;
+  opacity: 0.65;
 }
 
 /* CHAPTER TWO ACTIVE */
@@ -431,19 +431,19 @@ transition:
   background:
     radial-gradient(
       ellipse at 50% 35%,
-      rgba(182, 154, 101, 0.09),
+      rgba(212, 184, 130, 0.08),
       transparent 70%
     ),
-    #14120f;
+    #1d1b18;
 
   box-shadow:
-    inset 20px 0 45px rgba(182, 154, 101, 0.025);
+    inset 20px 0 45px rgba(212, 184, 130, 0.03);
 }
 
 .chapter-two-selected .archive-page-one {
-  background: #0c0b0a;
+  background: #131210;
 
-  opacity: 0.55;
+  opacity: 0.65;
 }
 
 /* CHAPTER HEADING RESPONSE */
@@ -493,8 +493,8 @@ transition:
 
   padding: 7px;
 
-  background: #1b1915;
-  border: 1px solid rgba(182, 154, 101, 0.15);
+  background: #1d1b18;
+  border: 1px solid rgba(212, 184, 130, 0.2);
 
   box-shadow:
     0 15px 35px rgba(0, 0, 0, 0.4);
@@ -693,7 +693,7 @@ transition:
 
   padding: 40px;
 
-  background: rgba(5, 5, 4, 0.94);
+  background: rgba(10, 11, 15, 0.94);
   backdrop-filter: blur(20px);
 }
 
@@ -745,12 +745,12 @@ transition:
   background:
     radial-gradient(
       ellipse at center,
-      rgba(182, 154, 101, 0.08),
+      rgba(212, 184, 130, 0.08),
       transparent 70%
     ),
-    #11100e;
+    #14151a;
 
-  color: rgba(182, 154, 101, 0.5);
+  color: rgba(212, 184, 130, 0.72);
 
   font-size: 12px;
   letter-spacing: 5px;
@@ -765,18 +765,18 @@ transition:
 .memory-viewer-caption span {
   font-size: 11px;
   letter-spacing: 4px;
-  color: #a58b5e;
+  color: #d4b882;
 }
 
 .memory-viewer-caption h3 {
   margin: 12px 0;
-  color: #e8dfcf;
+  color: #f4ede0;
   font-size: 24px;
   letter-spacing: 3px;
 }
 
 .memory-viewer-caption p {
-  color: rgba(232, 223, 207, 0.4);
+  color: rgba(244, 237, 224, 0.76);
   font-size: 16px;
   letter-spacing: 1px;
 }
@@ -885,20 +885,20 @@ transition:
   background:
     radial-gradient(
       ellipse at 8% 50%,
-      rgba(122, 16, 24, 0.12),
+      rgba(165, 42, 48, 0.1),
       transparent 45%
     ),
     radial-gradient(
       ellipse at 92% 50%,
-      rgba(122, 16, 24, 0.12),
+      rgba(165, 42, 48, 0.1),
       transparent 45%
     ),
     radial-gradient(
       ellipse at 50% 35%,
-      rgba(130, 104, 62, 0.08),
+      rgba(182, 154, 101, 0.08),
       transparent 55%
     ),
-    #080807;
+    rgba(13, 14, 18, 0.84);
 }
 
 

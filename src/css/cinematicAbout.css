@@ -9,7 +9,7 @@
   padding: 88px 0 65px;
   overflow: hidden;
   isolation: isolate;
-  color: #eee9e4;
+  color: #f6f2ed;
   background: transparent;
   font-family: inherit;
 }
@@ -33,12 +33,12 @@
   background:
     radial-gradient(
       480px circle at var(--pointer-x) var(--pointer-y),
-      rgba(145, 19, 25, 0.13),
+      rgba(220, 65, 75, 0.16),
       transparent 72%
     ),
     radial-gradient(
       ellipse at 82% 42%,
-      rgba(105, 12, 18, 0.10),
+      rgba(190, 50, 58, 0.12),
       transparent 40%
     );
   transition: opacity 0.3s ease;
@@ -81,7 +81,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #b8aaa4;
+  color: #d9ccc4;
 }
 
 .ch-status-dot {
@@ -89,12 +89,12 @@
   height: 6px;
   flex: 0 0 6px;
   border-radius: 50%;
-  background: #a92129;
-  box-shadow: 0 0 12px rgba(194, 32, 41, 0.65);
+  background: #e6454e;
+  box-shadow: 0 0 12px rgba(230, 69, 78, 0.75);
 }
 
 .ch-edition {
-  color: #b8aaa4;
+  color: #d9ccc4;
 }
 
 .ch-hero {
@@ -112,7 +112,7 @@
 
 .ch-pretitle {
   margin: 0 0 22px;
-  color: #a82b31;
+  color: #ef5b62;
   font-size: 12px;
   letter-spacing: 2.5px;
   font-weight: 700;
@@ -120,7 +120,7 @@
 
 .ch-copy h2 {
   margin: 0;
-  color: #eee9e4;
+  color: #f6f2ed;
   font-size: clamp(40px, 4.1vw, 56px);
   line-height: 1.07;
   letter-spacing: -2.7px;
@@ -128,18 +128,18 @@
 }
 
 .ch-copy h2 > span {
-  color: #a9a09a;
+  color: #cfc6c0;
 }
 
 .ch-copy h2 em {
-  color: #a92b32;
-  text-shadow: 0 0 25px rgba(169, 43, 50, 0.10);
+  color: #ef5b62;
+  text-shadow: 0 0 25px rgba(239, 91, 98, 0.16);
 }
 
 .ch-description {
   max-width: 480px;
   margin: 25px 0 0;
-  color: #e2dad4;
+  color: #f0eae4;
   font-size: 17px;
   line-height: 1.8;
   font-weight: 400;
@@ -151,8 +151,8 @@
   gap: 19px;
   margin-top: 28px;
   padding-bottom: 9px;
-  color: #e5dcd5;
-  border-bottom: 1px solid rgba(178, 39, 46, 0.65);
+  color: #f4ede7;
+  border-bottom: 1px solid rgba(239, 91, 98, 0.72);
   text-decoration: none;
   font-size: 12px;
   letter-spacing: 2px;
@@ -161,12 +161,12 @@
 }
 
 .ch-discover:hover {
-  color: #d94a50;
+  color: #ff7b82;
   gap: 26px;
 }
 
 .ch-discover-arrow {
-  color: #bd343b;
+  color: #ef5b62;
   font-size: 18px;
   transition: transform 0.25s ease;
 }
@@ -270,7 +270,7 @@
 .ch-scene-index {
   display: block;
   margin-bottom: 17px;
-  color: #b23a40;
+  color: #e8686e;
   text-align: center;
   font-size: 11px;
   letter-spacing: 2.5px;
@@ -280,7 +280,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #e9e0d9;
+  color: #f6efe9;
   font-size: clamp(53px, 6vw, 78px);
   font-weight: 900;
   line-height: 0.78;
@@ -345,13 +345,13 @@
 }
 
 .ch-stat-index {
-  color: #a22c32;
+  color: #e85d64;
   font-size: 11px;
 }
 
 .ch-stat-value {
   margin-top: 8px;
-  color: #eee8e2;
+  color: #f7f2ed;
   font-size: 36px;
   font-weight: 700;
   letter-spacing: -1.8px;
@@ -360,7 +360,7 @@
 
 .ch-stat-value small {
   margin-left: 6px;
-  color: #b5a49b;
+  color: #d4c6bd;
   font-size: 12px;
   letter-spacing: 2px;
 }
@@ -368,7 +368,7 @@
 .ch-stat-label {
   display: block;
   margin-top: 10px;
-  color: #cfc5be;
+  color: #e4dbd4;
   font-size: 12px;
   letter-spacing: 1.5px;
 }
@@ -400,19 +400,19 @@
 
 .ch-mission-content h3 {
   margin: 0;
-  color: #e9e2dc;
+  color: #f5efe9;
   font-size: clamp(34px, 3.4vw, 44px);
   line-height: 1.15;
   letter-spacing: -1.7px;
 }
 
 .ch-mission-content h3 span {
-  color: #ad2b32;
+  color: #ef5b62;
 }
 
 .ch-mission-text p {
   margin: 0 0 15px;
-  color: #dcd3cc;
+  color: #ede5df;
   font-size: 16px;
   line-height: 1.8;
 }
@@ -420,15 +420,15 @@
 .ch-signoff {
   display: block;
   margin-top: 22px;
-  color: #e0555c;
+  color: #ff7a80;
   font-size: 12px;
   letter-spacing: 1.7px;
 }
 
 .ch-bottomline {
   padding-top: 19px;
-  border-top: 1px solid rgba(205, 190, 180, 0.13);
-  color: #bfb4ad;
+  border-top: 1px solid rgba(225, 212, 204, 0.22);
+  color: #dcd1ca;
   font-size: 11px;
   letter-spacing: 1.2px;
 }
@@ -667,7 +667,7 @@
 
 .ch-scene-caption,
 .ch-scene-footer {
-  color: #a39890;
+  color: #cec2ba;
 }
 
 .ch-stat-value {
@@ -675,7 +675,7 @@
 }
 
 .ch-stat:hover .ch-stat-value {
-  color: #c33b42;
+  color: #ff6b72;
   transform: translateY(-3px);
 }
 
@@ -797,19 +797,19 @@
   background:
     radial-gradient(
       ellipse at 78% 20%,
-      rgba(130, 24, 30, 0.20),
+      rgba(220, 62, 70, 0.22),
       transparent 48%
     ),
     linear-gradient(
       145deg,
-      #171112 0%,
-      #0c090a 55%,
-      #100b0c 100%
+      #1d1518 0%,
+      #120e10 55%,
+      #181214 100%
     );
-  border: 1px solid rgba(174, 54, 59, 0.35);
+  border: 1px solid rgba(214, 72, 80, 0.34);
   box-shadow:
-    0 25px 65px rgba(0, 0, 0, 0.3),
-    inset 0 0 55px rgba(0, 0, 0, 0.4);
+    0 25px 65px rgba(0, 0, 0, 0.22),
+    inset 0 0 40px rgba(255, 255, 255, 0.03);
 }
 
 /* Proper layering */
@@ -827,15 +827,15 @@
   background:
     linear-gradient(
       90deg,
-      rgba(8, 7, 8, 0.32),
+      rgba(14, 11, 12, 0.28),
       transparent 50%,
-      rgba(8, 7, 8, 0.25)
+      rgba(14, 11, 12, 0.2)
     ),
     linear-gradient(
       180deg,
-      rgba(8, 7, 8, 0.25),
+      rgba(14, 11, 12, 0.2),
       transparent 35%,
-      rgba(8, 7, 8, 0.48)
+      rgba(14, 11, 12, 0.44)
     );
 }
 
@@ -847,7 +847,7 @@
 
 .ch-scene-number {
   z-index: 1;
-  color: rgba(220, 205, 195, 0.045);
+  color: rgba(244, 232, 224, 0.075);
   font-size: 125px;
   right: 17px;
   bottom: 35px;
@@ -857,11 +857,11 @@
 .ch-scene-title {
   font-size: clamp(60px, 6.2vw, 82px);
   letter-spacing: -5px;
-  text-shadow: 0 8px 35px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 8px 35px rgba(0, 0, 0, 0.35);
 }
 
 .ch-scene-heist {
-  color: #bd3038;
+  color: #ef5b62;
 }
 
 /* Cleaner tagline */
@@ -873,7 +873,7 @@
 .ch-scene-tagline {
   font-size: 11px;
   letter-spacing: 1.4px;
-  color: #c6b8ae;
+  color: #e4d8cf;
 }
 
 .ch-scene-rule-line {
@@ -885,7 +885,7 @@
 /* Subtle interaction */
 .ch-scene:hover {
   transform: translateY(-3px);
-  border-color: rgba(190, 65, 70, 0.55);
+  border-color: rgba(255, 110, 116, 0.65);
 }
 
 @media (max-width: 650px) {
