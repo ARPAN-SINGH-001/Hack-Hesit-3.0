@@ -38,7 +38,7 @@
 ================================ */
 
 .footer-brand h2 {
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 900;
 
   letter-spacing: 2px;
@@ -53,7 +53,7 @@
 .footer-brand > p {
   color: #777777;
 
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.8;
 
   margin-bottom: 30px;
@@ -64,7 +64,7 @@
 
   color: #ff3333;
 
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 2px;
 
   padding: 8px 12px;
@@ -81,7 +81,7 @@
 .footer-socials h3 {
   color: #ffffff;
 
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 
   letter-spacing: 2px;
@@ -107,7 +107,7 @@
 
   text-decoration: none;
 
-  font-size: 13px;
+  font-size: 16px;
 
   margin-bottom: 15px;
 
@@ -145,7 +145,7 @@
 .footer-bottom p {
   color: #555555;
 
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.5px;
 }
 
@@ -237,7 +237,7 @@
   }
 
   .footer-bottom p {
-    font-size: 8px;
+    font-size: 11px;
   }
 
 }

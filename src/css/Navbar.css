@@ -71,7 +71,7 @@
   align-items: baseline;
   gap: 1px;
   font-family: 'Orbitron', sans-serif;
-  font-size: 1rem;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -86,7 +86,7 @@
 
 .nav-logo-version {
   margin-left: 5px;
-  font-size: 0.65rem;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
   color: rgba(255, 255, 255, 0.55);
@@ -94,7 +94,7 @@
 
 .nav-brand-sep {
   color: rgba(255, 255, 255, 0.18);
-  font-size: 0.9rem;
+  font-size: 14px;
   font-weight: 300;
   user-select: none;
 }
@@ -120,9 +120,9 @@
 }
 
 .nav-gdg-label {
-  font-size: 0.68rem;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 1.3px;
+  letter-spacing: 1px;
   color: #b4b4be;
   text-transform: uppercase;
   white-space: nowrap;
@@ -135,16 +135,16 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .nav-link-item {
   position: relative;
   padding: 6px 0;
 
-  font-size: 0.74rem;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 1.8px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   color: rgba(245, 245, 245, 0.62);
   white-space: nowrap;
@@ -188,7 +188,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 15px;
+  padding: 8px 14px;
   border-radius: 999px;
 
   background: rgba(255, 255, 255, 0.04);
@@ -196,9 +196,9 @@
   color: #f4f4f5;
   text-decoration: none;
 
-  font-size: 0.72rem;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.1px;
   text-transform: uppercase;
   white-space: nowrap;
 
@@ -233,7 +233,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
+  padding: 8px 15px;
   border-radius: 999px;
 
   background: rgba(214, 40, 40, 0.12);
@@ -241,9 +241,9 @@
   color: #ffffff;
   text-decoration: none;
 
-  font-size: 0.72rem;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   white-space: nowrap;
 
@@ -321,7 +321,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.72rem;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 1px;
   color: #a1a1aa;
@@ -339,9 +339,9 @@
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.74rem;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 1.3px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   color: #e4e4e7;
   text-decoration: none;
@@ -370,9 +370,9 @@
   border: 1px solid rgba(251, 191, 36, 0.5);
   color: #fde68a;
   text-decoration: none;
-  font-size: 0.74rem;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1.3px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
@@ -393,9 +393,9 @@
   background: #d62828;
   color: #ffffff;
   text-decoration: none;
-  font-size: 0.74rem;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
@@ -403,17 +403,18 @@
    RESPONSIVE BREAKPOINTS
 ========================================= */
 
-@media (max-width: 1200px) {
+@media (max-width: 1240px) {
   .nav-links {
-    gap: 16px;
+    gap: 15px;
   }
 
   .nav-link-item {
-    letter-spacing: 1.4px;
+    font-size: 13px;
+    letter-spacing: 1.1px;
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1140px) {
   .nav-links {
     display: none;
   }
@@ -441,7 +442,7 @@
   }
 
   .nav-logo-title {
-    font-size: 0.92rem;
+    font-size: 14px;
     letter-spacing: 1.5px;
   }
 

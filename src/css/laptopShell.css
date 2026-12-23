@@ -155,7 +155,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(8px);
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.72rem;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -185,7 +185,7 @@
   backdrop-filter: blur(10px);
   color: rgba(255, 255, 255, 0.85);
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
@@ -254,7 +254,7 @@
     bottom: 10px;
     right: 10px;
     padding: 5px 10px;
-    font-size: 0.68rem;
+    font-size: 11px;
   }
 }
 

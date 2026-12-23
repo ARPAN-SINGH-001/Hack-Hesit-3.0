@@ -50,17 +50,17 @@
 .faqs-label {
   display: inline-block;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 4px;
   color: #b9a17a;
   margin-bottom: 25px;
 }
 
 .faqs-heading h2 {
-  font-size: clamp(42px, 6vw, 82px);
+  font-size: clamp(40px, 4.5vw, 56px);
   font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -3px;
+  letter-spacing: -2.5px;
   color: #e9e5dc;
 }
 
@@ -69,9 +69,9 @@
 }
 
 .faqs-description {
-  max-width: 380px;
-  font-size: 14px;
-  line-height: 1.9;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.8;
   color: #a8a69e;
   margin-bottom: 8px;
 }
@@ -123,7 +123,7 @@
 }
 
 .faq-number {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 2px;
   color: #77766f;
   min-width: 30px;
@@ -136,9 +136,9 @@
 
 .faq-question-text {
   flex: 1;
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 500;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   color: #e9e5dc;
   transition: color 0.3s ease;
 }
@@ -182,8 +182,8 @@
 .faq-answer {
   padding: 0 60px 30px;
   max-width: 850px;
-  font-size: 14px;
-  line-height: 2;
+  font-size: 16px;
+  line-height: 1.85;
   color: #8c8a82;
 }
 
@@ -200,7 +200,7 @@
 }
 
 .faqs-bottom p {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 3px;
   color: #77766f;
   text-align: center;
@@ -227,7 +227,7 @@
   }
 
   .faqs-heading h2 {
-    font-size: clamp(42px, 6vw, 65px);
+    font-size: clamp(40px, 5vw, 52px);
   }
 }
 
@@ -244,12 +244,13 @@
   }
 
   .faqs-heading h2 {
-    font-size: clamp(40px, 9vw, 60px);
+    font-size: clamp(36px, 8vw, 44px);
     letter-spacing: -2px;
   }
 
   .faqs-description {
     max-width: 500px;
+    font-size: 16px;
   }
 
   .faq-question {
@@ -258,13 +259,13 @@
   }
 
   .faq-question-text {
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-size: 18px;
+    letter-spacing: 0.8px;
   }
 
   .faq-answer {
     padding: 0 45px 25px;
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .faqs-bottom {
@@ -277,7 +278,7 @@
   }
 
   .faqs-bottom p {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 2px;
   }
 }
@@ -288,12 +289,12 @@
   }
 
   .faqs-label {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 3px;
   }
 
   .faqs-heading h2 {
-    font-size: clamp(30px, 10vw, 38px);
+    font-size: clamp(32px, 8.5vw, 38px);
   }
 
   .faq-question {
@@ -303,13 +304,13 @@
 
   .faq-number {
     min-width: 24px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .faq-question-text {
-    font-size: 11px;
-    letter-spacing: 0.7px;
-    line-height: 1.6;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
   }
 
   .faq-icon {
@@ -321,8 +322,8 @@
 
   .faq-answer {
     padding: 0 12px 22px 36px;
-    font-size: 12px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.75;
   }
 
   .faqs-bottom {
@@ -334,7 +335,7 @@
   }
 
   .faqs-bottom p {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.5px;
   }
 }

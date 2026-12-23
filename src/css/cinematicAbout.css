@@ -72,7 +72,7 @@
 .ch-signoff,
 .ch-bottomline {
   font-family: inherit;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 2px;
   font-weight: 600;
 }
@@ -113,7 +113,7 @@
 .ch-pretitle {
   margin: 0 0 22px;
   color: #a82b31;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 2.5px;
   font-weight: 700;
 }
@@ -121,7 +121,7 @@
 .ch-copy h2 {
   margin: 0;
   color: #eee9e4;
-  font-size: clamp(34px, 4.4vw, 58px);
+  font-size: clamp(40px, 4.1vw, 56px);
   line-height: 1.07;
   letter-spacing: -2.7px;
   font-weight: 800;
@@ -137,11 +137,11 @@
 }
 
 .ch-description {
-  max-width: 440px;
+  max-width: 480px;
   margin: 25px 0 0;
   color: #e2dad4;
-  font-size: 14.5px;
-  line-height: 1.9;
+  font-size: 17px;
+  line-height: 1.8;
   font-weight: 400;
 }
 
@@ -154,7 +154,7 @@
   color: #e5dcd5;
   border-bottom: 1px solid rgba(178, 39, 46, 0.65);
   text-decoration: none;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 2px;
   font-weight: 700;
   transition: color 0.25s ease, gap 0.25s ease;
@@ -167,7 +167,7 @@
 
 .ch-discover-arrow {
   color: #bd343b;
-  font-size: 16px;
+  font-size: 18px;
   transition: transform 0.25s ease;
 }
 
@@ -247,8 +247,8 @@
   justify-content: space-between;
   gap: 10px;
   color: #c2b6af;
-  font-size: 8px;
-  letter-spacing: 1.4px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
 }
 
 .ch-scene-caption {
@@ -272,8 +272,8 @@
   margin-bottom: 17px;
   color: #b23a40;
   text-align: center;
-  font-size: 8px;
-  letter-spacing: 3px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
 }
 
 .ch-scene-title {
@@ -303,8 +303,8 @@
   gap: 11px;
   margin-top: 27px;
   color: #b6a9a0;
-  font-size: 8px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
 }
 
 .ch-scene-rule span {
@@ -346,7 +346,7 @@
 
 .ch-stat-index {
   color: #a22c32;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .ch-stat-value {
@@ -361,7 +361,7 @@
 .ch-stat-value small {
   margin-left: 6px;
   color: #b5a49b;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
@@ -369,7 +369,7 @@
   display: block;
   margin-top: 10px;
   color: #cfc5be;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.5px;
 }
 
@@ -401,7 +401,7 @@
 .ch-mission-content h3 {
   margin: 0;
   color: #e9e2dc;
-  font-size: clamp(28px, 3.5vw, 43px);
+  font-size: clamp(34px, 3.4vw, 44px);
   line-height: 1.15;
   letter-spacing: -1.7px;
 }
@@ -413,15 +413,15 @@
 .ch-mission-text p {
   margin: 0 0 15px;
   color: #dcd3cc;
-  font-size: 13.5px;
-  line-height: 1.9;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
 .ch-signoff {
   display: block;
   margin-top: 22px;
   color: #e0555c;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.7px;
 }
 
@@ -429,7 +429,7 @@
   padding-top: 19px;
   border-top: 1px solid rgba(205, 190, 180, 0.13);
   color: #bfb4ad;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 1.2px;
 }
 
@@ -477,7 +477,7 @@
   }
 
   .ch-copy h2 {
-    font-size: clamp(32px, 5.5vw, 48px);
+    font-size: clamp(40px, 4.8vw, 50px);
     letter-spacing: -1.8px;
   }
 
@@ -508,8 +508,8 @@
 
   .ch-kicker,
   .ch-edition {
-    font-size: 7px;
-    letter-spacing: 1.3px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
   }
 
   .ch-hero {
@@ -519,12 +519,12 @@
   }
 
   .ch-copy h2 {
-    font-size: clamp(30px, 9.2vw, 46px);
+    font-size: clamp(34px, 9vw, 44px);
     letter-spacing: -1.6px;
   }
 
   .ch-description {
-    font-size: 13.5px;
+    font-size: 16px;
   }
 
   .ch-scene {
@@ -553,14 +553,14 @@
   }
 
   .ch-stat-value small {
-    font-size: 8px;
+    font-size: 11px;
     margin-left: 3px;
   }
 
   .ch-stat-label {
-    font-size: 6px;
-    letter-spacing: 0.8px;
-    line-height: 1.5;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    line-height: 1.4;
   }
 
   .ch-mission {
@@ -573,14 +573,14 @@
   }
 
   .ch-mission-content h3 {
-    font-size: 34px;
+    font-size: clamp(28px, 7.5vw, 36px);
   }
 
   .ch-bottomline {
     flex-direction: column;
     align-items: flex-start;
     gap: 9px;
-    font-size: 7px;
+    font-size: 11px;
   }
 }
 
@@ -602,7 +602,7 @@
 /* Refinement pass */
 
 .ch-copy h2 {
-  font-size: clamp(36px, 4.1vw, 56px);
+  font-size: clamp(40px, 4.1vw, 56px);
   line-height: 1.09;
   letter-spacing: -2.2px;
 }
@@ -652,8 +652,8 @@
 
 .ch-scene-tagline {
   color: #c2b5ac;
-  font-size: 8px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
   white-space: nowrap;
 }
 
@@ -686,12 +686,12 @@
 
 @media (max-width: 650px) {
   .ch-copy h2 {
-    font-size: clamp(30px, 9.2vw, 46px);
+    font-size: clamp(34px, 9vw, 44px);
   }
 
   .ch-scene-tagline {
-    font-size: 7px;
-    letter-spacing: 1.3px;
+    font-size: 11px;
+    letter-spacing: 1.1px;
   }
 }
 
@@ -716,8 +716,8 @@
   }
 
   .ch-stat-label {
-    font-size: 8px;
-    letter-spacing: 1.4px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
   }
 }
 
@@ -871,8 +871,8 @@
 }
 
 .ch-scene-tagline {
-  font-size: 8px;
-  letter-spacing: 2.1px;
+  font-size: 11px;
+  letter-spacing: 1.4px;
   color: #c6b8ae;
 }
 

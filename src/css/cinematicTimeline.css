@@ -125,7 +125,7 @@
 
   font-family: monospace;
 
-  font-size: 10px;
+  font-size: 12px;
 
   letter-spacing: 4px;
 
@@ -151,7 +151,7 @@
 
   margin: 22px 0 12px;
 
-  font-size: clamp(42px, 6vw, 84px);
+  font-size: clamp(40px, 4.5vw, 56px);
 
   line-height: 0.95;
 
@@ -173,7 +173,7 @@
 
   color: rgba(233, 229, 220, 0.72);
 
-  font-size: 13px;
+  font-size: 17px;
 
   letter-spacing: 1px;
 
@@ -1271,7 +1271,7 @@ background 0.35s ease,
 
 .inner-handle .handle-number {
 
-  font-size: 11px;
+  font-size: 12px;
 
 }
 
@@ -1439,9 +1439,13 @@ background 0.35s ease,
 
   font-family: monospace;
 
-  font-size: 9px;
+  font-size: 11px;
 
-  letter-spacing: 2px;
+  letter-spacing: 1px;
+
+  line-height: 1.25;
+
+  max-width: 130px;
 
   color: #b9a17a;
 
@@ -1499,9 +1503,9 @@ background 0.35s ease,
 
   font-family: monospace;
 
-  font-size: 6px;
+  font-size: 11px;
 
-  letter-spacing: 1px;
+  letter-spacing: 0.4px;
 
   color: rgba(233, 229, 220, 0.78);
 
@@ -1549,15 +1553,15 @@ background 0.35s ease,
 
 .countdown-target {
 
-  max-width: 130px;
+  max-width: 145px;
 
   font-family: monospace;
 
-  font-size: 7px;
+  font-size: 11px;
 
-  line-height: 1.5;
+  line-height: 1.35;
 
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
 
   color: rgba(185, 161, 122, 0.92);
 
@@ -1591,9 +1595,9 @@ background 0.35s ease,
 
   font-family: monospace;
 
-  font-size: 7px;
+  font-size: 11px;
 
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
 
   color: #d76558;
 
@@ -1617,7 +1621,7 @@ background 0.35s ease,
 
   font-family: monospace;
 
-  font-size: 8px;
+  font-size: 11px;
 
   letter-spacing: 2px;
 
@@ -1679,7 +1683,7 @@ background 0.35s ease,
 
   font-family: monospace;
 
-  font-size: 10px;
+  font-size: 12px;
 
   letter-spacing: 2px;
 
@@ -1709,7 +1713,7 @@ background 0.35s ease,
 
   font-family: monospace;
 
-  font-size: 10px;
+  font-size: 12px;
 
   letter-spacing: 2px;
 
@@ -1723,11 +1727,11 @@ background 0.35s ease,
 
   max-width: 500px;
 
-  font-size: clamp(30px, 3.4vw, 52px);
+  font-size: clamp(20px, 2.2vw, 24px);
 
-  line-height: 1.05;
+  line-height: 1.15;
 
-  letter-spacing: -1.5px;
+  letter-spacing: -0.5px;
 
   font-weight: 500;
 
@@ -1739,11 +1743,11 @@ background 0.35s ease,
 
   margin-top: 22px;
 
-  max-width: 430px;
+  max-width: 460px;
 
-  font-size: 13px;
+  font-size: 17px;
 
-  line-height: 1.9;
+  line-height: 1.85;
 
   color: rgba(233, 229, 220, 0.5);
 
@@ -1765,7 +1769,7 @@ background 0.35s ease,
 
   font-family: monospace;
 
-  font-size: 9px;
+  font-size: 11px;
 
   letter-spacing: 2px;
 
@@ -1775,7 +1779,7 @@ background 0.35s ease,
 
 .briefing-date-value {
 
-  font-size: 13px;
+  font-size: 16px;
 
   letter-spacing: 1px;
 
@@ -1901,7 +1905,7 @@ background 0.3s ease,
 
   font-family: monospace;
 
-  font-size: 9px;
+  font-size: 11px;
 
   letter-spacing: 2px;
 
@@ -2069,7 +2073,7 @@ background 0.3s ease,
 
     justify-content: center;
 
-    font-size: 9px;
+    font-size: 11px;
 
     letter-spacing: 2.5px;
 
@@ -2077,7 +2081,7 @@ background 0.3s ease,
 
   .timeline-header h2 {
 
-    font-size: clamp(36px, 12vw, 48px);
+    font-size: clamp(36px, 10vw, 46px);
 
     letter-spacing: -2px;
 
@@ -2085,7 +2089,7 @@ background 0.3s ease,
 
   .timeline-header p {
 
-    font-size: 11px;
+    font-size: 16px;
 
   }
 
@@ -2149,13 +2153,13 @@ background 0.3s ease,
 
   .briefing-content h3 {
 
-    font-size: 36px;
+    font-size: 22px;
 
   }
 
   .briefing-content p {
 
-    font-size: 12px;
+    font-size: 16px;
 
   }
 
@@ -2179,7 +2183,7 @@ background 0.3s ease,
 
     margin-top: 55px;
 
-    font-size: 8px;
+    font-size: 11px;
 
     line-height: 1.8;
 
@@ -2233,7 +2237,7 @@ background 0.3s ease,
 
   .countdown-unit {
 
-    min-width: 19px;
+    min-width: 0;
 
   }
 
@@ -2245,7 +2249,9 @@ background 0.3s ease,
 
   .countdown-unit span {
 
-    font-size: 5.5px;
+    font-size: 11px;
+
+    letter-spacing: 0;
 
   }
 
@@ -2257,21 +2263,23 @@ background 0.3s ease,
 
   .countdown-label {
 
-    font-size: 6px;
+    font-size: 11px;
 
-    letter-spacing: 0.8px;
+    letter-spacing: 0.4px;
+
+    line-height: 1.2;
 
   }
 
   .timeline-header h2 {
 
-    font-size: clamp(32px, 11vw, 42px);
+    font-size: clamp(32px, 10vw, 40px);
 
   }
 
   .briefing-content h3 {
 
-    font-size: 29px;
+    font-size: 20px;
 
   }
 

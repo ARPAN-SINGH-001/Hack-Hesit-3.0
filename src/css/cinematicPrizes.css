@@ -72,8 +72,8 @@
   align-items: center;
   gap: 15px;
   font-family: 'Orbitron', sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 1.8px;
   color: #858187;
 }
 
@@ -105,8 +105,8 @@
   display: block;
   margin-top: 4px;
   color: #777;
-  font-size: 7px;
-  letter-spacing: 1.5px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
 }
 
 .core-status {
@@ -146,14 +146,14 @@
 .eyebrow {
   color: var(--red);
   font-family: 'Orbitron', sans-serif;
-  font-size: 9px;
-  letter-spacing: 5px;
+  font-size: 12px;
+  letter-spacing: 4px;
 }
 
 .core-title h1 {
   margin: 13px 0;
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(30px, 5.5vw, 66px);
+  font-size: clamp(40px, 4.5vw, 56px);
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: 3px;
@@ -167,7 +167,7 @@
 .core-description {
   color: #aaa5a6;
   font-size: 17px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
 }
 
 /* CHAMBER */
@@ -236,8 +236,8 @@
   display: grid;
   gap: 6px;
   font-family: 'Orbitron', sans-serif;
-  font-size: 8px;
-  letter-spacing: 1.5px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
 }
 
 .label-left { left: 30px; }
@@ -250,7 +250,7 @@
 
 .chamber-label strong {
   color: var(--red);
-  font-size: 9px;
+  font-size: 12px;
   transition: color 1s ease;
 }
 
@@ -263,8 +263,8 @@
   display: flex;
   justify-content: space-between;
   font-family: 'Orbitron', sans-serif;
-  font-size: 8px;
-  letter-spacing: 1.3px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
 }
 
 /* LASERS */
@@ -523,7 +523,7 @@
   gap: 10px;
   color: var(--red);
   font-family: 'Orbitron', sans-serif;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
@@ -539,7 +539,7 @@
   background: linear-gradient(110deg, rgba(255, 53, 75, 0.16), rgba(255, 53, 75, 0.035));
   color: white;
   font-family: 'Orbitron', sans-serif;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
   cursor: pointer;
@@ -559,8 +559,8 @@
 .console-hint {
   color: #777;
   font-family: 'Orbitron', sans-serif;
-  font-size: 8px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 1.8px;
 }
 
 /* REWARD REVEAL */
@@ -579,7 +579,7 @@
 .access-granted {
   color: var(--gold);
   font-family: 'Orbitron', sans-serif;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 4px;
   text-shadow: 0 0 15px rgba(244, 207, 114, 0.4);
 }
@@ -587,13 +587,13 @@
 .extraction-heading h2 {
   margin: 10px 0;
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(20px, 3.5vw, 32px);
+  font-size: clamp(28px, 3vw, 40px);
   letter-spacing: 2px;
 }
 
 .extraction-heading p {
   color: #a29b99;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 /* THREE FLOATING PROJECTIONS - NOT CARDS */
@@ -603,7 +603,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 22px;
-  max-width: 1050px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -612,7 +612,7 @@
   --accent-rgb: 244, 207, 114;
   position: relative;
   min-width: 0;
-  min-height: 385px;
+  min-height: 410px;
   padding: 15px 15px 22px;
   display: flex;
   flex-direction: column;
@@ -646,7 +646,7 @@
   gap: 6px;
   color: var(--accent);
   font-family: 'Orbitron', sans-serif;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
@@ -736,24 +736,24 @@
 .reward-position {
   color: var(--accent);
   font-family: 'Orbitron', sans-serif;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 
 .reward-information h3 {
   margin: 10px 0;
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(12px, 1.5vw, 16px);
-  line-height: 1.5;
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.35;
   letter-spacing: 1px;
 }
 
 .reward-description {
-  max-width: 240px;
+  max-width: 290px;
   margin: 8px auto 0;
   color: #9a9694;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 .decrypt-button {
@@ -763,8 +763,8 @@
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--accent);
   font-family: 'Orbitron', sans-serif;
-  font-size: 8px;
-  letter-spacing: 1.5px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   cursor: pointer;
   transition: 0.3s ease;
 }
@@ -777,14 +777,14 @@
 
 .decrypt-button span {
   margin-left: 9px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .reward-amount {
   margin: 13px 0;
   color: var(--accent);
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(20px, 2.5vw, 27px);
+  font-size: clamp(22px, 2.4vw, 28px);
   font-weight: 800;
   text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.3);
 }
@@ -838,13 +838,13 @@
   margin-top: 14px;
   color: #75e9ac;
   font-family: 'Orbitron', sans-serif;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
 .decrypted-label span {
   margin-right: 5px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* PROGRESS AND COMPLETION */
@@ -859,7 +859,7 @@
   justify-content: space-between;
   color: #898585;
   font-family: 'Orbitron', sans-serif;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 
@@ -899,7 +899,7 @@
 
 .mission-success strong {
   font-family: 'Orbitron', sans-serif;
-  font-size: 13px;
+  font-size: 18px;
   letter-spacing: 2px;
 }
 
@@ -907,7 +907,7 @@
   margin-top: 6px;
   color: #9a9285;
   font-family: 'Orbitron', sans-serif;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1.5px;
 }
 
@@ -998,11 +998,11 @@
   }
 
   .reward-information h3 {
-    font-size: 16px;
+    font-size: 22px;
   }
 
   .reward-amount {
-    font-size: 27px;
+    font-size: 26px;
   }
 }
 
@@ -1035,7 +1035,8 @@
     flex-wrap: wrap;
     justify-content: center;
     text-align: center;
-    font-size: 7px;
+    font-size: 11px;
+    gap: 10px;
   }
 }
 
@@ -1046,15 +1047,15 @@
   }
 
   .core-status {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .core-title h1 {
-    font-size: 29px;
+    font-size: clamp(32px, 8.5vw, 40px);
   }
 
   .core-description {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .chamber-frame {
@@ -1062,7 +1063,7 @@
   }
 
   .chamber-label {
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .label-left { left: 18px; }
@@ -1071,7 +1072,9 @@
   .core-coordinates {
     left: 18px;
     right: 18px;
-    font-size: 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
   }
 
   .core-platform {

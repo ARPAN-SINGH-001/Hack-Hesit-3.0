@@ -95,7 +95,7 @@
 /* HEADING */
 
 .register-content h2 {
-  font-size: clamp(38px, 6vw, 80px);
+  font-size: clamp(40px, 4.5vw, 56px);
 
   font-weight: 900;
 
@@ -113,14 +113,14 @@
 /* DESCRIPTION */
 
 .register-description {
-  max-width: 600px;
+  max-width: 660px;
 
   margin: 0 auto 45px;
 
   color: #888888;
 
-  font-size: 15px;
-  line-height: 1.9;
+  font-size: 17px;
+  line-height: 1.85;
 }
 
 
@@ -144,7 +144,7 @@
 
   text-decoration: none;
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 
   letter-spacing: 3px;
@@ -222,7 +222,7 @@
 
   color: #555555;
 
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 
@@ -288,12 +288,12 @@
   }
 
   .register-description {
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .register-button {
     padding: 18px 25px;
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 2px;
   }
 
@@ -327,7 +327,7 @@
 @media (max-width: 480px) {
 
   .register-content h2 {
-    font-size: clamp(28px, 9.2vw, 36px);
+    font-size: clamp(32px, 8.8vw, 40px);
   }
 
   .register-button {
@@ -337,12 +337,12 @@
   }
 
   .register-label {
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 3px;
   }
 
   .register-warning {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1px;
   }
 

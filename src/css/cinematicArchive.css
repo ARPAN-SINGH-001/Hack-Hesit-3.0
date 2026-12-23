@@ -39,7 +39,7 @@
   margin-bottom: 25px;
 
   color: #b69a65;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 5px;
   font-weight: 500;
 }
@@ -48,10 +48,10 @@
   margin: 0;
 
   font-family: inherit;
-  font-size: clamp(42px, 7vw, 100px);
+  font-size: clamp(40px, 4.8vw, 56px);
   font-weight: 500;
   line-height: 0.95;
-  letter-spacing: -3px;
+  letter-spacing: -2.5px;
 
   color: #e8dfcf;
 }
@@ -64,7 +64,7 @@
   margin-top: 28px;
 
   color: rgba(232, 223, 207, 0.72);
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.8;
   letter-spacing: 1px;
 }
@@ -219,7 +219,7 @@
   display: block;
 
   color: #b69a65;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 4px;
 }
 
@@ -227,16 +227,16 @@
   margin: 18px 0 10px;
 
   color: #e8dfcf;
-  font-size: clamp(24px, 3vw, 42px);
+  font-size: clamp(20px, 2.2vw, 24px);
   font-weight: 400;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;
 }
 
 .archive-chapter-heading p {
   margin: 0;
 
   color: rgba(232, 223, 207, 0.4);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 3px;
 }
 
@@ -283,7 +283,7 @@
   white-space: nowrap;
 
   color: #b69a65;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 4px;
 
   writing-mode: vertical-rl;
@@ -304,7 +304,7 @@
   margin: 35px auto 0;
 
   color: rgba(182, 154, 101, 0.6);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 3px;
 }
 
@@ -369,14 +369,14 @@
 }
 
 .chapter-number {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 500;
   letter-spacing: 2px;
 }
 
 .chapter-button-label {
-  font-size: 7px;
-  letter-spacing: 1.5px;
+  font-size: 11px;
+  letter-spacing: 1px;
   white-space: nowrap;
 }
 
@@ -532,7 +532,7 @@ transition:
 
   color: rgba(182, 154, 101, 0.4);
 
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 3px;
 }
 
@@ -763,7 +763,7 @@ transition:
 }
 
 .memory-viewer-caption span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 4px;
   color: #a58b5e;
 }
@@ -777,7 +777,7 @@ transition:
 
 .memory-viewer-caption p {
   color: rgba(232, 223, 207, 0.4);
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 1px;
 }
 
@@ -1091,7 +1091,7 @@ transition:
     height: auto;
     aspect-ratio: 4 / 3;
     max-height: 56vh;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 3px;
     text-align: center;
     padding: 0 12px;
@@ -1107,7 +1107,7 @@ transition:
   }
 
   .memory-viewer-caption h3 {
-    font-size: 18px;
+    font-size: 20px;
     letter-spacing: 2px;
   }
 
@@ -1128,18 +1128,19 @@ transition:
 
   .archive-eyebrow {
     margin-bottom: 18px;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 3px;
   }
 
   .archive-intro h2 {
+    font-size: clamp(36px, 10vw, 46px);
     letter-spacing: -1px;
     line-height: 1;
   }
 
   .archive-intro p {
     margin-top: 20px;
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .archive-chapter-selector {
@@ -1155,8 +1156,8 @@ transition:
   }
 
   .chapter-button-label {
-    font-size: 9px;
-    letter-spacing: 1.2px;
+    font-size: 11px;
+    letter-spacing: 0.6px;
   }
 
   .chapter-selector-divider {
@@ -1179,7 +1180,7 @@ transition:
   }
 
   .photo-placeholder {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 2px;
   }
 
@@ -1219,7 +1220,7 @@ transition:
   }
 
   .chapter-number {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 

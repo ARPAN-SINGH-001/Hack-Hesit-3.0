@@ -91,7 +91,7 @@
   backdrop-filter: blur(8px);
   color: rgba(255, 255, 255, 0.85);
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.82rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -153,7 +153,7 @@
 
 .hero-content {
   width: 100%;
-  max-width: 900px;
+  max-width: 1180px;
 
   text-align: center;
   position: relative;
@@ -181,7 +181,7 @@
 ========================================== */
 
 .hero-tagline {
-  font-size: 0.85rem;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 5px;
   text-transform: uppercase;
@@ -213,7 +213,7 @@
   flex-direction: column;
   align-items: center;
   font-family: 'Orbitron', var(--font-heading);
-  font-size: clamp(1.85rem, 5.4vw, 4.5rem);
+  font-size: clamp(64px, 5.6vw, 88px);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -1px;
@@ -228,7 +228,7 @@
 .hero-ultimate {
   display: inline-block;
   font-family: 'Rajdhani', var(--font-heading);
-  font-size: clamp(1.15rem, 2.5vw, 2rem);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
   font-weight: 700;
   letter-spacing: clamp(6px, 1.3vw, 14px);
   text-transform: uppercase;
@@ -262,7 +262,7 @@
 
 .hero-bracket {
   font-family: 'Orbitron', monospace;
-  font-size: clamp(1.6rem, 4.4vw, 3.8rem);
+  font-size: clamp(50px, 4.6vw, 72px);
   font-weight: 400;
   color: rgba(255, 59, 59, 0.55);
   text-shadow: 0 0 18px rgba(214, 40, 40, 0.5);
@@ -444,7 +444,7 @@
 ========================================== */
 
 .hero-description {
-  font-size: 1.1rem;
+  font-size: 18px;
   color: var(--color-text-muted);
   line-height: 1.8;
 
@@ -489,6 +489,7 @@
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-sm);
 
+  font-size: 16px;
   font-weight: 700;
 
   transition:
@@ -524,6 +525,8 @@
 
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
+
+  font-size: 16px;
 
   transition:
     border-color var(--transition-medium),
@@ -886,6 +889,17 @@
    TABLET RESPONSIVENESS
 ========================================== */
 
+@media (max-width: 1024px) {
+  .hero-content h1,
+  .hero-content h1.hero-headline {
+    font-size: clamp(44px, 6vw, 64px);
+  }
+
+  .hero-bracket {
+    font-size: clamp(36px, 5vw, 52px);
+  }
+}
+
 @media (max-width: 768px) {
   .hero {
     padding: 92px 20px 56px;
@@ -893,26 +907,26 @@
 
   .hero-content h1,
   .hero-content h1.hero-headline {
-    font-size: clamp(1.5rem, 6.2vw, 3rem);
+    font-size: clamp(32px, 6.8vw, 48px);
     letter-spacing: -0.5px;
   }
 
   .hero-ultimate {
-    font-size: clamp(0.95rem, 3.2vw, 1.35rem);
+    font-size: clamp(1rem, 3.2vw, 1.35rem);
     letter-spacing: 5px;
   }
 
   .hero-bracket {
-    font-size: clamp(1.3rem, 5vw, 2.5rem);
+    font-size: clamp(26px, 5.4vw, 40px);
   }
 
   .hero-tagline {
-    font-size: 0.7rem;
+    font-size: 11px;
     letter-spacing: 3px;
   }
 
   .hero-description {
-    font-size: 0.95rem;
+    font-size: 16px;
   }
 
   .hero-buttons {
@@ -950,17 +964,17 @@
     right: 14px;
     bottom: 16px;
     padding: 7px 14px;
-    font-size: 0.75rem;
+    font-size: 11px;
   }
 
   .hero-content h1,
   .hero-content h1.hero-headline {
-    font-size: clamp(1.15rem, 5.4vw, 1.85rem);
+    font-size: clamp(24px, 6.8vw, 34px);
     letter-spacing: 0;
   }
 
   .hero-ultimate {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     letter-spacing: 4px;
     margin-bottom: 8px;
   }
@@ -975,12 +989,12 @@
   }
 
   .hero-bracket {
-    font-size: clamp(1.05rem, 4.5vw, 1.5rem);
+    font-size: clamp(20px, 5.2vw, 28px);
   }
 
   .hero-tagline {
     letter-spacing: 2px;
-    font-size: 0.65rem;
+    font-size: 11px;
   }
 
   .hero-description {
