@@ -14,39 +14,6 @@ const NAV_ITEMS = [
 
 const SPONSOR_FORM_URL = "https://forms.gle/JUu5YQLKieGhbqzJ9";
 
-function HackHeistLogo() {
-  return (
-    <svg
-      className="nav-emblem-svg"
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="hhMinRed" x1="6" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ff4d4d" />
-          <stop offset="100%" stopColor="#b91c1c" />
-        </linearGradient>
-      </defs>
-
-      <rect
-        x="2"
-        y="2"
-        width="36"
-        height="36"
-        rx="8"
-        fill="rgba(16, 16, 20, 0.9)"
-        stroke="rgba(255, 59, 59, 0.4)"
-        strokeWidth="1.2"
-      />
-      <path d="M11 10H16.5V17.5L11 20.8V10ZM11 23.4L16.5 20.1V30H11V23.4Z" fill="url(#hhMinRed)" />
-      <path d="M23.5 10H29V13.8L23.5 17.1V10ZM23.5 19.7L29 16.4V30H23.5V19.7Z" fill="url(#hhMinRed)" />
-      <path d="M9 25L31 12V14.8L9 27.8V25Z" fill="#ffffff" />
-    </svg>
-  );
-}
-
 function GdgLogo() {
   return (
     <svg
@@ -107,12 +74,11 @@ function Navbar() {
         {/* Minimal Brand + GDG On Campus MIET Lockup */}
         <div className="nav-brand-cluster">
           <a href="#" className="nav-logo" aria-label="HackHeist 3.0 Home">
-            <HackHeistLogo />
-            <span className="nav-logo-title">
-              <span className="nav-logo-hack">HACK</span>
-              <span className="nav-logo-heist">HEIST</span>
-              <span className="nav-logo-version">3.0</span>
-            </span>
+            <img
+              src="/assets/hackheist-logo.png"
+              alt="HackHeist 3.0"
+              className="nav-logo-img"
+            />
           </a>
 
           <span className="nav-brand-sep" aria-hidden="true">/</span>
