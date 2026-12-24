@@ -1004,7 +1004,7 @@
 
 @media (max-width: 768px) {
   .hero {
-    padding: 120px 20px 64px;
+    padding: 156px 20px 56px;
   }
 
   .hero-content h1,
@@ -1025,6 +1025,11 @@
   .hero-tagline {
     font-size: 11px;
     letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .hero-title-stage {
+    padding-top: 2px;
   }
 
   .hero-description {
@@ -1034,8 +1039,12 @@
 
   .hero-intel {
     flex-direction: column;
-    margin-top: 32px;
-    gap: 16px;
+    margin-top: 28px;
+    gap: 8px;
+  }
+
+  .hero-intel-item {
+    gap: 2px;
   }
 
   .hero-intel-divider {
@@ -1078,7 +1087,7 @@
 
 @media (max-width: 480px) {
   .hero {
-    padding: 116px 16px 64px;
+    padding: 148px 16px 56px;
   }
 
   .hero-skip-btn {
@@ -1102,7 +1111,7 @@
 
   .hero-title-stage {
     gap: 6px;
-    padding: 4px 4px 12px;
+    padding: 2px 4px 12px;
   }
 
   .hero-title-glitch {
@@ -1116,6 +1125,7 @@
   .hero-tagline {
     letter-spacing: 2px;
     font-size: 11px;
+    margin-bottom: 6px;
   }
 
   .hero-description {
@@ -1124,8 +1134,12 @@
   }
 
   .hero-intel {
-    margin-top: 28px;
-    gap: 14px;
+    margin-top: 24px;
+    gap: 6px;
+  }
+
+  .hero-intel-item {
+    gap: 2px;
   }
 
   .hero-intel-label {
