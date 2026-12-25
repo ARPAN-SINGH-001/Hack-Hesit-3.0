@@ -5,6 +5,11 @@ import "../css/faqs.css";
 function FAQs() {
   const faqData = [
     {
+      question: "ARE SCHOOL STUDENTS ALLOWED TO PARTICIPATE?",
+      answer:
+        "No, school students are not allowed to participate. Only participants who have completed Class 12 (post-12th / college students) are allowed.",
+    },
+    {
       question: "WHAT IS HACKHEIST?",
       answer:
         "HackHeist is a hackathon where innovators, developers, designers, and problem-solvers come together to turn bold ideas into real-world solutions. Get your crew together, think outside the box, and prepare for the ultimate heist of innovation.",

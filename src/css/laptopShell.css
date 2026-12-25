@@ -36,9 +36,11 @@
   position: fixed;
   inset: 0;
   z-index: 1500;
+  contain: strict;
   pointer-events: none;
   opacity: 0;
-  transform: scale(1.06);
+  transform: scale(1.06) translateZ(0);
+  will-change: opacity, transform;
   transition:
     opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
@@ -94,10 +96,11 @@
   border-radius: 50%;
   background: #ff3b3b;
   box-shadow: 0 0 8px 1px #ff3b3b;
+  will-change: opacity;
   animation: laptopLedBlink 1.2s ease-in-out infinite;
 }
 
-/* Subtle diagonal screen glass sheen + ultra-faint micro scanlines */
+/* Subtle diagonal screen glass sheen */
 .laptop-os-glass {
   position: absolute;
   inset: 6px;
@@ -105,18 +108,11 @@
   background:
     linear-gradient(
       125deg,
-      rgba(255, 255, 255, 0.028) 0%,
+      rgba(255, 255, 255, 0.025) 0%,
       rgba(255, 255, 255, 0.008) 18%,
       transparent 34%,
       transparent 76%,
       rgba(214, 40, 40, 0.02) 100%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.015) 0px,
-      rgba(255, 255, 255, 0.015) 1px,
-      transparent 1px,
-      transparent 3px
     );
 }
 
@@ -152,9 +148,8 @@
   gap: 6px;
   padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(18, 20, 26, 0.88);
+  background: rgba(16, 18, 24, 0.94);
   border: 1px solid rgba(217, 48, 62, 0.45);
-  backdrop-filter: blur(10px);
   color: #f8f7f4;
   font-family: 'Rajdhani', sans-serif;
   font-size: 12px;
@@ -176,22 +171,16 @@
   box-shadow: 0 0 18px rgba(214, 40, 40, 0.35);
 }
 
-/* Clear on/off blink for the red webcam LED */
+/* Clear on/off blink for the red webcam LED (opacity-only for zero repaints) */
 @keyframes laptopLedBlink {
   0%, 45% {
     opacity: 1;
-    background: #ff3b3b;
-    box-shadow: 0 0 8px 1px #ff3b3b;
   }
   55%, 90% {
-    opacity: 0.15;
-    background: #5a1414;
-    box-shadow: none;
+    opacity: 0.2;
   }
   100% {
     opacity: 1;
-    background: #ff3b3b;
-    box-shadow: 0 0 8px 1px #ff3b3b;
   }
 }
 

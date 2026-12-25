@@ -17,16 +17,16 @@
 
 .faqs-glow {
   position: absolute;
-  top: 15%;
-  right: -15%;
-  width: 500px;
-  height: 500px;
+  top: 5%;
+  right: -20%;
+  width: 720px;
+  height: 720px;
   background: radial-gradient(
     circle,
-    rgba(216, 194, 157, 0.1),
+    rgba(216, 194, 157, 0.08) 0%,
+    rgba(216, 194, 157, 0.03) 38%,
     transparent 70%
   );
-  filter: blur(80px);
   pointer-events: none;
   z-index: -1;
 }

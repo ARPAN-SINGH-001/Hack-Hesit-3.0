@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
+import { useOnScreen } from "../utils/useOnScreen";
 import "../css/cinematicTracks.css";
 
 const sectors = [
@@ -354,6 +355,7 @@ function NetworkConnections({ selectedSector, activeSector }) {
 }
 
 export default function CinematicTracks() {
+  const [sectionRef, isOnScreen] = useOnScreen("250px 0px");
   const [selectedSector, setSelectedSector] = useState(null);
 
   const activeSector = sectors.find(
@@ -389,7 +391,11 @@ export default function CinematicTracks() {
   };
 
   return (
-    <section className="cinematic-tracks" id="tracks">
+    <section
+      ref={sectionRef}
+      className={`cinematic-tracks ${isOnScreen ? "" : "tracks--offscreen"}`}
+      id="tracks"
+    >
       <div className="tracks-container">
         {/* SECTION HEADER */}
 

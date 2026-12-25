@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Calendar, Clock, MapPin } from "lucide-react";
+import { useOnScreen } from "../utils/useOnScreen";
 import "../css/Hero.css";
 
 const TARGET_TITLE = "HACK HEIST 3.0";
@@ -21,6 +22,7 @@ function Hero({ onEnterLaptop }) {
   const intervalRef = useRef(null);
   const videoRef = useRef(null);
   const revealedRef = useRef(isRevealed);
+  const [heroRef, isOnScreen] = useOnScreen("250px 0px");
 
   useEffect(() => {
     revealedRef.current = isRevealed;
@@ -30,6 +32,10 @@ function Hero({ onEnterLaptop }) {
   }, [isRevealed, onEnterLaptop]);
 
   const triggerReveal = useCallback(() => {
+    const video = videoRef.current;
+    if (video && !video.paused) {
+      video.pause();
+    }
     if (!revealedRef.current) {
       revealedRef.current = true;
       setIsRevealed(true);
@@ -135,7 +141,12 @@ function Hero({ onEnterLaptop }) {
   }, [isRevealed, runCipherReveal]);
 
   return (
-    <section className={`hero ${isRevealed ? "hero--revealed" : "hero--intro"}`}>
+    <section
+      ref={heroRef}
+      className={`hero ${isRevealed ? "hero--revealed" : "hero--intro"} ${
+        isOnScreen ? "" : "hero--offscreen"
+      }`}
+    >
       <video
         ref={videoRef}
         className="hero-bg-video"

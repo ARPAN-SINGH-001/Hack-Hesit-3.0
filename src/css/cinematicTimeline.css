@@ -2451,6 +2451,10 @@ background 0.3s ease,
 }
 
 /* Keep the six grips proportional to the existing mobile wheel scale. */
+.timeline--offscreen .wheel-center::after {
+  animation-play-state: paused;
+}
+
 @media (max-width: 600px) {
   .vault-grip {
     transform-origin: center center;

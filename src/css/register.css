@@ -48,17 +48,20 @@
 .register-glow {
   position: absolute;
 
-  width: 600px;
-  height: 600px;
+  width: 900px;
+  height: 900px;
 
   top: 50%;
   left: 50%;
 
   transform: translate(-50%, -50%);
 
-  background: rgba(220, 48, 60, 0.11);
-
-  filter: blur(150px);
+  background: radial-gradient(
+    circle,
+    rgba(220, 48, 60, 0.1) 0%,
+    rgba(220, 48, 60, 0.04) 40%,
+    transparent 70%
+  );
 
   pointer-events: none;
 }
