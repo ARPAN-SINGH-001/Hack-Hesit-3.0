@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { useOnScreen } from "../utils/useOnScreen";
 import "../css/cinematicOrganizers.css";
 
 /* =========================================
@@ -198,7 +197,6 @@ const getOperativeConnections = (memberId) => {
 ========================================= */
 
 export default function CinematicOrganizers() {
-  const [sectionRef, isOnScreen] = useOnScreen("250px 0px");
   const [selectedMemberId, setSelectedMemberId] = useState(null);
   const [hoveredMemberId, setHoveredMemberId] = useState(null);
 
@@ -248,11 +246,7 @@ export default function CinematicOrganizers() {
   }, [selectedMemberId]);
 
   return (
-    <section
-      ref={sectionRef}
-      className={`cinematic-organizers ${isOnScreen ? "" : "organizers--offscreen"}`}
-      id="organizers"
-    >
+    <section className="cinematic-organizers" id="organizers">
       <div className="organizers-container">
         {/* =================================
             SECTION HEADER

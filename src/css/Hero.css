@@ -87,8 +87,9 @@
   z-index: 12;
   padding: 8px 16px;
   border-radius: 999px;
-  background: rgba(16, 18, 24, 0.92);
+  background: rgba(16, 18, 24, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
   color: #f8f7f4;
   font-family: 'Rajdhani', sans-serif;
   font-size: 12px;
@@ -301,7 +302,7 @@
   background-clip: text;
   color: transparent;
 
-  filter: drop-shadow(0 0 22px rgba(214, 40, 40, 0.5));
+  filter: drop-shadow(0 0 24px rgba(214, 40, 40, 0.55));
   animation:
     heroTitleShimmer 4.5s ease-in-out infinite,
     heroTitleFloat 6s ease-in-out infinite;
@@ -357,9 +358,11 @@
 @keyframes heroTitleShimmer {
   0%, 100% {
     background-position: 0% 50%;
+    filter: drop-shadow(0 0 20px rgba(214, 40, 40, 0.45));
   }
   50% {
     background-position: 100% 50%;
+    filter: drop-shadow(0 0 34px rgba(255, 59, 59, 0.75));
   }
 }
 
@@ -643,28 +646,6 @@
 
   z-index: 2;
   pointer-events: none;
-  overflow: hidden;
-
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    black 20%,
-    black 80%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    black 20%,
-    black 80%,
-    transparent
-  );
-}
-
-.hero-grid::before {
-  content: "";
-  position: absolute;
-  inset: -60px;
 
   background-image:
     linear-gradient(
@@ -678,17 +659,25 @@
     );
 
   background-size: 60px 60px;
-  will-change: transform;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+
   animation: gridMove 20s linear infinite;
 }
 
 @keyframes gridMove {
   from {
-    transform: translate3d(0, 0, 0);
+    background-position: 0 0;
   }
 
   to {
-    transform: translate3d(60px, 60px, 0);
+    background-position: 60px 60px;
   }
 }
 
@@ -804,7 +793,7 @@
   height: 1px;
 
   left: 0;
-  top: 0;
+  top: 15%;
 
   background: rgba(255, 40, 40, 0.6);
 
@@ -812,13 +801,12 @@
     0 0 8px rgba(255, 0, 0, 0.5),
     0 0 20px rgba(255, 0, 0, 0.2);
 
-  will-change: transform, opacity;
   animation: vaultScan 6s ease-in-out infinite;
 }
 
 @keyframes vaultScan {
   0% {
-    transform: translate3d(0, clamp(42px, 6.75vw, 82px), 0);
+    top: 15%;
     opacity: 0;
   }
 
@@ -831,7 +819,7 @@
   }
 
   100% {
-    transform: translate3d(0, clamp(238px, 38.25vw, 468px), 0);
+    top: 85%;
     opacity: 0;
   }
 }
@@ -852,7 +840,6 @@
 
 .hero-particles span {
   position: absolute;
-  top: 0;
 
   width: 3px;
   height: 3px;
@@ -863,7 +850,6 @@
   box-shadow: 0 0 10px var(--color-primary);
 
   opacity: 0;
-  will-change: transform, opacity;
 
   animation: particleFloat 8s linear infinite;
 }
@@ -916,7 +902,7 @@
 
 @keyframes particleFloat {
   0% {
-    transform: translate3d(0, 100vh, 0);
+    top: 100%;
     opacity: 0;
   }
 
@@ -929,25 +915,9 @@
   }
 
   100% {
-    transform: translate3d(0, -5vh, 0);
+    top: -5%;
     opacity: 0;
   }
-}
-
-/* Pause infinite decorative animations when hero scrolls offscreen */
-.hero--offscreen .hero-ultimate,
-.hero--offscreen .hero-bracket,
-.hero--offscreen .hero-title-glitch,
-.hero--offscreen .hero-title-glitch::before,
-.hero--offscreen .hero-title-glitch::after,
-.hero--offscreen .hero-title-laser,
-.hero--offscreen .hero-grid::before,
-.hero--offscreen .vault-ring-outer,
-.hero--offscreen .vault-ring-middle,
-.hero--offscreen .vault-ring-inner,
-.hero--offscreen .vault-scan,
-.hero--offscreen .hero-particles span {
-  animation-play-state: paused;
 }
 
 

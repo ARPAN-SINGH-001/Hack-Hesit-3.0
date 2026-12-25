@@ -26,12 +26,9 @@
 }
 
 .ch-atmosphere {
-  --pointer-x: 70%;
-  --pointer-y: 35%;
   position: absolute;
   z-index: -1;
   inset: 0;
-  contain: strict;
   pointer-events: none;
   background:
     radial-gradient(
@@ -44,10 +41,16 @@
       rgba(190, 50, 58, 0.12),
       transparent 40%
     );
+  transition: opacity 0.3s ease;
 }
 
 .ch-grain {
-  display: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
 
 .ch-topline,
@@ -213,19 +216,15 @@
   height: 125%;
   background: linear-gradient(
     125deg,
-    transparent 24%,
-    rgba(132, 19, 25, 0.05) 38%,
-    rgba(171, 30, 38, 0.16) 49%,
-    rgba(132, 19, 25, 0.04) 60%,
-    transparent 74%
+    transparent 30%,
+    rgba(132, 19, 25, 0.06) 43%,
+    rgba(171, 30, 38, 0.2) 49%,
+    rgba(132, 19, 25, 0.04) 55%,
+    transparent 70%
   );
+  filter: blur(13px);
   transform: rotate(-8deg);
-  will-change: transform, opacity;
   animation: ch-light-drift 9s ease-in-out infinite alternate;
-}
-
-.about--offscreen .ch-scene-light {
-  animation-play-state: paused;
 }
 
 @keyframes ch-light-drift {

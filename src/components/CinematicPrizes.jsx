@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useOnScreen } from "../utils/useOnScreen";
 import "../css/cinematicPrizes.css";
 
 const prizes = [
@@ -36,7 +35,6 @@ const prizes = [
 ];
 
 function Prizes() {
-  const [sectionRef, isOnScreen] = useOnScreen("250px 0px");
   const [breached, setBreached] = useState(false);
   const [unlocked, setUnlocked] = useState([]);
 
@@ -49,13 +47,7 @@ function Prizes() {
   const allUnlocked = unlocked.length === prizes.length;
 
   return (
-    <section
-      ref={sectionRef}
-      id="prizes"
-      className={`core-extraction ${breached ? "breach-active" : ""} ${
-        isOnScreen ? "" : "prizes--offscreen"
-      }`}
-    >
+    <section id="prizes" className={`core-extraction ${breached ? "breach-active" : ""}`}>
       <div className="core-grid" />
       <div className="core-vignette" />
       <div className="ambient ambient-one" />

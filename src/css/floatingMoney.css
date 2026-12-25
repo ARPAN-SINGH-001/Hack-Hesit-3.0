@@ -9,10 +9,9 @@
   pointer-events: none;
 
   z-index: 1;
-  contain: strict;
+  contain: paint;
 
   opacity: 0;
-  transform: translateZ(0);
   transition: opacity 0.7s ease;
 }
 
@@ -35,15 +34,8 @@
   left: -10%;
 
   overflow: hidden;
-  will-change: transform;
-  backface-visibility: hidden;
 
-  animation: moneyWind 10s ease-in-out infinite alternate;
-  animation-play-state: paused;
-}
-
-.app-shell--inside .money-storm {
-  animation-play-state: running;
+  animation: moneyWind 8s ease-in-out infinite alternate;
 }
 
 .money-storm-image {
@@ -58,6 +50,10 @@
   opacity: 0.21;
 
   filter: saturate(0.75) brightness(0.9);
+
+  transform: scale(1.05);
+
+  animation: moneyDepth 6s ease-in-out infinite alternate;
 }
 
 /* =================================
@@ -73,8 +69,6 @@
   height: 106%;
 
   overflow: hidden;
-  will-change: transform;
-  backface-visibility: hidden;
 
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -89,12 +83,7 @@
     transparent 100%
   );
 
-  animation: crewKenBurns 22s ease-in-out infinite alternate;
-  animation-play-state: paused;
-}
-
-.app-shell--inside .heist-crew-backdrop {
-  animation-play-state: running;
+  animation: crewKenBurns 20s ease-in-out infinite alternate;
 }
 
 .heist-crew-image {
@@ -111,6 +100,7 @@
   opacity: 1;
   filter: brightness(0.45) contrast(1.1) saturate(1.05);
   transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
 }
 
 .heist-crew-image.is-visible {
@@ -122,16 +112,26 @@
 }
 
 /* =================================
-   MONEY ANIMATIONS
+   MONEY ANIMATIONS (AS IT IS)
 ================================= */
 
 @keyframes moneyWind {
   0% {
-    transform: translate3d(-3%, 1%, 0) scale(1.04);
+    transform: translateX(-3%) translateY(1%);
   }
 
   100% {
-    transform: translate3d(3%, -2%, 0) scale(1.09);
+    transform: translateX(3%) translateY(-2%);
+  }
+}
+
+@keyframes moneyDepth {
+  0% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1.1);
   }
 }
 
@@ -150,6 +150,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .money-storm,
+  .money-storm-image,
   .heist-crew-backdrop {
     animation: none;
   }

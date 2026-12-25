@@ -221,6 +221,7 @@ export default function CinematicArchive() {
             animate={{
               opacity: activeChapter === 1 ? 1 : 0.35,
               scale: activeChapter === 1 ? 1 : 0.96,
+              filter: activeChapter === 1 ? "blur(0px)" : "blur(1px)",
             }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
           >
@@ -253,6 +254,7 @@ export default function CinematicArchive() {
             animate={{
               opacity: activeChapter === 2 ? 1 : 0.35,
               scale: activeChapter === 2 ? 1 : 0.96,
+              filter: activeChapter === 2 ? "blur(0px)" : "blur(1px)",
             }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
           >

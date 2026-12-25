@@ -1,6 +1,5 @@
 
-import { useEffect, useRef } from "react";
-import { useOnScreen } from "../utils/useOnScreen";
+import React, { useEffect, useRef } from "react";
 import "../css/cinematicAbout.css";
 
 const stats = [
@@ -10,9 +9,7 @@ const stats = [
 ];
 
 export default function CinematicAbout() {
-  const [sectionRef, isOnScreen] = useOnScreen("250px 0px");
-  const atmosphereRef = useRef(null);
-  const pointerFrameRef = useRef(null);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -34,39 +31,30 @@ export default function CinematicAbout() {
 
     elements.forEach((element) => observer.observe(element));
 
-    return () => {
-      observer.disconnect();
-      if (pointerFrameRef.current) {
-        cancelAnimationFrame(pointerFrameRef.current);
-      }
-    };
-  }, [sectionRef]);
+    return () => observer.disconnect();
+  }, []);
 
   const handlePointerMove = (event) => {
     const section = sectionRef.current;
-    const atmosphere = atmosphereRef.current;
-    if (!section || !atmosphere || event.pointerType === "touch") return;
+    if (!section || event.pointerType === "touch") return;
 
-    const { clientX, clientY } = event;
-    if (pointerFrameRef.current) return;
+    const rect = section.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
 
-    pointerFrameRef.current = requestAnimationFrame(() => {
-      pointerFrameRef.current = null;
-      const rect = section.getBoundingClientRect();
-      atmosphere.style.setProperty("--pointer-x", `${clientX - rect.left}px`);
-      atmosphere.style.setProperty("--pointer-y", `${clientY - rect.top}px`);
-    });
+    section.style.setProperty("--pointer-x", `${x}px`);
+    section.style.setProperty("--pointer-y", `${y}px`);
   };
 
   return (
     <section
       id="about"
-      className={`cinematic-about ${isOnScreen ? "" : "about--offscreen"}`}
+      className="cinematic-about"
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       aria-labelledby="about-heading"
     >
-      <div className="ch-atmosphere" ref={atmosphereRef} aria-hidden="true" />
+      <div className="ch-atmosphere" aria-hidden="true" />
       <div className="ch-grain" aria-hidden="true" />
 
       <div className="ch-container">

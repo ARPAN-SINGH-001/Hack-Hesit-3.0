@@ -688,7 +688,7 @@ transition:
   padding: 40px;
 
   background: rgba(10, 11, 15, 0.94);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(20px);
 }
 
 .memory-viewer-content {

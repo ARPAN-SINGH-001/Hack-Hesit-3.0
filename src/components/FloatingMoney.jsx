@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import "../css/floatingMoney.css";
 
-const DEFAULT_CREW_SRC = "/assets/heist-crew.webp";
+const DEFAULT_CREW_SRC = "/assets/heist-crew.png";
 
 const SECTION_CREW_MAP = [
-  { id: "prizes", src: "/assets/core-extraction-crew.webp" },
-  { id: "tracks", src: "/assets/tracks-crew.webp" },
-  { id: "timeline", src: "/assets/tracks-crew.webp" },
-  { id: "past-heists", src: "/assets/archive-crew.webp" },
-  { id: "organizers", src: "/assets/post-archive-crew.webp" },
-  { id: "faqs", src: "/assets/post-archive-crew.webp" },
-  { id: "register", src: "/assets/post-archive-crew.webp" },
+  { id: "prizes", src: "/assets/core-extraction-crew.png" },
+  { id: "tracks", src: "/assets/tracks-crew.png" },
+  { id: "timeline", src: "/assets/tracks-crew.png" },
+  { id: "past-heists", src: "/assets/archive-crew.png" },
+  { id: "organizers", src: "/assets/post-archive-crew.png" },
+  { id: "faqs", src: "/assets/post-archive-crew.png" },
+  { id: "register", src: "/assets/post-archive-crew.png" },
 ];
 
 const CREW_IMAGES = [
@@ -20,25 +20,6 @@ const CREW_IMAGES = [
 
 function FloatingMoney() {
   const [activeSrc, setActiveSrc] = useState(DEFAULT_CREW_SRC);
-  const [prevSrc, setPrevSrc] = useState(null);
-
-  useEffect(() => {
-    // Preload unique backdrop WebPs gently once idle so section transitions never stall
-    const preload = () => {
-      CREW_IMAGES.forEach((src) => {
-        const img = new Image();
-        img.decoding = "async";
-        img.src = src;
-      });
-    };
-
-    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      const idleId = window.requestIdleCallback(preload, { timeout: 1500 });
-      return () => window.cancelIdleCallback(idleId);
-    }
-    const timer = setTimeout(preload, 300);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") {
@@ -58,13 +39,7 @@ function FloatingMoney() {
         });
 
         const matched = SECTION_CREW_MAP.find((item) => intersecting.has(item.id));
-        const nextSrc = matched ? matched.src : DEFAULT_CREW_SRC;
-        setActiveSrc((current) => {
-          if (current !== nextSrc) {
-            setPrevSrc(current);
-          }
-          return nextSrc;
-        });
+        setActiveSrc(matched ? matched.src : DEFAULT_CREW_SRC);
       },
       {
         rootMargin: "-35% 0px -35% 0px",
@@ -80,36 +55,24 @@ function FloatingMoney() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!prevSrc) return undefined;
-    const timer = setTimeout(() => setPrevSrc(null), 1200);
-    return () => clearTimeout(timer);
-  }, [prevSrc]);
-
-  const visiblePair = prevSrc && prevSrc !== activeSrc
-    ? [prevSrc, activeSrc]
-    : [activeSrc];
-
   return (
     <div className="floating-money" aria-hidden="true">
       {/* Original Money Storm Layer (Behind Characters) */}
       <div className="money-storm">
         <img
-          src="/assets/money-storm.webp"
+          src="/assets/money-storm.png"
           alt=""
-          decoding="async"
           className="money-storm-image"
         />
       </div>
 
       {/* Transparent-Background Characters Layer (In Front of Money) */}
       <div className="heist-crew-backdrop">
-        {visiblePair.map((src) => (
+        {CREW_IMAGES.map((src) => (
           <img
             key={src}
             src={src}
             alt=""
-            decoding="async"
             className={`heist-crew-image ${
               activeSrc === src ? "is-visible" : "is-hidden"
             }`}

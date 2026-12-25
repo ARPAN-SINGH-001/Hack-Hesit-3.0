@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { useOnScreen } from "../utils/useOnScreen";
 import "../css/cinematicTimeline.css";
 
 /* =========================================
@@ -82,28 +81,21 @@ function getCountdown(target, currentTime) {
    MAIN COMPONENT
 ========================================= */
 
-const hasDatedMilestone = milestones.some((milestone) =>
-  Boolean(milestone.date)
-);
-
 function CinematicTimeline() {
-  const [sectionRef, isOnScreen] = useOnScreen("250px 0px");
   const [selectedMilestone, setSelectedMilestone] =
     useState(0);
 
   const [currentTime, setCurrentTime] = useState(() => Date.now());
 
-  /* CLOCK — only tick when a milestone actually has a target date */
+  /* CLOCK */
 
-  useEffect(() => {
-    if (!hasDatedMilestone) return undefined;
+ useEffect(() => {
+  const interval = setInterval(() => {
+    setCurrentTime(Date.now());
+  }, 1000);
 
-    const interval = setInterval(() => {
-      setCurrentTime(Date.now());
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
+  return () => clearInterval(interval);
+}, []);
 
   /* EVENT DATA */
 
@@ -197,8 +189,7 @@ function CinematicTimeline() {
 
   return (
     <section
-      ref={sectionRef}
-      className={`cinematic-timeline ${isOnScreen ? "" : "timeline--offscreen"}`}
+      className="cinematic-timeline"
       id="timeline"
     >
       <div className="timeline-atmosphere" />
