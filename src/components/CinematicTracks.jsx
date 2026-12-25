@@ -1,6 +1,7 @@
 
-import { useState } from "react";
-import {  motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "motion/react";
 import "../css/cinematicTracks.css";
 
 const sectors = [
@@ -13,6 +14,14 @@ const sectors = [
     color: "#9bb8d5",
     icon: "ai",
     position: { x: 50, y: 12 },
+    description:
+      "Develop intelligent, data-driven solutions that address complex real-world challenges. Explore machine learning models, predictive analytics, computer vision, natural language processing, and generative AI to build applications that enhance automation, decision-making, and problem-solving.",
+    focusAreas: [
+      "Machine Learning Models",
+      "Predictive Analytics",
+      "Computer Vision & NLP",
+      "Generative AI & Automation",
+    ],
   },
   {
     id: "web3",
@@ -23,6 +32,14 @@ const sectors = [
     color: "#c5a477",
     icon: "web3",
     position: { x: 20, y: 30 },
+    description:
+      "Explore the potential of decentralised technologies to transform digital interactions. Develop smart contracts, blockchain-based applications, secure transaction systems, and decentralised platforms that promote transparency, trust, digital ownership, and innovation.",
+    focusAreas: [
+      "Smart Contracts",
+      "Decentralised Platforms",
+      "Secure Transactions",
+      "Digital Ownership",
+    ],
   },
   {
     id: "cyber",
@@ -33,6 +50,14 @@ const sectors = [
     color: "#d76558",
     icon: "cyber",
     position: { x: 80, y: 30 },
+    description:
+      "Address emerging digital threats through innovative security solutions. Identify system vulnerabilities, strengthen data protection, develop threat-detection mechanisms, and design secure architectures that safeguard digital infrastructure, networks, and sensitive information.",
+    focusAreas: [
+      "Vulnerability Analysis",
+      "Data Protection",
+      "Threat Detection",
+      "Secure Architectures",
+    ],
   },
   {
     id: "fintech",
@@ -43,6 +68,14 @@ const sectors = [
     color: "#9eb99a",
     icon: "fintech",
     position: { x: 20, y: 70 },
+    description:
+      "Transform financial services through technology-driven innovation. Build intelligent payment systems, digital banking solutions, financial analytics tools, and automated platforms that improve transaction efficiency, accessibility, security, and financial inclusion.",
+    focusAreas: [
+      "Intelligent Payments",
+      "Digital Banking",
+      "Financial Analytics",
+      "Financial Inclusion",
+    ],
   },
   {
     id: "iot",
@@ -53,6 +86,14 @@ const sectors = [
     color: "#8dbac5",
     icon: "iot",
     position: { x: 80, y: 70 },
+    description:
+      "Create intelligent hardware solutions that connect devices, systems, and environments. Explore sensor networks, embedded systems, edge computing, and smart automation to develop practical applications that enhance connectivity, efficiency, and real-world experiences.",
+    focusAreas: [
+      "Sensor Networks",
+      "Embedded Systems",
+      "Edge Computing",
+      "Smart Automation",
+    ],
   },
   {
     id: "innovation",
@@ -63,6 +104,14 @@ const sectors = [
     color: "#b9a1cf",
     icon: "innovation",
     position: { x: 50, y: 88 },
+    description:
+      "Explore ideas beyond predefined technological domains and develop solutions to meaningful real-world challenges. Combine creativity, emerging technologies, and interdisciplinary approaches to build innovative applications, impactful products, and scalable solutions.",
+    focusAreas: [
+      "Interdisciplinary Tech",
+      "Creative Problem-Solving",
+      "Impactful Products",
+      "Scalable Solutions",
+    ],
   },
 ];
 
@@ -311,6 +360,34 @@ export default function CinematicTracks() {
     (sector) => sector.id === selectedSector
   );
 
+  useEffect(() => {
+    if (!selectedSector) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedSector(null);
+      } else if (event.key === "ArrowRight") {
+        const currentIndex = sectors.findIndex((s) => s.id === selectedSector);
+        const nextIndex = (currentIndex + 1) % sectors.length;
+        setSelectedSector(sectors[nextIndex].id);
+      } else if (event.key === "ArrowLeft") {
+        const currentIndex = sectors.findIndex((s) => s.id === selectedSector);
+        const prevIndex = (currentIndex - 1 + sectors.length) % sectors.length;
+        setSelectedSector(sectors[prevIndex].id);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedSector]);
+
+  const stepSector = (direction) => {
+    if (!selectedSector) return;
+    const currentIndex = sectors.findIndex((s) => s.id === selectedSector);
+    const nextIndex = (currentIndex + direction + sectors.length) % sectors.length;
+    setSelectedSector(sectors[nextIndex].id);
+  };
+
   return (
     <section className="cinematic-tracks" id="tracks">
       <div className="tracks-container">
@@ -453,6 +530,108 @@ export default function CinematicTracks() {
           <span>HH-TRACKS-006</span>
         </div>
       </div>
+
+      {/* TRACK DESCRIPTION CARD MODAL */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {activeSector && (
+              <motion.div
+                className="track-card-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setSelectedSector(null)}
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${activeSector.name} briefing`}
+              >
+                <div className="track-card-backdrop" />
+
+                <motion.div
+                  key={activeSector.id}
+                  className="track-detail-card"
+                  style={{ "--sector-color": activeSector.color }}
+                  initial={{ opacity: 0, y: 32, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 20, scale: 0.95 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <span className="track-card-corner track-card-corner-tl" />
+                  <span className="track-card-corner track-card-corner-tr" />
+                  <span className="track-card-corner track-card-corner-bl" />
+                  <span className="track-card-corner track-card-corner-br" />
+
+                  <div className="track-detail-header">
+                    <div className="track-detail-eyebrow">
+                      <span className="track-detail-dot" />
+                      <span>SECTOR {activeSector.number}</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="track-detail-close"
+                      onClick={() => setSelectedSector(null)}
+                      aria-label="Close track briefing"
+                    >
+                      ×
+                    </button>
+                  </div>
+
+                  <div className="track-detail-body">
+                    <div className="track-detail-visual">
+                      <SectorGraphic type={activeSector.icon} active />
+                    </div>
+
+                    <div className="track-detail-info">
+                      <h3>{activeSector.name}</h3>
+                      <p className="track-detail-description">
+                        {activeSector.description}
+                      </p>
+
+                      <div className="track-detail-focus">
+                        <span className="track-detail-focus-label">KEY OBJECTIVES</span>
+                        <div className="track-detail-tags">
+                          {activeSector.focusAreas.map((area) => (
+                            <span key={area} className="track-detail-tag">
+                              {area}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="track-detail-footer">
+                    <button
+                      type="button"
+                      className="track-detail-nav"
+                      onClick={() => stepSector(-1)}
+                      aria-label="Previous track"
+                    >
+                      ← PREV TRACK
+                    </button>
+
+                    <span className="track-detail-counter">
+                      {activeSector.number} / 0{sectors.length}
+                    </span>
+
+                    <button
+                      type="button"
+                      className="track-detail-nav"
+                      onClick={() => stepSector(1)}
+                      aria-label="Next track"
+                    >
+                      NEXT TRACK →
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </section>
   );
 }

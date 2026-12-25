@@ -219,11 +219,6 @@ function CinematicTimeline() {
 
         <div className="timelock-wheel-container">
 
-          <div className="wheel-side-label wheel-label-left">
-            <span>CHRONOLOGY</span>
-            <span>EST. OPERATION</span>
-          </div>
-
           <div className="timelock-wheel">
 
             {/* OUTER WHEEL */}
@@ -390,11 +385,6 @@ function CinematicTimeline() {
 
           </div>
 
-          <div className="wheel-side-label wheel-label-right">
-            <span>SECURE ACCESS</span>
-            <span>ROTATE TO EXPLORE</span>
-          </div>
-
         </div>
 
         {/* EVENT BRIEFING */}
@@ -418,10 +408,6 @@ function CinematicTimeline() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.35 }}
             >
-              <span className="briefing-subtitle">
-                {activeMilestone.subtitle}
-              </span>
-
               <h3>{activeMilestone.title}</h3>
 
               <p>{activeMilestone.description}</p>
