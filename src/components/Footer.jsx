@@ -39,20 +39,36 @@ function Footer() {
         <div className="footer-socials">
           <h3>CONNECT WITH THE CREW</h3>
 
-          <a href="#" target="_blank" rel="noreferrer">
-            Instagram ↗
+          <a
+            href="https://x.com/gdg_miet"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            X ↗
           </a>
 
-          <a href="#" target="_blank" rel="noreferrer">
+          <a
+            href="https://www.linkedin.com/company/google-developer-groups-on-campus-meerut-institute-of-engineering-and-technology/home/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             LinkedIn ↗
           </a>
 
-          <a href="#" target="_blank" rel="noreferrer">
-            Discord ↗
+          <a
+            href="https://www.commudle.com/communities/gdsc-miet"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Commudle ↗
           </a>
 
-          <a href="#" target="_blank" rel="noreferrer">
-            GitHub ↗
+          <a
+            href="https://www.instagram.com/gdg_miet"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram ↗
           </a>
         </div>
 
