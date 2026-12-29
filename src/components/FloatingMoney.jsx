@@ -68,16 +68,12 @@ function FloatingMoney() {
 
       {/* Transparent-Background Characters Layer (In Front of Money) */}
       <div className="heist-crew-backdrop">
-        {CREW_IMAGES.map((src) => (
-          <img
-            key={src}
-            src={src}
-            alt=""
-            className={`heist-crew-image ${
-              activeSrc === src ? "is-visible" : "is-hidden"
-            }`}
-          />
-        ))}
+        <img
+          src={activeSrc}
+          alt=""
+          className="heist-crew-image is-visible"
+          loading="eager"
+        />
       </div>
     </div>
   );

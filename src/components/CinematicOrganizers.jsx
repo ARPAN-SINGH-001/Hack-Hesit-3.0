@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import "../css/cinematicOrganizers.css";
 
@@ -10,106 +9,106 @@ import "../css/cinematicOrganizers.css";
 const crew = [
   {
     id: 1,
-    name: "OPERATIVE 01",
-    role: "THE ARCHITECT",
+    name: "SRISHTI RUHAL",
+    role: "LEAD",
     x: 12,
     y: 12,
     rotation: -5,
   },
-  { id: 2, name: "OPERATIVE 02", role: "STRATEGY", x: 29, y: 8, rotation: 3 },
+  { id: 2, name: "TANISHQ TALIYAN", role: "LEAD", x: 29, y: 8, rotation: 3 },
   {
     id: 3,
-    name: "OPERATIVE 03",
-    role: "TECHNICAL",
+    name: "RIYA TYAGI",
+    role: "CREATIVE",
     x: 44,
     y: 13,
     rotation: -2,
   },
   {
     id: 4,
-    name: "OPERATIVE 04",
-    role: "OPERATIONS",
+    name: "SAIANSHI",
+    role: "CREATIVE",
     x: 61,
     y: 10,
     rotation: 4,
   },
-  { id: 5, name: "OPERATIVE 05", role: "CREATIVE", x: 79, y: 13, rotation: -4 },
+  { id: 5, name: "HARSHIKA KAUSHIK", role: "MANAGEMENT AND OPERATIONS", x: 79, y: 13, rotation: -4 },
   {
     id: 6,
-    name: "OPERATIVE 06",
-    role: "DEVELOPMENT",
+    name: "NAITIK BALIYAN",
+    role: "MANAGEMENT AND OPERATIONS",
     x: 92,
     y: 27,
     rotation: 5,
   },
 
-  { id: 7, name: "OPERATIVE 07", role: "MANAGEMENT", x: 8, y: 34, rotation: 3 },
-  { id: 8, name: "OPERATIVE 08", role: "DESIGN", x: 23, y: 31, rotation: -4 },
+  { id: 7, name: "SHAGUN JAGGI", role: "OUTREACH AND PR", x: 8, y: 34, rotation: 3 },
+  { id: 8, name: "ANIMA GUPTA", role: "OUTREACH AND PR", x: 23, y: 31, rotation: -4 },
   {
     id: 9,
-    name: "OPERATIVE 09",
-    role: "ENGINEERING",
+    name: "SURYANSH BHARDWAJ",
+    role: "VIDEO AND VISUAL",
     x: 33,
     y: 43,
     rotation: 2,
   },
   {
     id: 10,
-    name: "OPERATIVE 10",
-    role: "LOGISTICS",
+    name: "SURYA SONI",
+    role: "VIDEO AND VISUAL",
     x: 11,
     y: 55,
     rotation: -3,
   },
 
-  { id: 11, name: "OPERATIVE 11", role: "SECURITY", x: 71, y: 32, rotation: 4 },
+  { id: 11, name: "DEVANSH MALIK", role: "VIDEO AND VISUAL", x: 71, y: 32, rotation: 4 },
   {
     id: 12,
-    name: "OPERATIVE 12",
-    role: "MARKETING",
+    name: "ARPAN SINGH",
+    role: "TECHNICAL",
     x: 89,
     y: 43,
     rotation: -5,
   },
   {
     id: 13,
-    name: "OPERATIVE 13",
-    role: "COORDINATION",
+    name: "HARDIK DHAWAN",
+    role: "TECHNICAL",
     x: 79,
     y: 57,
     rotation: 3,
   },
 
-  { id: 14, name: "OPERATIVE 14", role: "CONTENT", x: 8, y: 77, rotation: -4 },
+  { id: 14, name: "CHIRAG MISHRA", role: "TECHNICAL", x: 8, y: 77, rotation: -4 },
   {
     id: 15,
-    name: "OPERATIVE 15",
-    role: "COMMUNICATION",
+    name: "ISHIKA SHARMA",
+    role: "SOCIAL MEDAIA",
     x: 25,
     y: 86,
     rotation: 5,
   },
   {
     id: 16,
-    name: "OPERATIVE 16",
-    role: "DEVELOPMENT",
+    name: "ANSHIKA MALIK",
+    role: "SOCAIAL MEDIA",
     x: 40,
     y: 78,
     rotation: -2,
   },
   {
     id: 17,
-    name: "OPERATIVE 17",
-    role: "EXECUTION",
+    name: "KHUSHBU RAWAT",
+    role: "CONTENT",
     x: 60,
     y: 82,
     rotation: 4,
   },
-  { id: 18, name: "OPERATIVE 18", role: "DESIGN", x: 77, y: 86, rotation: -5 },
+  { id: 18, name: "VIVAN JAIN", role: "GRAPHIC", x: 77, y: 86, rotation: -5 },
   {
     id: 19,
-    name: "OPERATIVE 19",
-    role: "MANAGEMENT",
+    name: "SHANU TOMAR",
+    role: "GRAPHIC",
     x: 92,
     y: 74,
     rotation: 3,
@@ -117,8 +116,8 @@ const crew = [
 
   {
     id: 20,
-    name: "OPERATIVE 20",
-    role: "INTELLIGENCE",
+    name: "HARSH MAVI",
+    role: "ORGANISER",
     x: 52,
     y: 26,
     rotation: -3,
@@ -191,6 +190,39 @@ const getOperativeConnections = (memberId) => {
     .map((id) => crew.find((member) => member.id === id))
     .filter(Boolean);
 };
+
+/* =========================================
+   OPERATIVE PHOTOS
+   -----------------------------------------
+   Put the pictures inside  public/Crew/
+   and name them after the operative number:
+       01.jpg, 02.jpg ... 20.jpg
+   (to use another file name / format, add
+    photo: "/Crew/anything.png" to that member
+    in the crew list above)
+   If a picture is missing, the number
+   placeholder is shown instead.
+========================================= */
+
+const getPhotoSrc = (member) =>
+  member.photo ?? `/Crew/${String(member.id).padStart(2, "0")}.png`;
+
+function OperativePhoto({ member, fallback }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) return fallback;
+
+  return (
+    <img
+      src={getPhotoSrc(member)}
+      alt={member.name}
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+      onError={() => setFailed(true)}
+    />
+  );
+}
 
 /* =========================================
    MAIN COMPONENT
@@ -488,7 +520,12 @@ export default function CinematicOrganizers() {
 
                   <div className="organizer-pin">
                     <div className="organizer-node-photo">
-                      <span>{String(member.id).padStart(2, "0")}</span>
+                      <OperativePhoto
+                        member={member}
+                        fallback={
+                          <span>{String(member.id).padStart(2, "0")}</span>
+                        }
+                      />
 
                       <div className="node-photo-overlay" />
                     </div>
@@ -530,191 +567,190 @@ export default function CinematicOrganizers() {
             CINEMATIC PERSONNEL OVERLAY
         ================================= */}
 
-        {typeof document !== "undefined" &&
-          createPortal(
-            <AnimatePresence>
-              {selectedMember && (
-                <motion.div
-                  className="operative-overlay"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onClick={() => setSelectedMemberId(null)}
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label={`${selectedMember.name} dossier`}
-                >
-                  {/* BACKDROP */}
+        <AnimatePresence>
+          {selectedMember && (
+            <motion.div
+              className="operative-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedMemberId(null)}
+            >
+              {/* BACKDROP */}
 
-                  <div className="operative-overlay-backdrop" />
+              <div className="operative-overlay-backdrop" />
 
-                  {/* DOSSIER */}
+              {/* DOSSIER */}
 
+              <motion.div
+                className="operative-modal"
+                initial={{
+                  opacity: 0,
+                  y: 40,
+                  scale: 0.94,
+                }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                }}
+                exit={{
+                  opacity: 0,
+                  y: 20,
+                  scale: 0.96,
+                }}
+                transition={{
+                  duration: 0.35,
+                  ease: "easeOut",
+                }}
+                onClick={(event) => event.stopPropagation()}
+              >
+                {/* MODAL HEADER */}
+
+                <div className="operative-modal-header">
+                  <span>HACKHEIST // PERSONNEL FILE</span>
+
+                  <button
+                    type="button"
+                    className="operative-modal-close"
+                    onClick={() => setSelectedMemberId(null)}
+                    aria-label="Close personnel dossier"
+                  >
+                    ×
+                  </button>
+                </div>
+
+                {/* PROFILE */}
+
+                <AnimatePresence mode="wait">
                   <motion.div
-                    className="operative-modal"
+                    key={selectedMember.id}
+                    className="operative-modal-content"
                     initial={{
                       opacity: 0,
-                      y: 40,
-                      scale: 0.94,
+                      x: 20,
                     }}
                     animate={{
                       opacity: 1,
-                      y: 0,
-                      scale: 1,
+                      x: 0,
                     }}
                     exit={{
                       opacity: 0,
-                      y: 20,
-                      scale: 0.96,
+                      x: -20,
                     }}
                     transition={{
-                      duration: 0.35,
-                      ease: "easeOut",
+                      duration: 0.2,
                     }}
-                    onClick={(event) => event.stopPropagation()}
                   >
-                    {/* MODAL HEADER */}
+                    {/* LEFT: OPERATIVE PORTRAIT */}
 
-                    <div className="operative-modal-header">
-                      <span>HACKHEIST // PERSONNEL FILE</span>
+                    <div className="operative-modal-portrait">
+                      <div className="operative-portrait-frame">
+                        <span className="portrait-classification">
+                          CLASSIFIED
+                        </span>
 
-                      <button
-                        type="button"
-                        className="operative-modal-close"
-                        onClick={() => setSelectedMemberId(null)}
-                        aria-label="Close personnel dossier"
-                      >
-                        ×
-                      </button>
-                    </div>
-
-                    {/* PROFILE */}
-
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={selectedMember.id}
-                        className="operative-modal-content"
-                        initial={{
-                          opacity: 0,
-                          x: 20,
-                        }}
-                        animate={{
-                          opacity: 1,
-                          x: 0,
-                        }}
-                        exit={{
-                          opacity: 0,
-                          x: -20,
-                        }}
-                        transition={{
-                          duration: 0.2,
-                        }}
-                      >
-                        {/* LEFT: OPERATIVE PORTRAIT */}
-
-                        <div className="operative-modal-portrait">
-                          <div className="operative-portrait-frame">
-                            <span className="portrait-classification">
-                              CLASSIFIED
-                            </span>
-
+                        <OperativePhoto
+                          key={selectedMember.id}
+                          member={selectedMember}
+                          fallback={
                             <span className="portrait-number">
                               {String(selectedMember.id).padStart(2, "0")}
                             </span>
+                          }
+                        />
 
-                            <div className="portrait-scanline" />
+                        <div className="portrait-scanline" />
 
-                            <div className="portrait-bottom">
-                              <span>OPERATIVE</span>
+                        <div className="portrait-bottom">
+                          <span>OPERATIVE</span>
 
-                              <span>
-                                HH-{String(selectedMember.id).padStart(3, "0")}
-                              </span>
-                            </div>
-                          </div>
+                          <span>
+                            HH-{String(selectedMember.id).padStart(3, "0")}
+                          </span>
+                        </div>
+                      </div>
 
-                          <div className="portrait-caption">IDENTITY VERIFIED</div>
+                      <div className="portrait-caption">IDENTITY VERIFIED</div>
+                    </div>
+
+                    {/* RIGHT: INFORMATION */}
+
+                    <div className="operative-modal-information">
+                      <div className="operative-modal-label">
+                        PERSONNEL / 00
+                        {selectedMember.id}
+                      </div>
+
+                      <h2>{selectedMember.name}</h2>
+
+                      <div className="operative-modal-role">
+                        {selectedMember.role}
+                      </div>
+
+                      <div className="operative-modal-divider" />
+
+                      <p className="operative-modal-description">
+                        Operative identified within the HackHeist intelligence
+                        network. Assignment details remain classified.
+                      </p>
+
+                      {/* KNOWN ASSOCIATES */}
+
+                      <div className="operative-modal-connections">
+                        <div className="operative-modal-connections-heading">
+                          <span>KNOWN ASSOCIATES</span>
+
+                          <span>
+                            {String(connectedMembers.length).padStart(2, "0")}
+                          </span>
                         </div>
 
-                        {/* RIGHT: INFORMATION */}
-
-                        <div className="operative-modal-information">
-                          <div className="operative-modal-label">
-                            PERSONNEL / 00
-                            {selectedMember.id}
-                          </div>
-
-                          <h2>{selectedMember.name}</h2>
-
-                          <div className="operative-modal-role">
-                            {selectedMember.role}
-                          </div>
-
-                          <div className="operative-modal-divider" />
-
-                          <p className="operative-modal-description">
-                            Operative identified within the HackHeist intelligence
-                            network. Assignment details remain classified.
-                          </p>
-
-                          {/* KNOWN ASSOCIATES */}
-
-                          <div className="operative-modal-connections">
-                            <div className="operative-modal-connections-heading">
-                              <span>KNOWN ASSOCIATES</span>
-
-                              <span>
-                                {String(connectedMembers.length).padStart(2, "0")}
+                        <div className="operative-modal-connections-list">
+                          {connectedMembers.map((member) => (
+                            <button
+                              key={member.id}
+                              type="button"
+                              className="operative-associate"
+                              onClick={() => setSelectedMemberId(member.id)}
+                            >
+                              <span className="associate-id">
+                                {String(member.id).padStart(2, "0")}
                               </span>
-                            </div>
 
-                            <div className="operative-modal-connections-list">
-                              {connectedMembers.map((member) => (
-                                <button
-                                  key={member.id}
-                                  type="button"
-                                  className="operative-associate"
-                                  onClick={() => setSelectedMemberId(member.id)}
-                                >
-                                  <span className="associate-id">
-                                    {String(member.id).padStart(2, "0")}
-                                  </span>
+                              <span className="associate-details">
+                                <span className="associate-name">
+                                  {member.name}
+                                </span>
 
-                                  <span className="associate-details">
-                                    <span className="associate-name">
-                                      {member.name}
-                                    </span>
+                                <span className="associate-role">
+                                  {member.role}
+                                </span>
+                              </span>
 
-                                    <span className="associate-role">
-                                      {member.role}
-                                    </span>
-                                  </span>
-
-                                  <span className="associate-arrow">↗</span>
-                                </button>
-                              ))}
-                            </div>
-                          </div>
+                              <span className="associate-arrow">↗</span>
+                            </button>
+                          ))}
                         </div>
-                      </motion.div>
-                    </AnimatePresence>
-
-                    {/* MODAL FOOTER */}
-
-                    <div className="operative-modal-footer">
-                      <span>HACKHEIST INTELLIGENCE DIVISION</span>
-
-                      <span>
-                        FILE HH-2026-
-                        {String(selectedMember.id).padStart(3, "0")}
-                      </span>
+                      </div>
                     </div>
                   </motion.div>
-                </motion.div>
-              )}
-            </AnimatePresence>,
-            document.body,
+                </AnimatePresence>
+
+                {/* MODAL FOOTER */}
+
+                <div className="operative-modal-footer">
+                  <span>HACKHEIST INTELLIGENCE DIVISION</span>
+
+                  <span>
+                    FILE HH-2026-
+                    {String(selectedMember.id).padStart(3, "0")}
+                  </span>
+                </div>
+              </motion.div>
+            </motion.div>
           )}
+        </AnimatePresence>
 
         {/* =================================
             ACCESS BUTTON

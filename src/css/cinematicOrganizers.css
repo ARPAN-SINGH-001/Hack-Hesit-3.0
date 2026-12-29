@@ -9,7 +9,7 @@
   width: 100%;
   overflow: hidden;
   background: transparent;
-  color: #f5f2ea;
+  color: #e9e5dc;
   padding: 120px 24px;
 }
 
@@ -35,43 +35,43 @@
   gap: 18px;
 
   font-family: monospace;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 4px;
-  color: #d8c29d;
+  color: #b9a17a;
   margin-bottom: 24px;
 }
 
 .organizers-eyebrow-line {
   width: 35px;
   height: 1px;
-  background: #b59e80;
+  background: #8c7760;
 }
 
 .organizers-header h2 {
   font-family: inherit;
-  font-size: clamp(40px, 4.8vw, 56px);
+  font-size: clamp(42px, 7vw, 100px);
   font-weight: 800;
   line-height: 0.95;
-  letter-spacing: -2.5px;
-  color: #f5f2ea;
+  letter-spacing: -4px;
+  color: #e9e5dc;
 }
 
 .organizers-header h2 span {
   display: block;
   margin-top: 12px;
 
-  font-size: clamp(20px, 2vw, 24px);
+  font-size: clamp(16px, 2vw, 26px);
   font-weight: 400;
-  letter-spacing: 4px;
-  color: #d8c29d;
+  letter-spacing: 5px;
+  color: #b9a17a;
 }
 
 .organizers-header p {
   margin-top: 30px;
 
-  font-size: 17px;
+  font-size: 14px;
   line-height: 1.8;
-  color: #ccc8be;
+  color: #92918a;
 }
 
 /* =========================================
@@ -82,12 +82,12 @@
   position: relative;
   width: 100%;
 
-  background: #171614;
+  background: #191714;
   border: 1px solid #39342d;
 
   box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.45),
-    inset 0 0 40px rgba(0, 0, 0, 0.25);
+    0 30px 80px rgba(0, 0, 0, 0.35),
+    inset 0 0 50px rgba(0, 0, 0, 0.2);
 }
 
 /* =========================================
@@ -109,10 +109,10 @@
   border-bottom: 1px solid #39342d;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 1.5px;
 
-  color: #cfc6b8;
+  color: #a49b8c;
 }
 
 .organizers-board-top span {
@@ -149,10 +149,10 @@
   background:
     radial-gradient(
       ellipse at center,
-      rgba(130, 102, 70, 0.12),
+      rgba(95, 72, 48, 0.12),
       transparent 65%
     ),
-    #191815;
+    #1c1915;
 }
 
 /* Background texture */
@@ -189,7 +189,7 @@
     radial-gradient(
       ellipse at center,
       transparent 55%,
-      rgba(0, 0, 0, 0.14) 100%
+      rgba(0, 0, 0, 0.28) 100%
     );
 }
 
@@ -337,22 +337,22 @@
 
   transform: translate(-50%, -50%);
 
-  width: 210px;
-  min-height: 136px;
+  width: 160px;
+  min-height: 120px;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  padding: 20px 14px;
+  padding: 18px 12px;
 
-  background: #201e1a;
+  background: #211e19;
 
-  border: 1px solid #7d6b52;
+  border: 1px solid #78664e;
 
   box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.35);
+    0 8px 30px rgba(0, 0, 0, 0.5);
 
   z-index: 3;
 
@@ -368,13 +368,13 @@
 
   padding: 4px 7px;
 
-  border: 1px solid #d65a50;
+  border: 1px solid #a64037;
 
-  color: #e06a60;
+  color: #a64037;
 
   font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 0.8px;
+  font-size: 8px;
+  letter-spacing: 1px;
 
   transform: rotate(8deg);
 }
@@ -383,9 +383,9 @@
 
 .center-label {
   font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #d4c6b0;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #a89b86;
 }
 
 .organizers-board-center strong {
@@ -393,18 +393,18 @@
 
   margin: 8px 0;
 
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 1px;
 
-  color: #f5f2ea;
+  color: #e9e5dc;
 }
 
 .center-subtitle {
   font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: #d8c29d;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #b9a17a;
 }
 
 .center-divider {
@@ -413,14 +413,14 @@
 
   margin: 12px 0;
 
-  background: #9e564c;
+  background: #6f3931;
 }
 
 .center-count {
   font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 0.4px;
-  color: #beb8ae;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  color: #8c877d;
 }
 
 /* =========================================
@@ -432,7 +432,7 @@
 
   transform: translate(-50%, -50%);
 
-  width: 108px;
+  width: 84px;
 
   padding: 0;
 
@@ -538,7 +538,7 @@
 
 .node-name {
   font-family: monospace;
-  font-size: 11px;
+  font-size: 8px;
   font-weight: 700;
 
   color: #39352e;
@@ -548,8 +548,8 @@
 
 .node-role {
   font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 0;
+  font-size: 6.5px;
+  letter-spacing: 0.3px;
 
   color: #63594b;
 
@@ -687,13 +687,13 @@
 
   padding: 12px 22px;
 
-  border-top: 1px solid #4d473e;
+  border-top: 1px solid #39342d;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 1px;
 
-  color: #bfb6a8;
+  color: #837b70;
 }
 
 /* =========================================
@@ -711,17 +711,17 @@
 
   border: 1px solid #39342d;
 
-  background: #171614;
+  background: #191714;
 }
 
 .operative-details-label {
   margin-bottom: 18px;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
 
-  color: #d8c29d;
+  color: #b9a17a;
 }
 
 .operative-details-content {
@@ -735,7 +735,7 @@
   font-size: 55px;
   font-weight: 700;
 
-  color: #857664;
+  color: #51463a;
 }
 
 .operative-details-info {
@@ -747,7 +747,7 @@
   font-weight: 700;
   letter-spacing: 1px;
 
-  color: #f5f2ea;
+  color: #e9e5dc;
 }
 
 .operative-details-info > span {
@@ -756,19 +756,19 @@
   margin-top: 6px;
 
   font-family: monospace;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 2px;
 
-  color: #d8c29d;
+  color: #b9a17a;
 }
 
 .operative-details-info p {
   margin-top: 12px;
 
-  font-size: 16px;
+  font-size: 13px;
   line-height: 1.7;
 
-  color: #c8c3ba;
+  color: #8e8980;
 }
 
 .operative-close {
@@ -816,12 +816,12 @@
 
   background: transparent;
 
-  border: 1px solid #968163;
+  border: 1px solid #77644c;
 
-  color: #f5f2ea;
+  color: #e9e5dc;
 
   font-family: monospace;
-  font-size: 13px;
+  font-size: 11px;
   letter-spacing: 2px;
 
   cursor: pointer;
@@ -833,10 +833,10 @@
 }
 
 .organizers-access-button:hover {
-  background: #d8c29d;
-  border-color: #d8c29d;
+  background: #b9a17a;
+  border-color: #b9a17a;
 
-  color: #1c1d22;
+  color: #111210;
 }
 
 .organizers-access-arrow {
@@ -855,10 +855,10 @@
   margin-top: 15px;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 1.5px;
 
-  color: #b5aea3;
+  color: #77746d;
 
   text-align: center;
 }
@@ -877,7 +877,7 @@
   }
 
   .organizer-node {
-    width: 96px;
+    width: 72px;
   }
 
   .organizer-node-photo span {
@@ -885,17 +885,16 @@
   }
 
   .node-name {
-    font-size: 11px;
+    font-size: 7px;
   }
 
   .node-role {
-    font-size: 11px;
-    letter-spacing: 0;
+    font-size: 6px;
   }
 
   .organizers-board-center {
-    width: 188px;
-    min-height: 124px;
+    width: 140px;
+    min-height: 110px;
   }
 }
 
@@ -914,7 +913,7 @@
 
   .organizers-eyebrow {
     gap: 10px;
-    font-size: 11px;
+    font-size: 9px;
     letter-spacing: 2px;
   }
 
@@ -923,17 +922,17 @@
   }
 
   .organizers-header h2 {
-    font-size: clamp(38px, 10vw, 44px);
+    font-size: 43px;
     letter-spacing: -2px;
   }
 
   .organizers-header h2 span {
-    font-size: clamp(16px, 3.8vw, 20px);
+    font-size: 13px;
     letter-spacing: 2px;
   }
 
   .organizers-header p {
-    font-size: 16px;
+    font-size: 12px;
   }
 
   /* Board header */
@@ -942,7 +941,7 @@
     padding: 10px 12px;
     min-height: 40px;
 
-    font-size: 11px;
+    font-size: 8px;
     letter-spacing: 0.7px;
   }
 
@@ -981,11 +980,11 @@
   }
 
   .node-name {
-    font-size: 11px;
+    font-size: 6px;
   }
 
   .node-role {
-    font-size: 11px;
+    font-size: 5px;
   }
 
   .organizer-pin-dot {
@@ -1007,22 +1006,22 @@
     top: -8px;
     right: -8px;
 
-    font-size: 11px;
+    font-size: 6px;
     padding: 3px 4px;
   }
 
   .center-label {
-    font-size: 11px;
+    font-size: 7px;
     letter-spacing: 1px;
   }
 
   .organizers-board-center strong {
-    font-size: 20px;
+    font-size: 13px;
     margin: 5px 0;
   }
 
   .center-subtitle {
-    font-size: 11px;
+    font-size: 6px;
     letter-spacing: 1px;
   }
 
@@ -1032,7 +1031,7 @@
   }
 
   .center-count {
-    font-size: 11px;
+    font-size: 5.5px;
   }
 
   /* Board footer */
@@ -1041,7 +1040,7 @@
     padding: 10px 12px;
     gap: 8px;
 
-    font-size: 11px;
+    font-size: 7px;
     letter-spacing: 0.5px;
   }
 
@@ -1060,15 +1059,15 @@
   }
 
   .operative-details-info h3 {
-    font-size: 20px;
+    font-size: 16px;
   }
 
   .operative-details-info > span {
-    font-size: 11px;
+    font-size: 9px;
   }
 
   .operative-details-info p {
-    font-size: 16px;
+    font-size: 11px;
   }
 
   .operative-close {
@@ -1087,12 +1086,12 @@
     padding: 14px 16px;
     gap: 15px;
 
-    font-size: 12px;
+    font-size: 9px;
     letter-spacing: 1px;
   }
 
   .organizers-access-caption {
-    font-size: 11px;
+    font-size: 7px;
     letter-spacing: 0.8px;
   }
 }
@@ -1126,7 +1125,7 @@
   margin-bottom: 12px;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 1.5px;
 
   color: #a9443c;
@@ -1145,13 +1144,13 @@
 
   padding: 9px 12px;
 
-  background: #161411;
-  border: 1px solid #322e28;
+  background: #211e19;
+  border: 1px solid #39342d;
 
   color: #e9e5dc;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 10px;
 
   cursor: pointer;
 
@@ -1193,12 +1192,12 @@
   }
 
   .connections-heading {
-    font-size: 11px;
+    font-size: 8px;
   }
 
   .connection-person {
     padding: 8px 9px;
-    font-size: 11px;
+    font-size: 9px;
     gap: 7px;
   }
 }
@@ -1228,7 +1227,7 @@
   position: absolute;
   inset: 0;
 
-  background: rgba(10, 11, 15, 0.9);
+  background: rgba(7, 7, 6, 0.88);
 
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1247,13 +1246,13 @@
 
   overflow-y: auto;
 
-  background: #161513;
+  background: #171613;
 
-  border: 1px solid #594b3d;
+  border: 1px solid #554638;
 
   box-shadow:
     0 40px 100px rgba(0, 0, 0, 0.7),
-    0 0 40px rgba(215, 101, 88, 0.06);
+    0 0 40px rgba(164, 59, 50, 0.06);
 }
 
 /* HEADER */
@@ -1268,10 +1267,10 @@
   border-bottom: 1px solid #39342d;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
 
-  color: #d8c29d;
+  color: #b9a17a;
 }
 
 .operative-modal-close {
@@ -1284,9 +1283,9 @@
 
   background: transparent;
 
-  border: 1px solid #665d50;
+  border: 1px solid #49433a;
 
-  color: #f5f2ea;
+  color: #e9e5dc;
 
   font-size: 24px;
 
@@ -1337,11 +1336,11 @@
   background:
     radial-gradient(
       circle at center,
-      #4a4338,
-      #2c2823 70%
+      #39332a,
+      #1c1915 70%
     );
 
-  border: 1px solid #7d6952;
+  border: 1px solid #62513d;
 }
 
 /* Portrait number */
@@ -1352,7 +1351,7 @@
   font-size: clamp(80px, 10vw, 140px);
   font-weight: 700;
 
-  color: rgba(216, 194, 157, 0.24);
+  color: rgba(185, 161, 122, 0.15);
 }
 
 /* Classification stamp */
@@ -1364,12 +1363,12 @@
 
   padding: 6px 10px;
 
-  border: 1px solid #d9645a;
+  border: 1px solid #a9443c;
 
-  color: #e06d62;
+  color: #a9443c;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
 
   transform: rotate(8deg);
@@ -1388,7 +1387,7 @@
       to bottom,
       transparent 0px,
       transparent 4px,
-      rgba(0, 0, 0, 0.1) 5px
+      rgba(0, 0, 0, 0.12) 5px
     );
 }
 
@@ -1405,23 +1404,23 @@
 
   padding: 12px;
 
-  background: rgba(24, 24, 28, 0.65);
+  background: rgba(0, 0, 0, 0.5);
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 1px;
 
-  color: #d8c29d;
+  color: #b9a17a;
 }
 
 .portrait-caption {
   margin-top: 10px;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 2px;
 
-  color: #b5aea3;
+  color: #77746d;
 }
 
 /* INFORMATION */
@@ -1432,20 +1431,20 @@
 
 .operative-modal-label {
   font-family: monospace;
-  font-size: 12px;
+  font-size: 10px;
   letter-spacing: 2px;
 
-  color: #e06d62;
+  color: #a9443c;
 }
 
 .operative-modal-information h2 {
   margin-top: 16px;
 
-  font-size: clamp(22px, 2.5vw, 24px);
+  font-size: clamp(25px, 4vw, 42px);
   font-weight: 800;
-  letter-spacing: -0.5px;
+  letter-spacing: -1px;
 
-  color: #f5f2ea;
+  color: #e9e5dc;
 }
 
 .operative-modal-role {
@@ -1455,7 +1454,7 @@
   font-size: 12px;
   letter-spacing: 3px;
 
-  color: #d8c29d;
+  color: #b9a17a;
 }
 
 .operative-modal-divider {
@@ -1464,16 +1463,16 @@
 
   margin: 24px 0;
 
-  background: #d9645a;
+  background: #a9443c;
 }
 
 .operative-modal-description {
-  max-width: 480px;
+  max-width: 450px;
 
-  font-size: 16px;
+  font-size: 13px;
   line-height: 1.8;
 
-  color: #ccc8be;
+  color: #929087;
 }
 
 /* ASSOCIATES */
@@ -1490,10 +1489,10 @@
   margin-bottom: 14px;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 1.5px;
 
-  color: #d8c29d;
+  color: #b9a17a;
 }
 
 .operative-modal-connections-list {
@@ -1517,7 +1516,7 @@
 
   padding: 12px;
 
-  background: #1e1c19;
+  background: #211e19;
 
   border: 1px solid #39342d;
 
@@ -1531,15 +1530,15 @@
 }
 
 .operative-associate:hover {
-  background: #29221e;
-  border-color: #d9645a;
+  background: #30251f;
+  border-color: #a9443c;
 }
 
 .associate-id {
   font-family: monospace;
-  font-size: 12px;
+  font-size: 11px;
 
-  color: #e06d62;
+  color: #a9443c;
 }
 
 .associate-details {
@@ -1552,21 +1551,21 @@
 
 .associate-name {
   font-family: monospace;
-  font-size: 12px;
+  font-size: 10px;
 
-  color: #f5f2ea;
+  color: #e9e5dc;
 }
 
 .associate-role {
   font-family: monospace;
-  font-size: 11px;
+  font-size: 8px;
   letter-spacing: 1px;
 
-  color: #b5aea3;
+  color: #77746d;
 }
 
 .associate-arrow {
-  color: #d8c29d;
+  color: #b9a17a;
 
   transition: transform 0.2s;
 }
@@ -1588,10 +1587,10 @@
   border-top: 1px solid #39342d;
 
   font-family: monospace;
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 1px;
 
-  color: #b0a99e;
+  color: #666158;
 }
 
 
@@ -1755,7 +1754,7 @@
   z-index: 30;
 }
 
-/* Pin interaction â€” no position shifting */
+/* Pin interaction — no position shifting */
 .organizer-node .organizer-pin {
   transition: filter 0.3s ease;
 }
@@ -1821,7 +1820,7 @@
 }
 
 /* ==========================================================
-   RESPONSIVE â€” ORGANIZERS
+   RESPONSIVE — ORGANIZERS
    (appended; everything above is the original design)
 ========================================================== */
 
@@ -1880,18 +1879,18 @@
   }
 
   .organizers-header h2 {
-    font-size: clamp(40px, 8vw, 52px);
+    font-size: clamp(38px, 11vw, 64px);
     letter-spacing: -2px;
   }
 
   .organizers-header h2 span {
-    font-size: clamp(18px, 3.4vw, 22px);
+    font-size: clamp(12px, 3.4vw, 18px);
     letter-spacing: 3px;
   }
 
   .organizers-header p {
     padding: 0 8px;
-    font-size: 16px;
+    font-size: 13px;
   }
 
   /* board bars */
@@ -1902,7 +1901,7 @@
 
     padding: 10px 14px;
 
-    font-size: 11px;
+    font-size: 9px;
     letter-spacing: 1px;
     text-align: center;
   }
@@ -1913,7 +1912,7 @@
 
     padding: 12px 14px;
 
-    font-size: 11px;
+    font-size: 8.5px;
     letter-spacing: 0.8px;
     text-align: center;
   }
@@ -1946,10 +1945,10 @@
     top: auto;
     transform: none !important;
 
-    flex: 0 0 min(300px, 100%);
-    width: min(300px, 100%);
+    flex: 0 0 min(280px, 100%);
+    width: min(280px, 100%);
     min-height: 0;
-    margin: 0 calc((100% - min(300px, 100%)) / 2) 6px;
+    margin: 0 calc((100% - min(280px, 100%)) / 2) 6px;
 
     padding: 20px 14px;
   }
@@ -1958,23 +1957,23 @@
     top: -10px;
     right: -10px;
 
-    font-size: 11px;
+    font-size: 8px;
     padding: 4px 7px;
   }
 
   .center-label {
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
   }
 
   .organizers-board-center strong {
     margin: 8px 0;
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .center-subtitle {
-    font-size: 11px;
-    letter-spacing: 1px;
+    font-size: 8.5px;
+    letter-spacing: 1.5px;
   }
 
   .center-divider {
@@ -1983,8 +1982,8 @@
   }
 
   .center-count {
-    font-size: 11px;
-    letter-spacing: 0.4px;
+    font-size: 9px;
+    letter-spacing: 0.5px;
   }
 
   /* pins: normal flow instead of left/top percentages
@@ -2017,15 +2016,15 @@
   }
 
   .node-name {
-    font-size: 11px;
+    font-size: 10px;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .node-role {
-    font-size: 11px;
-    letter-spacing: 0;
+    font-size: 8px;
+    letter-spacing: 0.3px;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2046,7 +2045,7 @@
     max-width: 320px;
     padding: 0 8px;
 
-    font-size: 11px;
+    font-size: 8.5px;
     line-height: 1.7;
     letter-spacing: 1px;
   }
@@ -2064,12 +2063,12 @@
 
   .organizers-eyebrow {
     gap: 10px;
-    font-size: 11px;
+    font-size: 9px;
     letter-spacing: 2px;
   }
 
   .organizers-header p {
-    font-size: 16px;
+    font-size: 12.5px;
   }
 
   .organizers-board-canvas {
@@ -2093,12 +2092,11 @@
   }
 
   .node-name {
-    font-size: 11px;
+    font-size: 9px;
   }
 
   .node-role {
-    font-size: 11px;
-    letter-spacing: 0;
+    font-size: 7.5px;
   }
 
   .organizers-access-button {
@@ -2106,7 +2104,7 @@
     max-width: 320px;
     justify-content: center;
     padding: 15px 16px;
-    font-size: 12px;
+    font-size: 10px;
     letter-spacing: 1.3px;
   }
 }
@@ -2119,12 +2117,11 @@
   }
 
   .node-name {
-    font-size: 11px;
+    font-size: 8.5px;
   }
 
   .node-role {
-    font-size: 11px;
-    letter-spacing: 0;
+    font-size: 7px;
   }
 
   .organizer-node-photo span {
@@ -2144,7 +2141,7 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #161513;
+  background: #171613;
 }
 
 @media (max-width: 720px) {
@@ -2161,7 +2158,7 @@
     gap: 10px;
     padding: 10px 12px 10px 16px;
 
-    font-size: 11px;
+    font-size: 9px;
     letter-spacing: 1.2px;
   }
 
@@ -2193,12 +2190,12 @@
     top: 14px;
     right: 10px;
     padding: 4px 7px;
-    font-size: 11px;
+    font-size: 8px;
   }
 
   .portrait-bottom {
     padding: 9px;
-    font-size: 11px;
+    font-size: 8px;
   }
 
   .operative-modal-information h2 {
@@ -2206,7 +2203,7 @@
   }
 
   .operative-modal-role {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 2px;
   }
 
@@ -2216,7 +2213,7 @@
 
   .operative-modal-description {
     max-width: none;
-    font-size: 16px;
+    font-size: 13px;
     line-height: 1.7;
   }
 
@@ -2236,18 +2233,18 @@
   }
 
   .associate-name {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .associate-role {
-    font-size: 11px;
+    font-size: 9px;
   }
 
   .operative-modal-footer {
     justify-content: center;
     padding: 12px 16px;
 
-    font-size: 11px;
+    font-size: 8px;
     text-align: center;
   }
 }
@@ -2256,8 +2253,29 @@
    POPUP ABOVE THE NAVBAR
    The section has z-index: 2, which traps the fixed dossier popup inside
    it (navbar = 1000, laptop frame = 1500). While a dossier is open, lift
-   the whole section above both so the close (Ã—) button is never covered.
+   the whole section above both so the close (×) button is never covered.
 ========================================================== */
 .cinematic-organizers:has(.operative-overlay) {
   z-index: 3000;
+}
+
+
+/* ==========================================================
+   REAL CREW PHOTOS (pins + dossier popup)
+========================================================== */
+.organizer-node-photo img,
+.operative-portrait-frame img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  /* keep faces in frame: crop from the top instead of the centre */
+  object-fit: cover;
+  object-position: center 20%;
+
+  filter: grayscale(0.2) contrast(1.05);
 }

@@ -80,20 +80,7 @@ function Hero({ onEnterLaptop }) {
   useEffect(() => {
     if (isRevealed) return undefined;
 
-    let rafId = null;
     let cancelled = false;
-
-    const checkVideoTime = () => {
-      if (cancelled) return;
-      const video = videoRef.current;
-      if (video && video.currentTime >= REVEAL_VIDEO_TIME_SEC) {
-        triggerReveal();
-        return;
-      }
-      rafId = requestAnimationFrame(checkVideoTime);
-    };
-
-    rafId = requestAnimationFrame(checkVideoTime);
 
     const fallbackTimer = setTimeout(() => {
       if (!cancelled) triggerReveal();
@@ -119,11 +106,17 @@ function Hero({ onEnterLaptop }) {
 
     return () => {
       cancelled = true;
-      if (rafId) cancelAnimationFrame(rafId);
       clearTimeout(fallbackTimer);
       window.removeEventListener("scroll", onScroll);
     };
   }, [isRevealed, triggerReveal, handleSkipIntro]);
+
+  const handleVideoTimeUpdate = useCallback(() => {
+    const video = videoRef.current;
+    if (video && video.currentTime >= REVEAL_VIDEO_TIME_SEC) {
+      triggerReveal();
+    }
+  }, [triggerReveal]);
 
   useEffect(() => {
     if (!isRevealed) return undefined;
@@ -143,6 +136,7 @@ function Hero({ onEnterLaptop }) {
         muted
         playsInline
         preload="auto"
+        onTimeUpdate={handleVideoTimeUpdate}
         onEnded={triggerReveal}
         onError={triggerReveal}
         aria-hidden="true"

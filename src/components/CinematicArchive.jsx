@@ -22,13 +22,13 @@ const archiveMemories = {
       id: 2,
       title: "THE EXECUTION",
       caption: "24 hours of chaos.",
-      image: "/Past-Heist/The-Execution.JPG",
+      image: "/Past-Heist/The-Execution.jpg",
     },
     {
       id: 3,
       title: "THE MASTERMINDS",
       caption: "Building the future.",
-      image: "/Past-Heist/The-Masterminds.JPG",
+      image: "/Past-Heist/The-Masterminds.jpg",
     },
     {
       id: 4,
