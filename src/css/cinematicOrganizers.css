@@ -1441,6 +1441,45 @@
   color: #929087;
 }
 
+.operative-linkedin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 18px;
+  padding: 10px 16px;
+
+  background: #211e19;
+  border: 1px solid #39342d;
+
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  color: #e9e5dc;
+
+  touch-action: manipulation;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.operative-linkedin-btn:hover {
+  background: #30251f;
+  border-color: #a9443c;
+  color: #ffffff;
+}
+
+.operative-linkedin-arrow {
+  color: #b9a17a;
+  transition: transform 0.2s ease;
+}
+
+.operative-linkedin-btn:hover .operative-linkedin-arrow {
+  transform: translate(2px, -2px);
+}
+
 /* ASSOCIATES */
 
 .operative-modal-connections {
@@ -2180,6 +2219,11 @@
     max-width: none;
     font-size: 13px;
     line-height: 1.7;
+  }
+
+  .operative-linkedin-btn {
+    margin-top: 14px;
+    min-height: 44px;
   }
 
   .operative-modal-connections {

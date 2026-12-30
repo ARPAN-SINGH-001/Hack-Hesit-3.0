@@ -14,8 +14,17 @@ const crew = [
     x: 12,
     y: 12,
     rotation: -5,
+    linkedin: "https://www.linkedin.com/in/srishti-ruhal-931193317/",
   },
-  { id: 2, name: "TANISHQ TALIYAN", role: "LEAD", x: 29, y: 10.5, rotation: 3 },
+  {
+    id: 2,
+    name: "TANISHQ TALIYAN",
+    role: "LEAD",
+    x: 29,
+    y: 10.5,
+    rotation: 3,
+    linkedin: "https://www.linkedin.com/in/tanishq-taliyan/",
+  },
   {
     id: 3,
     name: "HARSH MAVI",
@@ -23,6 +32,7 @@ const crew = [
     x: 44,
     y: 13,
     rotation: -2,
+    linkedin: "https://www.linkedin.com/in/harsh-mavi-83944b380/",
   },
   {
     id: 4,
@@ -31,8 +41,17 @@ const crew = [
     x: 61,
     y: 10,
     rotation: 4,
+    linkedin: "https://www.linkedin.com/in/saianshi-saxena-770002310/",
   },
-  { id: 5, name: "HARSHIKA KAUSHIK", role: "MANAGEMENT AND OPERATIONS", x: 79, y: 13, rotation: -4 },
+  {
+    id: 5,
+    name: "HARSHIKA KAUSHIK",
+    role: "MANAGEMENT AND OPERATIONS",
+    x: 79,
+    y: 13,
+    rotation: -4,
+    linkedin: "https://www.linkedin.com/in/harshika-kaushik-9819a1383/",
+  },
   {
     id: 6,
     name: "NAITIK BALIYAN",
@@ -40,10 +59,27 @@ const crew = [
     x: 92,
     y: 27,
     rotation: 5,
+    linkedin: "https://www.linkedin.com/in/naitik-baliyan-a2656638b/",
   },
 
-  { id: 7, name: "SHAGUN JAGGI", role: "OUTREACH AND PR", x: 8, y: 34, rotation: 3 },
-  { id: 8, name: "ANIMA GUPTA", role: "OUTREACH AND PR", x: 23, y: 31, rotation: -4 },
+  {
+    id: 7,
+    name: "SHAGUN JAGGI",
+    role: "OUTREACH AND PR",
+    x: 8,
+    y: 34,
+    rotation: 3,
+    linkedin: "https://www.linkedin.com/in/shagun-jaggi-692113364/",
+  },
+  {
+    id: 8,
+    name: "ANIMA GUPTA",
+    role: "OUTREACH AND PR",
+    x: 23,
+    y: 31,
+    rotation: -4,
+    linkedin: "https://www.linkedin.com/in/anima-gupta1504/",
+  },
   {
     id: 9,
     name: "SURYANSH BHARDWAJ",
@@ -51,6 +87,8 @@ const crew = [
     x: 33,
     y: 43,
     rotation: 2,
+    linkedin:
+      "https://www.linkedin.com/in/suryansh-sharma-8359112ba?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   },
   {
     id: 10,
@@ -59,9 +97,18 @@ const crew = [
     x: 11,
     y: 55,
     rotation: -3,
+    linkedin: "https://www.linkedin.com/in/surya-soni-a26b1b375/",
   },
 
-  { id: 11, name: "DEVANSH MALIK", role: "VIDEO AND VISUAL", x: 71, y: 32, rotation: 4 },
+  {
+    id: 11,
+    name: "DEVANSH MALIK",
+    role: "VIDEO AND VISUAL",
+    x: 71,
+    y: 32,
+    rotation: 4,
+    linkedin: "https://www.linkedin.com/in/devansh-malik-b027a5440/",
+  },
   {
     id: 12,
     name: "ARPAN SINGH",
@@ -78,9 +125,18 @@ const crew = [
     x: 79,
     y: 57,
     rotation: 3,
+    linkedin: "https://www.linkedin.com/in/hardik-dhawan-54631a318/",
   },
 
-  { id: 14, name: "CHIRAG MISHRA", role: "TECHNICAL", x: 8, y: 77, rotation: -4 },
+  {
+    id: 14,
+    name: "CHIRAG MISHRA",
+    role: "TECHNICAL",
+    x: 8,
+    y: 77,
+    rotation: -4,
+    linkedin: "https://www.linkedin.com/in/chirag-mishra-098262370/",
+  },
   {
     id: 15,
     name: "ISHIKA SHARMA",
@@ -88,6 +144,7 @@ const crew = [
     x: 25,
     y: 86,
     rotation: 5,
+    linkedin: "https://www.linkedin.com/in/ishika-sharma-9a56903b5/",
   },
   {
     id: 16,
@@ -96,6 +153,7 @@ const crew = [
     x: 40,
     y: 78,
     rotation: -2,
+    linkedin: "https://www.linkedin.com/in/anshika1919/",
   },
   {
     id: 17,
@@ -104,8 +162,17 @@ const crew = [
     x: 60,
     y: 82,
     rotation: 4,
+    linkedin: "https://www.linkedin.com/in/khushbu-rawat-258533331/",
   },
-  { id: 18, name: "VIVAN JAIN", role: "GRAPHIC", x: 77, y: 86, rotation: -5 },
+  {
+    id: 18,
+    name: "VIVAN JAIN",
+    role: "GRAPHIC",
+    x: 77,
+    y: 86,
+    rotation: -5,
+    linkedin: "https://www.linkedin.com/in/vivan-jain-7345782b5/",
+  },
   {
     id: 19,
     name: "SHANU TOMAR",
@@ -113,6 +180,7 @@ const crew = [
     x: 92,
     y: 74,
     rotation: 3,
+    linkedin: "https://www.linkedin.com/in/miss-shanu-2ba6ba324/",
   },
 
   {
@@ -122,6 +190,7 @@ const crew = [
     x: 52,
     y: 29,
     rotation: -3,
+    linkedin: "https://www.linkedin.com/in/riya-tyagi-0a3271345/",
   },
 ];
 
@@ -655,6 +724,27 @@ export default function CinematicOrganizers() {
                         Operative identified within the HackHeist intelligence
                         network. Assignment details remain classified.
                       </p>
+
+                      {selectedMember.linkedin && (
+                        <a
+                          href={selectedMember.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="operative-linkedin-btn"
+                        >
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                          </svg>
+                          <span>LINKEDIN PROFILE</span>
+                          <span className="operative-linkedin-arrow">↗</span>
+                        </a>
+                      )}
 
                       {/* KNOWN ASSOCIATES */}
 

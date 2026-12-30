@@ -11,6 +11,7 @@ import CinematicTracks from "./components/CinematicTracks";
 import CinematicTimeline from "./components/CinematicTimeline";
 import CinematicPrizes from "./components/CinematicPrizes";
 import CinematicAbout from "./components/CinematicAbout";
+import CornerVideo from "./components/CornerVideo";
 import "./css/laptopShell.css";
 
 function App() {
@@ -75,6 +76,7 @@ function App() {
       <FAQs />
       <Register />
       <Footer />
+      <CornerVideo visible />
     </div>
   );
 }

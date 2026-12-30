@@ -78,8 +78,8 @@ function Navbar() {
               src="/assets/hackheist-logo.webp"
               alt="HackHeist 3.0"
               className="nav-logo-img"
-              width={133}
-              height={36}
+              width={148}
+              height={38}
             />
           </a>
 

@@ -1,0 +1,111 @@
+/* ==========================================
+   FLOATING TRANSPARENT CHARACTER BUTTON
+   Adjust character size and corner position here.
+========================================== */
+
+.corner-video-widget {
+  --corner-video-width: 148px;
+  --corner-video-right: 18px;
+  --corner-video-bottom: 66px;
+
+  position: fixed;
+  right: var(--corner-video-right);
+  bottom: var(--corner-video-bottom);
+  z-index: 1510;
+
+  display: inline-block;
+  width: var(--corner-video-width);
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: transform 0.2s ease;
+}
+
+.corner-video-widget:hover {
+  transform: scale(1.03);
+}
+
+.corner-video-widget:focus-visible {
+  outline: 2px solid #ff3b3b;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.corner-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 416;
+  background: transparent;
+  pointer-events: none;
+  filter: brightness(1.14) contrast(1.06)
+    drop-shadow(0 8px 18px rgba(0, 0, 0, 0.78));
+}
+
+.corner-video-widget.is-paused .corner-video-pill {
+  border-color: rgba(255, 59, 59, 0.78);
+  background: rgba(16, 18, 24, 0.92);
+}
+
+.corner-video-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 48, 62, 0.45);
+  background: rgba(12, 14, 18, 0.78);
+  color: #f4efe6;
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.corner-video-widget.is-playing .corner-video-pill {
+  opacity: 0.72;
+}
+
+.corner-video-widget:hover .corner-video-pill {
+  opacity: 1;
+  border-color: rgba(255, 59, 59, 0.85);
+}
+
+.corner-video-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff3b3b;
+  box-shadow: 0 0 8px rgba(255, 59, 59, 0.85);
+}
+
+@media (max-width: 768px) {
+  .corner-video-widget {
+    --corner-video-width: 102px;
+    --corner-video-right: 10px;
+    --corner-video-bottom: 54px;
+  }
+
+  .corner-video-pill {
+    right: 4px;
+    bottom: 4px;
+    padding: 2px 6px;
+    font-size: 8px;
+    gap: 4px;
+  }
+}
