@@ -213,7 +213,7 @@ function Hero({ onEnterLaptop }) {
               <span>DATE</span>
             </span>
             <span className="hero-intel-value">
-              <span className="hero-intel-accent">30-31</span> JANUARY 2027
+              <span className="hero-intel-accent">30TH - 31ST</span> JANUARY 2027
             </span>
           </div>
 
