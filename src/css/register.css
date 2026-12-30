@@ -155,8 +155,7 @@
   transition:
     background var(--transition-medium),
     border-color var(--transition-medium),
-    transform var(--transition-medium),
-    box-shadow var(--transition-medium);
+    transform var(--transition-medium);
 }
 
 
@@ -167,7 +166,7 @@
   border-color: var(--color-primary-hover);
   color: #ffffff;
 
-  box-shadow: 0 0 24px var(--color-glow);
+  box-shadow: 0 0 18px var(--color-glow);
 
   transform: translateY(-2px);
 }

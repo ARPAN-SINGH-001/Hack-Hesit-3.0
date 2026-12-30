@@ -7,21 +7,18 @@
   z-index: 1000;
   width: 100%;
 
-  background: rgba(14, 16, 22, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(12, 14, 20, 0.9);
 
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition:
     background var(--transition-fast),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+    border-color var(--transition-fast);
 }
 
 .navbar-wrapper.navbar-scrolled {
-  background: rgba(12, 13, 18, 0.94);
+  background: rgba(12, 13, 18, 0.96);
   border-bottom-color: rgba(217, 48, 62, 0.3);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
 }
 
 .navbar {
@@ -181,7 +178,6 @@
   transition:
     background var(--transition-fast),
     border-color var(--transition-fast),
-    box-shadow var(--transition-fast),
     color var(--transition-fast),
     transform var(--transition-fast);
 }
@@ -226,7 +222,6 @@
   transition:
     background var(--transition-fast),
     border-color var(--transition-fast),
-    box-shadow var(--transition-fast),
     transform var(--transition-fast);
 }
 
@@ -407,8 +402,6 @@
 @media (max-width: 780px) {
   .navbar-wrapper {
     background: rgba(12, 13, 18, 0.96);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 
   .nav-brand-sep,
