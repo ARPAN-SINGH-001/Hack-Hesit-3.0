@@ -708,8 +708,7 @@ export default function CinematicOrganizers() {
 
                     <div className="operative-modal-information">
                       <div className="operative-modal-label">
-                        PERSONNEL / 00
-                        {selectedMember.id}
+                        CREW MEMBER
                       </div>
 
                       <h2>{selectedMember.name}</h2>

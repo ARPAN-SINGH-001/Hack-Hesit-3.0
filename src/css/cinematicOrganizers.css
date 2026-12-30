@@ -1397,10 +1397,11 @@
 
 .operative-modal-label {
   font-family: monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
 
-  color: #a9443c;
+  color: #ff756d;
 }
 
 .operative-modal-information h2 {
