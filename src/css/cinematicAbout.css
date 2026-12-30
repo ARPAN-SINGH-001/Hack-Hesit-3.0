@@ -33,12 +33,12 @@
   background:
     radial-gradient(
       480px circle at var(--pointer-x) var(--pointer-y),
-      rgba(220, 65, 75, 0.16),
+      rgba(220, 65, 75, 0.19),
       transparent 72%
     ),
     radial-gradient(
       ellipse at 82% 42%,
-      rgba(190, 50, 58, 0.12),
+      rgba(190, 50, 58, 0.15),
       transparent 40%
     );
   transition: opacity 0.3s ease;
@@ -779,14 +779,14 @@
   background:
     radial-gradient(
       ellipse at 78% 20%,
-      rgba(220, 62, 70, 0.22),
-      transparent 48%
+      rgba(220, 62, 70, 0.24),
+      transparent 50%
     ),
     linear-gradient(
       145deg,
-      #1d1518 0%,
-      #120e10 55%,
-      #181214 100%
+      #22191d 0%,
+      #161214 55%,
+      #1d1619 100%
     );
   border: 1px solid rgba(214, 72, 80, 0.34);
   box-shadow:
@@ -809,15 +809,15 @@
   background:
     linear-gradient(
       90deg,
-      rgba(14, 11, 12, 0.28),
+      rgba(14, 11, 12, 0.24),
       transparent 50%,
-      rgba(14, 11, 12, 0.2)
+      rgba(14, 11, 12, 0.18)
     ),
     linear-gradient(
       180deg,
-      rgba(14, 11, 12, 0.2),
+      rgba(14, 11, 12, 0.18),
       transparent 35%,
-      rgba(14, 11, 12, 0.44)
+      rgba(14, 11, 12, 0.36)
     );
 }
 
