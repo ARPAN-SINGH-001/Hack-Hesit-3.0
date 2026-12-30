@@ -14,7 +14,7 @@ const milestones = [
     subtitle: "THE RECRUITMENT PHASE",
     description:
       "The vault doors are open. Assemble your crew, register your team, and prepare for the operation.",
-    date: null,
+    date: "2027-01-30T00:00:00",
   },
   {
     id: 2,
@@ -469,18 +469,6 @@ function CinematicTimeline() {
 
         </div>
 
-      </div>
-
-      {/* FOOTER */}
-
-      <div className="timeline-footer">
-        <span>
-          HACKHEIST // CHRONOLOGICAL ACCESS
-        </span>
-
-        <span>
-          TIME IS THE ONLY THING WE CANNOT STEAL
-        </span>
       </div>
     </section>
   );

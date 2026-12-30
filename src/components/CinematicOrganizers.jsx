@@ -15,7 +15,7 @@ const crew = [
     y: 12,
     rotation: -5,
   },
-  { id: 2, name: "TANISHQ TALIYAN", role: "LEAD", x: 29, y: 8, rotation: 3 },
+  { id: 2, name: "TANISHQ TALIYAN", role: "LEAD", x: 29, y: 10.5, rotation: 3 },
   {
     id: 3,
     name: "RIYA TYAGI",
@@ -119,7 +119,7 @@ const crew = [
     name: "HARSH MAVI",
     role: "ORGANISER",
     x: 52,
-    y: 26,
+    y: 29,
     rotation: -3,
   },
 ];
@@ -526,8 +526,6 @@ export default function CinematicOrganizers() {
                           <span>{String(member.id).padStart(2, "0")}</span>
                         }
                       />
-
-                      <div className="node-photo-overlay" />
                     </div>
 
                     <div className="organizer-node-info">
@@ -660,8 +658,6 @@ export default function CinematicOrganizers() {
                           }
                         />
 
-                        <div className="portrait-scanline" />
-
                         <div className="portrait-bottom">
                           <span>OPERATIVE</span>
 
@@ -773,10 +769,6 @@ export default function CinematicOrganizers() {
 
             <span className="organizers-access-arrow">↗</span>
           </button>
-
-          <span className="organizers-access-caption">
-            SELECT AN OPERATIVE TO ACCESS THEIR PERSONNEL FILE
-          </span>
         </div>
       </div>
     </section>

@@ -157,8 +157,6 @@ function Hero({ onEnterLaptop }) {
         </button>
       )}
 
-      <div className="hero-grid"></div>
-
       <div className="hero-particles">
         <span></span>
         <span></span>

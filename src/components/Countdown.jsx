@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import '../css/countDown.css'
 
 function CountDown() {
-  const targetDate = new Date("2027-01-26T00:00:00").getTime();
+  const targetDate = new Date("2027-01-30T00:00:00").getTime();
 
   const calculateTimeLeft = () => {
     const difference = targetDate - Date.now();

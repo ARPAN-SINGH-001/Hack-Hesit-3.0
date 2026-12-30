@@ -1,11 +1,11 @@
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import "../css/cinematicAbout.css";
 
 const stats = [
   { number: "36", suffix: "HRS", label: "NON-STOP BUILDING" },
   { number: "80+", suffix: "", label: "PROJECTS SHOWCASED" },
-  { number: "1500+", suffix: "", label: "REGISTERED PARTICIPANTS" },
+  { number: "3000+", suffix: "", label: "REGISTERED PARTICIPANTS" },
 ];
 
 export default function CinematicAbout() {
