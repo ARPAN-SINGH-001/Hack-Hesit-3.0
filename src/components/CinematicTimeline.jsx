@@ -10,49 +10,60 @@ const milestones = [
   {
     id: 1,
     code: "01",
-    title: "REGISTRATION OPENS",
+    title: "REGISTRATION START",
     subtitle: "THE RECRUITMENT PHASE",
     description:
       "The vault doors are open. Assemble your crew, register your team, and prepare for the operation.",
-    date: "2027-01-30T00:00:00",
+    date: "2027-01-02T00:00:00",
   },
   {
     id: 2,
     code: "02",
-    title: "TEAM FORMATION",
-    subtitle: "ASSEMBLE YOUR CREW",
+    title: "REGISTRATION CLOSE",
+    subtitle: "FINAL ENTRY CUTOFF",
     description:
-      "Find your operatives, establish your strategy, and build the team that will execute the heist.",
-    date: null,
+      "The recruitment window seals shut. Ensure your team registration and details are locked in before the deadline.",
+    date: "2027-01-18T00:00:00",
   },
   {
     id: 3,
     code: "03",
-    title: "SUBMISSION WINDOW",
-    subtitle: "TRANSMIT YOUR BLUEPRINT",
+    title: "SHORTLISTING MAIL 1",
+    subtitle: "FIRST WAVE DISPATCH",
     description:
-      "Finalize your plans and submit your project before the transmission window closes.",
-    date: null,
+      "The first wave of shortlisted crews receives classified clearance and official confirmation via email.",
+    date: "2027-01-22T00:00:00",
   },
   {
     id: 4,
     code: "04",
-    title: "THE HEIST",
-    subtitle: "OPERATION GOES LIVE",
+    title: "SHORTLISTING MAIL 2",
+    subtitle: "SECOND WAVE DISPATCH",
     description:
-      "The operation begins. Build, innovate, collaborate, and execute your mission.",
-    date: null,
+      "The second round of shortlisted teams is notified, finalizing the roster of operatives entering the vault.",
+    date: "2027-01-24T00:00:00",
   },
   {
     id: 5,
     code: "05",
-    title: "FINAL EXTRACTION",
-    subtitle: "THE LAST TRANSMISSION",
+    title: "HACKATHON DAY 1",
+    subtitle: "OPERATION GOES LIVE",
     description:
-      "Present your solution to the jury. The final extraction determines who leaves with the loot.",
-    date: null,
+      "The operation begins at MIET Meerut. Check in, finalize your blueprint, and start building.",
+    date: "2027-01-30T00:00:00",
+  },
+  {
+    id: 6,
+    code: "06",
+    title: "HACKATHON DAY 2",
+    subtitle: "THE FINAL EXTRACTION",
+    description:
+      "Sprint to submission, present your breakthrough to the jury, and claim the loot at the grand finale.",
+    date: "2027-01-31T00:00:00",
   },
 ];
+
+const STEP_ANGLE = 360 / milestones.length;
 
 /* =========================================
    COUNTDOWN UTILITIES
@@ -101,11 +112,20 @@ function CinematicTimeline() {
 
   const activeMilestone = milestones[selectedMilestone];
 
-  const nextMilestone = milestones.find((milestone) => {
-    const target = getTargetTimestamp(milestone);
+  // Keep the timelock countdown anchored to Hackathon Day 1 (30 Jan 2027) until it begins.
+  const hackathonStartMilestone = milestones.find(
+    (milestone) => milestone.date === "2027-01-30T00:00:00"
+  );
+  const hackathonStartTimestamp = getTargetTimestamp(hackathonStartMilestone);
 
-    return target && target > currentTime;
-  });
+  const nextMilestone =
+    hackathonStartTimestamp && hackathonStartTimestamp > currentTime
+      ? hackathonStartMilestone
+      : milestones.find((milestone) => {
+          const target = getTargetTimestamp(milestone);
+
+          return target && target > currentTime;
+        });
 
   const countdown = getCountdown(
     getTargetTimestamp(nextMilestone),
@@ -114,8 +134,8 @@ function CinematicTimeline() {
 
   /* WHEEL ROTATION */
 
-  const outerRotation = selectedMilestone * -72;
-  const innerRotation = selectedMilestone * 72;
+  const outerRotation = selectedMilestone * -STEP_ANGLE;
+  const innerRotation = selectedMilestone * STEP_ANGLE;
 
   /* NAVIGATION */
 
@@ -155,9 +175,9 @@ function CinematicTimeline() {
         }`}
         style={{
           transform: `
-            rotate(${index * 72}deg)
+            rotate(${index * STEP_ANGLE}deg)
             translateY(${size === "inner" ? "-122px" : "-190px"})
-            rotate(-${index * 72}deg)
+            rotate(-${index * STEP_ANGLE}deg)
           `,
         }}
         onClick={() => selectMilestone(index)}
@@ -261,7 +281,7 @@ function CinematicTimeline() {
                   className="wheel-spoke"
                   key={`outer-spoke-${milestone.id}`}
                   style={{
-                    transform: `rotate(${index * 72}deg)`,
+                    transform: `rotate(${index * STEP_ANGLE}deg)`,
                   }}
                 >
                   <div className="spoke-line" />
@@ -304,7 +324,7 @@ function CinematicTimeline() {
                   className="inner-wheel-spoke"
                   key={`inner-spoke-${milestone.id}`}
                   style={{
-                    transform: `rotate(${index * 72}deg)`,
+                    transform: `rotate(${index * STEP_ANGLE}deg)`,
                   }}
                 >
                   <div className="inner-spoke-line" />
@@ -395,7 +415,7 @@ function CinematicTimeline() {
             <span>EVENT BRIEFING</span>
 
             <span className="briefing-number">
-              {activeMilestone.code} / 05
+              {activeMilestone.code} / {String(milestones.length).padStart(2, "0")}
             </span>
           </div>
 

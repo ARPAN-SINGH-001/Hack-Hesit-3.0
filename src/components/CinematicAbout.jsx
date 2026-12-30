@@ -4,7 +4,7 @@ import "../css/cinematicAbout.css";
 
 const stats = [
   { number: "36", suffix: "HRS", label: "NON-STOP BUILDING" },
-  { number: "80+", suffix: "", label: "PROJECTS SHOWCASED" },
+  { number: "100+", suffix: "", label: "PROJECTS SHOWCASED" },
   { number: "3000+", suffix: "", label: "REGISTERED PARTICIPANTS" },
 ];
 
