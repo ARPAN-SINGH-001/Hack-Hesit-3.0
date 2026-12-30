@@ -244,12 +244,6 @@ function Prizes() {
           </section>
         )}
       </main>
-
-      <footer className="core-footer">
-        <span>HEIST PROTOCOL // 2026</span>
-        <span>THE CORE EXTRACTION SYSTEM</span>
-        <span>{breached ? "ACCESS: GRANTED" : "ACCESS: RESTRICTED"}</span>
-      </footer>
     </section>
   );
 }

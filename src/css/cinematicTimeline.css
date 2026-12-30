@@ -13,9 +13,9 @@
 
   width: 100%;
 
-  min-height: 900px;
+  min-height: auto;
 
-  padding: 120px 7% 50px;
+  padding: 56px 7% 52px;
 
   overflow: hidden;
 
@@ -40,60 +40,6 @@
   pointer-events: none;
 
   background: transparent;
-
-}
-
-.cinematic-timeline::before,
-
-.cinematic-timeline::after {
-
-  content: "";
-
-  position: absolute;
-
-  left: 7%;
-
-  width: 86%;
-
-  height: 1px;
-
-  pointer-events: none;
-
-}
-
-.cinematic-timeline::before {
-
-  top: 0;
-
-  background: linear-gradient(
-
-    90deg,
-
-    transparent,
-
-    rgba(185, 161, 122, 0.4),
-
-    transparent
-
-  );
-
-}
-
-.cinematic-timeline::after {
-
-  bottom: 0;
-
-  background: linear-gradient(
-
-    90deg,
-
-    transparent,
-
-    rgba(185, 161, 122, 0.25),
-
-    transparent
-
-  );
 
 }
 
@@ -1967,7 +1913,7 @@ background 0.3s ease,
 
   .cinematic-timeline {
 
-    padding: 100px 5% 40px;
+    padding: 48px 5% 44px;
 
   }
 
@@ -2055,7 +2001,7 @@ background 0.3s ease,
 
   .cinematic-timeline {
 
-    padding: 85px 20px 35px;
+    padding: 40px 20px 36px;
 
     min-height: auto;
 

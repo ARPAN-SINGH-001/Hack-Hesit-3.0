@@ -6,7 +6,7 @@ function Organizers() {
     {
       name: "YOUR NAME",
       role: "Lead Organizer",
-      image: "/Past-Heist/The-Crew.jpg",
+      image: "/Past-Heist/The-Crew.webp",
       number: "01",
       instagram: "#",
       linkedin: "#",

@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: flex-start;
 
-  padding: 96px 5% 60px;
+  padding: 96px 5% 48px;
   position: relative;
   z-index: 2;
   isolation: isolate;
@@ -77,7 +77,7 @@
 }
 
 .hero--revealed .hero-video-overlay {
-  opacity: 0.28;
+  opacity: 0;
 }
 
 .hero-skip-btn {
@@ -281,7 +281,21 @@
   color: #ff4d4d;
 }
 
+.hero-title-glitch-wrap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.hero-title-sizer {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: nowrap;
+  letter-spacing: clamp(1px, 0.3vw, 4px);
+  pointer-events: none;
+}
+
 .hero-title-glitch {
+  grid-area: 1 / 1;
   position: relative;
   display: inline-block;
   white-space: nowrap;
@@ -745,7 +759,7 @@
   height: 1px;
 
   left: 0;
-  top: 15%;
+  top: 50%;
 
   background: rgba(255, 40, 40, 0.6);
 
@@ -753,12 +767,13 @@
     0 0 8px rgba(255, 0, 0, 0.5),
     0 0 20px rgba(255, 0, 0, 0.2);
 
+  will-change: transform, opacity;
   animation: vaultScan 6s ease-in-out infinite;
 }
 
 @keyframes vaultScan {
   0% {
-    top: 15%;
+    transform: translate3d(0, -140px, 0);
     opacity: 0;
   }
 
@@ -771,7 +786,7 @@
   }
 
   100% {
-    top: 85%;
+    transform: translate3d(0, 140px, 0);
     opacity: 0;
   }
 }
@@ -792,6 +807,7 @@
 
 .hero-particles span {
   position: absolute;
+  top: 0;
 
   width: 3px;
   height: 3px;
@@ -802,6 +818,7 @@
   box-shadow: 0 0 10px var(--color-primary);
 
   opacity: 0;
+  will-change: transform, opacity;
 
   animation: particleFloat 8s linear infinite;
 }
@@ -854,7 +871,7 @@
 
 @keyframes particleFloat {
   0% {
-    top: 100%;
+    transform: translate3d(0, 100vh, 0);
     opacity: 0;
   }
 
@@ -867,7 +884,7 @@
   }
 
   100% {
-    top: -5%;
+    transform: translate3d(0, -10vh, 0);
     opacity: 0;
   }
 }

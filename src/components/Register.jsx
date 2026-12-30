@@ -37,7 +37,7 @@ function Register() {
         {/* CTA BUTTON */}
         <a href="#" className="register-button">
           <span>JOIN THE HEIST</span>
-          <span className="register-arrow">↗</span>
+          <span className="register-arrow" aria-hidden="true">↗</span>
         </a>
 
         <p className="register-warning">

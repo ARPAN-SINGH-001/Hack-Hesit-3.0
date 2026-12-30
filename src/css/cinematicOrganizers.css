@@ -10,7 +10,7 @@
   overflow: hidden;
   background: transparent;
   color: #e9e5dc;
-  padding: 120px 24px;
+  padding: 56px 24px;
 }
 
 .organizers-container {
@@ -25,7 +25,7 @@
 
 .organizers-header {
   text-align: center;
-  margin-bottom: 70px;
+  margin-bottom: 50px;
 }
 
 .organizers-eyebrow {
@@ -299,9 +299,10 @@
 /* Active investigation pins */
 
 .organizer-node {
+  touch-action: manipulation;
   transition:
-    opacity 0.3s ease,
-    filter 0.3s ease;
+    opacity 0.25s ease,
+    filter 0.25s ease;
 }
 
 /* Connected operative */
@@ -852,7 +853,7 @@
 
 @media (max-width: 1024px) {
   .cinematic-organizers {
-    padding: 90px 20px;
+    padding: 48px 20px;
   }
 
   .organizers-board-canvas {
@@ -887,11 +888,11 @@
 
 @media (max-width: 600px) {
   .cinematic-organizers {
-    padding: 75px 12px;
+    padding: 40px 12px;
   }
 
   .organizers-header {
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
 
   .organizers-eyebrow {
@@ -1202,6 +1203,7 @@
   padding: 24px;
 
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* BACKDROP */
@@ -1210,10 +1212,7 @@
   position: absolute;
   inset: 0;
 
-  background: rgba(7, 7, 6, 0.88);
-
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(7, 7, 6, 0.93);
 }
 
 /* MAIN MODAL */
@@ -1263,6 +1262,7 @@
 
   width: 36px;
   height: 36px;
+  touch-action: manipulation;
 
   background: transparent;
 
@@ -1582,7 +1582,7 @@
   content: "";
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 70%;
   height: 100%;
   pointer-events: none;
@@ -1597,14 +1597,13 @@
     transparent
   );
 
-  transform: skewX(-15deg);
-
+  will-change: transform, opacity;
   animation: intelligenceSweep 8s ease-in-out infinite;
 }
 
 @keyframes intelligenceSweep {
   0% {
-    left: -100%;
+    transform: translate3d(-150%, 0, 0) skewX(-15deg);
     opacity: 0;
   }
 
@@ -1613,13 +1612,13 @@
   }
 
   50% {
-    left: 130%;
+    transform: translate3d(200%, 0, 0) skewX(-15deg);
     opacity: 0.8;
   }
 
   60%,
   100% {
-    left: 130%;
+    transform: translate3d(200%, 0, 0) skewX(-15deg);
     opacity: 0;
   }
 }
@@ -1837,11 +1836,11 @@
    "Known associates".                                          */
 @media (max-width: 900px) {
   .cinematic-organizers {
-    padding: 80px 16px;
+    padding: 44px 16px;
   }
 
   .organizers-header {
-    margin-bottom: 48px;
+    margin-bottom: 40px;
   }
 
   .organizers-header h2 {
@@ -2020,11 +2019,11 @@
 /* ---------- Phones: 3 pins per row ---------- */
 @media (max-width: 600px) {
   .cinematic-organizers {
-    padding: 64px 12px;
+    padding: 36px 12px;
   }
 
   .organizers-header {
-    margin-bottom: 36px;
+    margin-bottom: 32px;
   }
 
   .organizers-eyebrow {

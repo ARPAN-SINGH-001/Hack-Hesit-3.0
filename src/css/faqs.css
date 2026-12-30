@@ -6,7 +6,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 140px 8%;
+  padding: 56px 8%;
   background: transparent;
   color: #f5f2ea;
   overflow: hidden;
@@ -17,16 +17,15 @@
 
 .faqs-glow {
   position: absolute;
-  top: 15%;
-  right: -15%;
-  width: 500px;
-  height: 500px;
+  top: 10%;
+  right: -12%;
+  width: 620px;
+  height: 620px;
   background: radial-gradient(
     circle,
-    rgba(216, 194, 157, 0.1),
-    transparent 70%
+    rgba(216, 194, 157, 0.11) 0%,
+    transparent 68%
   );
-  filter: blur(80px);
   pointer-events: none;
   z-index: -1;
 }
@@ -40,7 +39,7 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 60px;
-  margin-bottom: 80px;
+  margin-bottom: 52px;
 }
 
 .faqs-heading {
@@ -195,8 +194,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 25px;
-  margin-top: 70px;
+  margin-top: 40px;
 }
 
 .faqs-bottom p {
@@ -206,24 +204,18 @@
   text-align: center;
 }
 
-.faqs-bottom-line {
-  width: 60px;
-  height: 1px;
-  background: rgba(185, 161, 122, 0.35);
-}
-
 /* ================================
    RESPONSIVE
 ================================ */
 
 @media (max-width: 1024px) {
   .faqs {
-    padding: 110px 6%;
+    padding: 48px 6%;
   }
 
   .faqs-header {
     gap: 40px;
-    margin-bottom: 60px;
+    margin-bottom: 44px;
   }
 
   .faqs-heading h2 {
@@ -233,14 +225,14 @@
 
 @media (max-width: 768px) {
   .faqs {
-    padding: 90px 6%;
+    padding: 44px 6%;
   }
 
   .faqs-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 25px;
-    margin-bottom: 50px;
+    margin-bottom: 38px;
   }
 
   .faqs-heading h2 {
@@ -269,12 +261,7 @@
   }
 
   .faqs-bottom {
-    margin-top: 50px;
-    gap: 15px;
-  }
-
-  .faqs-bottom-line {
-    width: 30px;
+    margin-top: 32px;
   }
 
   .faqs-bottom p {
@@ -285,7 +272,7 @@
 
 @media (max-width: 480px) {
   .faqs {
-    padding: 75px 5%;
+    padding: 36px 5%;
   }
 
   .faqs-label {
@@ -324,14 +311,6 @@
     padding: 0 12px 22px 36px;
     font-size: 16px;
     line-height: 1.75;
-  }
-
-  .faqs-bottom {
-    gap: 10px;
-  }
-
-  .faqs-bottom-line {
-    width: 20px;
   }
 
   .faqs-bottom p {

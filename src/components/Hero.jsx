@@ -135,7 +135,7 @@ function Hero({ onEnterLaptop }) {
         autoPlay
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         onTimeUpdate={handleVideoTimeUpdate}
         onEnded={triggerReveal}
         onError={triggerReveal}
@@ -184,11 +184,16 @@ function Hero({ onEnterLaptop }) {
             onMouseEnter={runCipherReveal}
           >
             <span className="hero-bracket hero-bracket-left" aria-hidden="true">[</span>
-            <span
-              className="hero-title hero-title-glitch"
-              data-text={titleText}
-            >
-              {titleText}
+            <span className="hero-title-glitch-wrap">
+              <span className="hero-title-sizer" aria-hidden="true">
+                {TARGET_TITLE}
+              </span>
+              <span
+                className="hero-title hero-title-glitch"
+                data-text={titleText}
+              >
+                {titleText}
+              </span>
             </span>
             <span className="hero-bracket hero-bracket-right" aria-hidden="true">]</span>
             <span className="hero-title-laser" aria-hidden="true" />

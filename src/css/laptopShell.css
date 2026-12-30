@@ -197,11 +197,11 @@
 
 @keyframes laptopBootSweep {
   0% {
-    top: 0%;
+    transform: translate3d(0, 0, 0);
     opacity: 0.95;
   }
   100% {
-    top: 100%;
+    transform: translate3d(0, 100vh, 0);
     opacity: 0;
   }
 }
@@ -210,6 +210,10 @@
   .laptop-os-bezel {
     border-width: 3px;
     border-radius: 8px;
+  }
+
+  .laptop-os-glass {
+    background: none;
   }
 
   .laptop-os-webcam {
@@ -223,6 +227,8 @@
     right: 10px;
     padding: 5px 10px;
     font-size: 11px;
+    backdrop-filter: none;
+    background: rgba(16, 18, 24, 0.92);
   }
 }
 

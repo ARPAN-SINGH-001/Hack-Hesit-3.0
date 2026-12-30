@@ -18,8 +18,8 @@ const crew = [
   { id: 2, name: "TANISHQ TALIYAN", role: "LEAD", x: 29, y: 10.5, rotation: 3 },
   {
     id: 3,
-    name: "RIYA TYAGI",
-    role: "CREATIVE",
+    name: "HARSH MAVI",
+    role: "LEAD",
     x: 44,
     y: 13,
     rotation: -2,
@@ -69,6 +69,7 @@ const crew = [
     x: 89,
     y: 43,
     rotation: -5,
+    photoPosition: "center 52%",
   },
   {
     id: 13,
@@ -116,8 +117,8 @@ const crew = [
 
   {
     id: 20,
-    name: "HARSH MAVI",
-    role: "ORGANISER",
+    name: "RIYA TYAGI",
+    role: "CREATIVE",
     x: 52,
     y: 29,
     rotation: -3,
@@ -183,11 +184,44 @@ const connections = [
    HELPERS
 ========================================= */
 
+const CREW_BY_ID = new Map(crew.map((member) => [member.id, member]));
+
+const CONNECTION_PATHS = connections
+  .map(([from, to], index) => {
+    const start = CREW_BY_ID.get(from);
+    const end = CREW_BY_ID.get(to);
+    if (!start || !end) return null;
+
+    const midX = (start.x + end.x) / 2;
+    const midY = (start.y + end.y) / 2;
+    const curveOffset = index % 2 === 0 ? 3 : -3;
+    const controlX = midX + curveOffset;
+    const controlY = midY - curveOffset;
+
+    return {
+      key: `${from}-${to}`,
+      from,
+      to,
+      isPrimary: index < 22,
+      path: `M ${start.x} ${start.y} Q ${controlX} ${controlY} ${end.x} ${end.y}`,
+    };
+  })
+  .filter(Boolean);
+
+const CONNECTED_MAP = new Map(
+  crew.map((member) => {
+    const related = connections
+      .filter(([from, to]) => from === member.id || to === member.id)
+      .map(([from, to]) => (from === member.id ? to : from));
+    return [member.id, new Set(related)];
+  })
+);
+
 const getOperativeConnections = (memberId) => {
-  return connections
-    .filter(([from, to]) => from === memberId || to === memberId)
-    .map(([from, to]) => (from === memberId ? to : from))
-    .map((id) => crew.find((member) => member.id === id))
+  const ids = CONNECTED_MAP.get(memberId);
+  if (!ids) return [];
+  return Array.from(ids)
+    .map((id) => CREW_BY_ID.get(id))
     .filter(Boolean);
 };
 
@@ -196,16 +230,16 @@ const getOperativeConnections = (memberId) => {
    -----------------------------------------
    Put the pictures inside  public/Crew/
    and name them after the operative number:
-       01.jpg, 02.jpg ... 20.jpg
+       01.webp, 02.webp ... 20.webp
    (to use another file name / format, add
-    photo: "/Crew/anything.png" to that member
+    photo: "/Crew/anything.webp" to that member
     in the crew list above)
    If a picture is missing, the number
    placeholder is shown instead.
 ========================================= */
 
 const getPhotoSrc = (member) =>
-  member.photo ?? `/Crew/${String(member.id).padStart(2, "0")}.png`;
+  member.photo ?? `/Crew/${String(member.id).padStart(2, "0")}.webp`;
 
 function OperativePhoto({ member, fallback }) {
   const [failed, setFailed] = useState(false);
@@ -216,7 +250,12 @@ function OperativePhoto({ member, fallback }) {
     <img
       src={getPhotoSrc(member)}
       alt={member.name}
-      loading="lazy"
+      style={
+        member.photoPosition
+          ? { objectPosition: member.photoPosition }
+          : undefined
+      }
+      loading="eager"
       decoding="async"
       draggable="false"
       onError={() => setFailed(true)}
@@ -238,7 +277,9 @@ export default function CinematicOrganizers() {
 
   /* SELECTED OPERATIVE */
 
-  const selectedMember = crew.find((member) => member.id === selectedMemberId);
+  const selectedMember = selectedMemberId ? CREW_BY_ID.get(selectedMemberId) : null;
+  const activeConnectedSet =
+    activeMemberId !== null ? CONNECTED_MAP.get(activeMemberId) : null;
 
   /* SELECTED OPERATIVE CONNECTIONS */
 
@@ -259,8 +300,6 @@ export default function CinematicOrganizers() {
   useEffect(() => {
     if (!selectedMemberId) return;
 
-    const previousOverflow = document.body.style.overflow;
-
     const handleEscape = (event) => {
       if (event.key === "Escape") {
         setSelectedMemberId(null);
@@ -269,11 +308,8 @@ export default function CinematicOrganizers() {
 
     document.addEventListener("keydown", handleEscape);
 
-    document.body.style.overflow = "hidden";
-
     return () => {
       document.removeEventListener("keydown", handleEscape);
-      document.body.style.overflow = previousOverflow;
     };
   }, [selectedMemberId]);
 
@@ -286,10 +322,10 @@ export default function CinematicOrganizers() {
 
         <motion.header
           className="organizers-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.01, margin: "250px 0px" }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
         >
           <div className="organizers-eyebrow">
             <span className="organizers-eyebrow-line" />
@@ -315,10 +351,10 @@ export default function CinematicOrganizers() {
 
         <motion.div
           className="organizers-board"
-          initial={{ opacity: 0, scale: 0.97, y: 25 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.01, margin: "250px 0px" }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
         >
           {/* BOARD TOP BAR */}
 
@@ -346,29 +382,7 @@ export default function CinematicOrganizers() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              {connections.map(([from, to], index) => {
-                const start = crew.find((member) => member.id === from);
-
-                const end = crew.find((member) => member.id === to);
-
-                if (!start || !end) return null;
-
-                const midX = (start.x + end.x) / 2;
-                const midY = (start.y + end.y) / 2;
-
-                const curveOffset = index % 2 === 0 ? 3 : -3;
-
-                const controlX = midX + curveOffset;
-                const controlY = midY - curveOffset;
-
-                const path = `
-                  M ${start.x} ${start.y}
-                  Q ${controlX} ${controlY}
-                  ${end.x} ${end.y}
-                `;
-
-                const isPrimary = index < 22;
-
+              {CONNECTION_PATHS.map(({ key, from, to, isPrimary, path }) => {
                 const isHighlighted =
                   activeMemberId !== null &&
                   (from === activeMemberId || to === activeMemberId);
@@ -377,7 +391,7 @@ export default function CinematicOrganizers() {
 
                 return (
                   <g
-                    key={`${from}-${to}`}
+                    key={key}
                     className={`connection-group ${
                       isPrimary ? "connection-primary" : "connection-secondary"
                     } ${isHighlighted ? "connection-highlighted" : ""} ${
@@ -386,44 +400,16 @@ export default function CinematicOrganizers() {
                   >
                     {/* THREAD SHADOW */}
 
-                    <motion.path
+                    <path
                       d={path}
                       className="connection-shadow"
-                      initial={{
-                        pathLength: 0,
-                        opacity: 0,
-                      }}
-                      whileInView={{
-                        pathLength: 1,
-                        opacity: 1,
-                      }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 0.9,
-                        delay: index * 0.018,
-                        ease: "easeInOut",
-                      }}
                     />
 
                     {/* MAIN THREAD */}
 
-                    <motion.path
+                    <path
                       d={path}
                       className="connection-thread"
-                      initial={{
-                        pathLength: 0,
-                        opacity: 0,
-                      }}
-                      whileInView={{
-                        pathLength: 1,
-                        opacity: 1,
-                      }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 0.8,
-                        delay: index * 0.018,
-                        ease: "easeInOut",
-                      }}
                     />
 
                     {/* TRANSMITTING SIGNAL */}
@@ -442,16 +428,7 @@ export default function CinematicOrganizers() {
 
             {/* CENTRAL OPERATION DOSSIER */}
 
-            <motion.div
-              className="organizers-board-center"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.7,
-                delay: 0.5,
-              }}
-            >
+            <div className="organizers-board-center">
               <div className="center-stamp">CLASSIFIED</div>
 
               <span className="center-label">OPERATION</span>
@@ -463,20 +440,15 @@ export default function CinematicOrganizers() {
               <div className="center-divider" />
 
               <span className="center-count">20 OPERATIVES IDENTIFIED</span>
-            </motion.div>
+            </div>
 
             {/* OPERATIVE NODES */}
 
-            {crew.map((member, index) => {
+            {crew.map((member) => {
               const isSelected = selectedMemberId === member.id;
 
               const isConnected =
-                activeMemberId !== null &&
-                connections.some(
-                  ([from, to]) =>
-                    (from === activeMemberId && to === member.id) ||
-                    (to === activeMemberId && from === member.id),
-                );
+                activeConnectedSet !== null && activeConnectedSet.has(member.id);
 
               const isUnconnected =
                 activeMemberId !== null &&
@@ -484,7 +456,7 @@ export default function CinematicOrganizers() {
                 !isConnected;
 
               return (
-                <motion.button
+                <button
                   key={member.id}
                   type="button"
                   className={`organizer-node ${isSelected ? "active" : ""} ${
@@ -495,23 +467,16 @@ export default function CinematicOrganizers() {
                     top: `${member.y}%`,
                     "--pin-rotation": `${member.rotation}deg`,
                   }}
-                  initial={{
-                    opacity: 0,
-                    scale: 0.6,
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "touch") {
+                      setHoveredMemberId(member.id);
+                    }
                   }}
-                  whileInView={{
-                    opacity: 1,
-                    scale: 1,
+                  onPointerLeave={(event) => {
+                    if (event.pointerType !== "touch") {
+                      setHoveredMemberId(null);
+                    }
                   }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.45,
-                    delay: 0.15 + index * 0.025,
-                  }}
-                  onMouseEnter={() => setHoveredMemberId(member.id)}
-                  onMouseLeave={() => setHoveredMemberId(null)}
-                  onFocus={() => setHoveredMemberId(member.id)}
-                  onBlur={() => setHoveredMemberId(null)}
                   onClick={() => handleMemberSelect(member.id)}
                   aria-label={`View ${member.name}, ${member.role}`}
                   aria-pressed={isSelected}
@@ -538,7 +503,7 @@ export default function CinematicOrganizers() {
                   {/* PIN DOT */}
 
                   <span className="organizer-pin-dot" />
-                </motion.button>
+                </button>
               );
             })}
 
@@ -584,8 +549,8 @@ export default function CinematicOrganizers() {
                 className="operative-modal"
                 initial={{
                   opacity: 0,
-                  y: 40,
-                  scale: 0.94,
+                  y: 16,
+                  scale: 0.97,
                 }}
                 animate={{
                   opacity: 1,
@@ -594,11 +559,11 @@ export default function CinematicOrganizers() {
                 }}
                 exit={{
                   opacity: 0,
-                  y: 20,
-                  scale: 0.96,
+                  y: 10,
+                  scale: 0.98,
                 }}
                 transition={{
-                  duration: 0.35,
+                  duration: 0.16,
                   ease: "easeOut",
                 }}
                 onClick={(event) => event.stopPropagation()}
@@ -637,7 +602,7 @@ export default function CinematicOrganizers() {
                       x: -20,
                     }}
                     transition={{
-                      duration: 0.2,
+                      duration: 0.12,
                     }}
                   >
                     {/* LEFT: OPERATIVE PORTRAIT */}

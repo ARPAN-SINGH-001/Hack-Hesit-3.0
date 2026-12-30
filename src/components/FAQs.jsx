@@ -172,13 +172,9 @@ function FAQs() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <span className="faqs-bottom-line"></span>
-
         <p>
           STILL HAVE QUESTIONS? CONTACT THE CREW.
         </p>
-
-        <span className="faqs-bottom-line"></span>
       </motion.div>
 
     </section>

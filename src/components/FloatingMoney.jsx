@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import "../css/floatingMoney.css";
 
-const DEFAULT_CREW_SRC = "/assets/heist-crew.png";
+const DEFAULT_CREW_SRC = "/assets/heist-crew.webp";
 
 const SECTION_CREW_MAP = [
-  { id: "prizes", src: "/assets/core-extraction-crew.png" },
-  { id: "tracks", src: "/assets/tracks-crew.png" },
-  { id: "timeline", src: "/assets/tracks-crew.png" },
-  { id: "past-heists", src: "/assets/archive-crew.png" },
-  { id: "organizers", src: "/assets/post-archive-crew.png" },
-  { id: "faqs", src: "/assets/post-archive-crew.png" },
-  { id: "register", src: "/assets/post-archive-crew.png" },
+  { id: "prizes", src: "/assets/core-extraction-crew.webp" },
+  { id: "tracks", src: "/assets/tracks-crew.webp" },
+  { id: "timeline", src: "/assets/tracks-crew.webp" },
+  { id: "past-heists", src: "/assets/archive-crew.webp" },
+  { id: "organizers", src: "/assets/post-archive-crew.webp" },
+  { id: "faqs", src: "/assets/post-archive-crew.webp" },
+  { id: "register", src: "/assets/post-archive-crew.webp" },
 ];
 
 const CREW_IMAGES = [
@@ -20,6 +20,12 @@ const CREW_IMAGES = [
 
 function FloatingMoney() {
   const [activeSrc, setActiveSrc] = useState(DEFAULT_CREW_SRC);
+  const [preloadAll, setPreloadAll] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setPreloadAll(true), 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") {
@@ -55,20 +61,25 @@ function FloatingMoney() {
     return () => observer.disconnect();
   }, []);
 
+  const visibleCrewImages = preloadAll
+    ? CREW_IMAGES
+    : Array.from(new Set([DEFAULT_CREW_SRC, activeSrc]));
+
   return (
     <div className="floating-money" aria-hidden="true">
       {/* Original Money Storm Layer (Behind Characters) */}
       <div className="money-storm">
         <img
-          src="/assets/money-storm.png"
+          src="/assets/money-storm.webp"
           alt=""
           className="money-storm-image"
+          decoding="async"
         />
       </div>
 
       {/* Transparent-Background Characters Layer (In Front of Money) */}
       <div className="heist-crew-backdrop">
-        {CREW_IMAGES.map((src) => (
+        {visibleCrewImages.map((src) => (
           <img
             key={src}
             src={src}
@@ -76,7 +87,7 @@ function FloatingMoney() {
             className={`heist-crew-image ${
               src === activeSrc ? "is-visible" : "is-hidden"
             }`}
-            loading="eager"
+            loading={src === activeSrc ? "eager" : "lazy"}
             decoding="async"
           />
         ))}

@@ -154,6 +154,21 @@
   }
 }
 
+@media (max-width: 768px) {
+  .money-storm,
+  .money-storm-image,
+  .heist-crew-backdrop {
+    animation: none;
+    will-change: auto;
+  }
+
+  .heist-crew-image {
+    transition: opacity 0.45s ease;
+    transform: none;
+    will-change: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .money-storm,
   .money-storm-image,

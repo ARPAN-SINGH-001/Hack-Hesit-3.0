@@ -6,7 +6,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 88px 0 65px;
+  padding: 56px 0 52px;
   overflow: hidden;
   isolation: isolate;
   color: #f6f2ed;
@@ -53,8 +53,7 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
 
-.ch-topline,
-.ch-bottomline {
+.ch-topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -69,8 +68,7 @@
 .ch-scene-footer,
 .ch-stat-index,
 .ch-stat-label,
-.ch-signoff,
-.ch-bottomline {
+.ch-signoff {
   font-family: inherit;
   font-size: 11px;
   letter-spacing: 2px;
@@ -376,7 +374,7 @@
 /* Mission section */
 
 .ch-mission {
-  padding: 64px 0 52px;
+  padding: 56px 0 0;
 }
 
 .ch-mission-heading {
@@ -425,14 +423,6 @@
   letter-spacing: 1.7px;
 }
 
-.ch-bottomline {
-  padding-top: 19px;
-  border-top: 1px solid rgba(225, 212, 204, 0.22);
-  color: #dcd1ca;
-  font-size: 11px;
-  letter-spacing: 1.2px;
-}
-
 /* Scroll reveal */
 
 .ch-reveal {
@@ -467,7 +457,7 @@
 
 @media (max-width: 900px) {
   .cinematic-about {
-    padding: 70px 0 50px;
+    padding: 48px 0 44px;
   }
 
   .ch-hero {
@@ -497,7 +487,7 @@
   }
 
   .cinematic-about {
-    padding: 55px 0 40px;
+    padding: 40px 0 36px;
   }
 
   .ch-topline {
@@ -564,7 +554,7 @@
   }
 
   .ch-mission {
-    padding: 48px 0 38px;
+    padding: 40px 0 0;
   }
 
   .ch-mission-content {
@@ -574,13 +564,6 @@
 
   .ch-mission-content h3 {
     font-size: clamp(28px, 7.5vw, 36px);
-  }
-
-  .ch-bottomline {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 9px;
-    font-size: 11px;
   }
 }
 

@@ -167,11 +167,6 @@ export default function CinematicAbout() {
             </div>
           </div>
         </div>
-
-        <div className="ch-bottomline ch-reveal">
-          <span>GDG ON CAMPUS MIET </span>
-          <span>END OF FILE — BEGINNING OF SOMETHING BIGGER</span>
-        </div>
       </div>
     </section>
   );

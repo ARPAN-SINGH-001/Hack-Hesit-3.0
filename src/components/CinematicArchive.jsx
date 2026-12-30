@@ -16,31 +16,31 @@ const archiveMemories = {
       id: 1,
       title: "THE CREW",
       caption: "Operation 001.",
-      image: "/Past-Heist/The-Crew.jpg",
+      image: "/Past-Heist/The-Crew.webp",
     },
     {
       id: 2,
       title: "THE EXECUTION",
       caption: "24 hours of chaos.",
-      image: "/Past-Heist/The-Execution.jpg",
+      image: "/Past-Heist/The-Execution.webp",
     },
     {
       id: 3,
       title: "THE MASTERMINDS",
       caption: "Building the future.",
-      image: "/Past-Heist/The-Masterminds.jpg",
+      image: "/Past-Heist/The-Masterminds.webp",
     },
     {
       id: 4,
       title: "THE AFTERMATH",
       caption: "Mission complete.",
-      image: "/Past-Heist/The-Aftermath.jpg",
+      image: "/Past-Heist/The-Aftermath.webp",
     },
     {
       id: 5,
       title: "THE MEMORIES",
       caption: "Another successful heist.",
-      image: "/Past-Heist/The-Memories.jpg",
+      image: "/Past-Heist/The-Memories.webp",
     },
   ],
 
@@ -49,31 +49,31 @@ const archiveMemories = {
       id: 6,
       title: "THE EVOLUTION",
       caption: "HackHeist 2.0 — Bigger. Better. Bolder.",
-      image: "/Past-Heist/show.jpg",
+      image: "/Past-Heist/show.webp",
     },
     {
       id: 7,
       title: "THE NEXT HEIST",
       caption: "A new chapter in the story.",
-      image: "/Past-Heist/audi.jpg",
+      image: "/Past-Heist/audi.webp",
     },
     {
       id: 8,
       title: "THE CREW",
       caption: "The people behind the operation.",
-      image: "/Past-Heist/crew.jpg",
+      image: "/Past-Heist/crew.webp",
     },
     {
       id: 9,
       title: "THE EXPERIENCE",
       caption: "A memory from HackHeist 2.0.",
-      image: "/Past-Heist/runnerup.jpg",
+      image: "/Past-Heist/runnerup.webp",
     },
     {
       id: 10,
       title: "THE LEGACY",
       caption: "The story continues.",
-      image: "/Past-Heist/heist-crew.jpg",
+      image: "/Past-Heist/heist-crew.webp",
     },
   ],
 };
@@ -138,9 +138,6 @@ export default function CinematicArchive() {
   useEffect(() => {
     if (!isViewerOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setSelectedMemory(null);
@@ -154,7 +151,6 @@ export default function CinematicArchive() {
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
     };
   }, [isViewerOpen, stepMemory]);
 
@@ -268,13 +264,6 @@ export default function CinematicArchive() {
             ))}
           </motion.div>
         </div>
-      </div>
-
-      {/* ARCHIVE FOOTER */}
-      <div className="archive-footer">
-        <span>01 — 02</span>
-        <p>THE STORY CONTINUES</p>
-        <span>HACKHEIST</span>
       </div>
 
       {/* FULLSCREEN MEMORY VIEWER */}

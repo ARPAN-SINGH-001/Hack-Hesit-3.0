@@ -8,8 +8,8 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  min-height: 100vh;
-  padding: 140px 5% 100px;
+  min-height: auto;
+  padding: 56px 5% 52px;
   overflow: hidden;
 
   background: transparent;
@@ -25,7 +25,7 @@
   position: relative;
   z-index: 2;
   text-align: center;
-  margin-bottom: 100px;
+  margin-bottom: 60px;
 }
 
 .archive-eyebrow {
@@ -282,28 +282,6 @@
 
   writing-mode: vertical-rl;
   transform: translate(-50%, -50%);
-}
-
-/* ==========================================
-   ARCHIVE FOOTER
-========================================== */
-
-.archive-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  width: 100%;
-  max-width: 1500px;
-  margin: 35px auto 0;
-
-  color: rgba(212, 184, 130, 0.85);
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-
-.archive-footer p {
-  margin: 0;
 }
 
 
@@ -686,9 +664,9 @@ transition:
   justify-content: center;
 
   padding: 40px;
+  overscroll-behavior: contain;
 
-  background: rgba(10, 11, 15, 0.94);
-  backdrop-filter: blur(20px);
+  background: rgba(8, 9, 13, 0.95);
 }
 
 .memory-viewer-content {
@@ -904,11 +882,11 @@ transition:
 /* ---------- Laptop / small desktop ---------- */
 @media (max-width: 1200px) {
   .cinematic-archive {
-    padding: 130px 4% 90px;
+    padding: 48px 4% 44px;
   }
 
   .archive-intro {
-    margin-bottom: 80px;
+    margin-bottom: 52px;
   }
 
   /* leave room so the centred chapter selector never overlaps headings */
@@ -925,11 +903,11 @@ transition:
 @media (max-width: 900px) {
   .cinematic-archive {
     min-height: auto;
-    padding: 110px 20px 80px;
+    padding: 44px 20px 40px;
   }
 
   .archive-intro {
-    margin-bottom: 60px;
+    margin-bottom: 44px;
   }
 
   .archive-intro h2 {
@@ -1016,10 +994,6 @@ transition:
     grid-column: 1 / -1;
     aspect-ratio: 16 / 9;
   }
-
-  .archive-footer {
-    margin-top: 28px;
-  }
 }
 
 /* No "lift on hover" on touch screens (it sticks after a tap) */
@@ -1097,11 +1071,11 @@ transition:
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
   .cinematic-archive {
-    padding: 96px 14px 64px;
+    padding: 36px 14px 36px;
   }
 
   .archive-intro {
-    margin-bottom: 44px;
+    margin-bottom: 34px;
   }
 
   .archive-eyebrow {
@@ -1164,15 +1138,6 @@ transition:
 
   .photo-placeholder span {
     padding: 6px 8px;
-  }
-
-  /* footer: stack neatly instead of squeezing 3 items in a row */
-  .archive-footer {
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 24px;
-    text-align: center;
-    letter-spacing: 2px;
   }
 }
 

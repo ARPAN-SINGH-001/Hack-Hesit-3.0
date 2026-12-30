@@ -75,9 +75,11 @@ function Navbar() {
         <div className="nav-brand-cluster">
           <a href="#" className="nav-logo" aria-label="HackHeist 3.0 Home">
             <img
-              src="/assets/hackheist-logo.png"
+              src="/assets/hackheist-logo.webp"
               alt="HackHeist 3.0"
               className="nav-logo-img"
+              width={133}
+              height={36}
             />
           </a>
 

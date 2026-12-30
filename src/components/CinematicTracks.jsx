@@ -522,13 +522,6 @@ export default function CinematicTracks() {
             </span>
           </div>
         </motion.div>
-
-        {/* SECTION FOOTER */}
-
-        <div className="tracks-section-footer">
-          <span>CLASSIFICATION // DOMAIN SPECIALIZATIONS</span>
-          <span>HH-TRACKS-006</span>
-        </div>
       </div>
 
       {/* TRACK DESCRIPTION CARD MODAL */}

@@ -9,27 +9,27 @@ function PastHeists() {
 
   const images = [
     {
-      src: "/Past-Heist/The-Crew.jpg",
+      src: "/Past-Heist/The-Crew.webp",
       title: "THE CREW",
       label: "OPERATION 001",
     },
     {
-      src: "/Past-Heist/The-Execution.JPG" ,
+      src: "/Past-Heist/The-Execution.webp",
       title: "THE EXECUTION",
       label: "24 HOURS OF CHAOS",
     },
     {
-      src: "/Past-Heist/The-Masterminds.JPG",
+      src: "/Past-Heist/The-Masterminds.webp",
       title: "THE MASTERMINDS",
       label: "BUILDING THE FUTURE",
     },
     {
-      src: "/Past-Heist/The-Aftermath.jpg",
+      src: "/Past-Heist/The-Aftermath.webp",
       title: "THE AFTERMATH",
       label: "MISSION COMPLETE",
     },
     {
-      src: "/Past-Heist/The-Memories.jpg",
+      src: "/Past-Heist/The-Memories.webp",
       title: "THE MEMORIES",
       label: "ANOTHER SUCCESSFUL HEIST",
     },
