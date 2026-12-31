@@ -242,6 +242,11 @@
   stroke-linecap: round;
 }
 
+.organizers-connections .connection-signal {
+  fill: none;
+  stroke: none;
+}
+
 /* Primary connections */
 
 .connection-primary .connection-thread {
@@ -1636,7 +1641,6 @@
     transparent
   );
 
-  will-change: transform, opacity;
   animation: intelligenceSweep 8s ease-in-out infinite;
 }
 

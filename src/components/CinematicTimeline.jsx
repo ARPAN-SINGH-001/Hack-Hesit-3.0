@@ -1,67 +1,13 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { TIMELINE_MILESTONES } from "../data/timelineMilestones";
 import "../css/cinematicTimeline.css";
 
 /* =========================================
    EVENT SCHEDULE
 ========================================= */
 
-const milestones = [
-  {
-    id: 1,
-    code: "01",
-    title: "REGISTRATION START",
-    subtitle: "THE RECRUITMENT PHASE",
-    description:
-      "The vault doors are open. Assemble your crew, register your team, and prepare for the operation.",
-    date: "2027-01-02T00:00:00",
-  },
-  {
-    id: 2,
-    code: "02",
-    title: "REGISTRATION CLOSE",
-    subtitle: "FINAL ENTRY CUTOFF",
-    description:
-      "The recruitment window seals shut. Ensure your team registration and details are locked in before the deadline.",
-    date: "2027-01-18T00:00:00",
-  },
-  {
-    id: 3,
-    code: "03",
-    title: "SHORTLISTING MAIL 1",
-    subtitle: "FIRST WAVE DISPATCH",
-    description:
-      "The first wave of shortlisted crews receives classified clearance and official confirmation via email.",
-    date: "2027-01-22T00:00:00",
-  },
-  {
-    id: 4,
-    code: "04",
-    title: "SHORTLISTING MAIL 2",
-    subtitle: "SECOND WAVE DISPATCH",
-    description:
-      "The second round of shortlisted teams is notified, finalizing the roster of operatives entering the vault.",
-    date: "2027-01-24T00:00:00",
-  },
-  {
-    id: 5,
-    code: "05",
-    title: "HACKATHON DAY 1",
-    subtitle: "OPERATION GOES LIVE",
-    description:
-      "The operation begins at MIET Meerut. Check in, finalize your blueprint, and start building.",
-    date: "2027-01-30T00:00:00",
-  },
-  {
-    id: 6,
-    code: "06",
-    title: "HACKATHON DAY 2",
-    subtitle: "THE FINAL EXTRACTION",
-    description:
-      "Sprint to submission, present your breakthrough to the jury, and claim the loot at the grand finale.",
-    date: "2027-01-31T00:00:00",
-  },
-];
+const milestones = TIMELINE_MILESTONES;
 
 const STEP_ANGLE = 360 / milestones.length;
 

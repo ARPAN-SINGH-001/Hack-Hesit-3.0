@@ -97,7 +97,6 @@
   );
 
   animation: crewKenBurns 20s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
 .heist-crew-image {
@@ -117,7 +116,6 @@
   transition:
     opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
     transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 
 .heist-crew-image.is-visible {

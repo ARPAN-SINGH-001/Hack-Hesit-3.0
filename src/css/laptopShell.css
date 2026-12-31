@@ -97,27 +97,18 @@
   animation: laptopLedBlink 1.2s ease-in-out infinite;
 }
 
-/* Subtle diagonal screen glass sheen + ultra-faint micro scanlines */
+/* Subtle micro scanlines without white glare */
 .laptop-os-glass {
   position: absolute;
   inset: 6px;
   border-radius: 9px;
-  background:
-    linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.028) 0%,
-      rgba(255, 255, 255, 0.008) 18%,
-      transparent 34%,
-      transparent 76%,
-      rgba(214, 40, 40, 0.02) 100%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.015) 0px,
-      rgba(255, 255, 255, 0.015) 1px,
-      transparent 1px,
-      transparent 3px
-    );
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.01) 0px,
+    rgba(255, 255, 255, 0.01) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 
 /* Boot scanline sweep when entering the laptop */

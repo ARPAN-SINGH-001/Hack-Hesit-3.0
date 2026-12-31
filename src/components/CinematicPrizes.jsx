@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../css/cinematicPrizes.css";
 
 const prizes = [
@@ -37,6 +37,23 @@ const prizes = [
 function Prizes() {
   const [breached, setBreached] = useState(false);
   const [unlocked, setUnlocked] = useState([]);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsInView(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { rootMargin: "120px 0px", threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const unlockPrize = (id) => {
     setUnlocked((current) =>
@@ -47,7 +64,13 @@ function Prizes() {
   const allUnlocked = unlocked.length === prizes.length;
 
   return (
-    <section id="prizes" className={`core-extraction ${breached ? "breach-active" : ""}`}>
+    <section
+      ref={sectionRef}
+      id="prizes"
+      className={`core-extraction ${breached ? "breach-active" : ""} ${
+        isInView ? "prizes-in-view" : ""
+      }`}
+    >
       <div className="core-grid" />
       <div className="core-vignette" />
       <div className="ambient ambient-one" />

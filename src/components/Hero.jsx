@@ -18,6 +18,8 @@ function Hero({ onEnterLaptop }) {
     }
     return false;
   });
+  const [isInView, setIsInView] = useState(true);
+  const sectionRef = useRef(null);
   const intervalRef = useRef(null);
   const videoRef = useRef(null);
   const revealedRef = useRef(isRevealed);
@@ -119,6 +121,18 @@ function Hero({ onEnterLaptop }) {
   }, [triggerReveal]);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!isRevealed) return undefined;
     const startTimer = setTimeout(runCipherReveal, 260);
     return () => {
@@ -127,15 +141,23 @@ function Hero({ onEnterLaptop }) {
     };
   }, [isRevealed, runCipherReveal]);
 
+  const [hackText = "HACK", heistText = "HEIST", versionText = "3.0"] =
+    titleText.split(" ");
+
   return (
-    <section className={`hero ${isRevealed ? "hero--revealed" : "hero--intro"}`}>
+    <section
+      ref={sectionRef}
+      className={`hero ${isRevealed ? "hero--revealed" : "hero--intro"} ${
+        isInView ? "hero--in-view" : "hero--off-screen"
+      }`}
+    >
       <video
         ref={videoRef}
         className="hero-bg-video"
         autoPlay
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         onTimeUpdate={handleVideoTimeUpdate}
         onEnded={triggerReveal}
         onError={triggerReveal}
@@ -183,20 +205,11 @@ function Hero({ onEnterLaptop }) {
             className="hero-title-stage"
             onMouseEnter={runCipherReveal}
           >
-            <span className="hero-bracket hero-bracket-left" aria-hidden="true">[</span>
-            <span className="hero-title-glitch-wrap">
-              <span className="hero-title-sizer" aria-hidden="true">
-                {TARGET_TITLE}
-              </span>
-              <span
-                className="hero-title hero-title-glitch"
-                data-text={titleText}
-              >
-                {titleText}
-              </span>
+            <span className="hero-title-row">
+              <span className="hero-title-hack">{hackText}</span>
+              <span className="hero-title-heist">{heistText}</span>
+              <span className="hero-title-version">{versionText}</span>
             </span>
-            <span className="hero-bracket hero-bracket-right" aria-hidden="true">]</span>
-            <span className="hero-title-laser" aria-hidden="true" />
           </span>
         </h1>
 

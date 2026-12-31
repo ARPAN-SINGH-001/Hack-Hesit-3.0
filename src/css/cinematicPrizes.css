@@ -434,8 +434,13 @@
   height: 35%;
   pointer-events: none;
   background: linear-gradient(transparent, rgba(255, 53, 75, 0.09), transparent);
-  will-change: transform;
   animation: scanChamber 4s linear infinite;
+}
+
+.core-extraction:not(.prizes-in-view) *,
+.core-extraction:not(.prizes-in-view) *::before,
+.core-extraction:not(.prizes-in-view) *::after {
+  animation-play-state: paused !important;
 }
 
 .chamber-flash {
