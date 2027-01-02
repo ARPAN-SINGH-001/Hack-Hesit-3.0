@@ -116,7 +116,12 @@ function Navbar() {
             <span>Sponsor Us</span>
           </a>
 
-          <a href="#register" className="nav-cta-btn">
+          <a
+            href="https://unstop.com/p/hack-heist-30-meerut-institute-of-engineering-technology-miet-in-meerut-uttar-pradesh-1903749"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-cta-btn"
+          >
             <span>Register</span>
             <ArrowUpRight className="nav-cta-icon" size={14} strokeWidth={2.2} />
           </a>
@@ -166,7 +171,9 @@ function Navbar() {
           </a>
 
           <a
-            href="#register"
+            href="https://unstop.com/p/hack-heist-30-meerut-institute-of-engineering-technology-miet-in-meerut-uttar-pradesh-1903749"
+            target="_blank"
+            rel="noopener noreferrer"
             className="nav-mobile-cta"
             onClick={handleLinkClick}
           >

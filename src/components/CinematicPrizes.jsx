@@ -160,7 +160,7 @@ function Prizes() {
 
             <button
               className="initiate-button"
-              onClick={() => setBreached(true)}
+              onClick={() => alert("SYSTEM LOCKED // BREACH SEQUENCE CURRENTLY DISABLED")}//locked
             >
               <span>INITIATE BREACH</span>
               <span className="initiate-arrow">↗️</span>

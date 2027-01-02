@@ -35,7 +35,7 @@ function Register() {
         </p>
 
         {/* CTA BUTTON */}
-        <a href="#" className="register-button">
+        <a href="https://unstop.com/p/hack-heist-30-meerut-institute-of-engineering-technology-miet-in-meerut-uttar-pradesh-1903749" target="_blank" rel="noopener noreferrer" className="register-button">
           <span>JOIN THE HEIST</span>
           <span className="register-arrow" aria-hidden="true">↗</span>
         </a>
